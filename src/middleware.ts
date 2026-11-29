@@ -13,6 +13,8 @@ const REGULI: { prefix: string; roluri: string[] }[] = [
   { prefix: "/profesor", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/fisa", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/elev", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA"] },
+  // lecții, teste și formule: comune elevilor și profesorilor
+  { prefix: "/invata", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA"] },
 ];
 
 export async function middleware(req: NextRequest) {
@@ -33,4 +35,4 @@ export async function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/admin/:path*", "/profesor/:path*", "/fisa/:path*", "/elev/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/profesor/:path*", "/fisa/:path*", "/elev/:path*", "/invata/:path*"] };

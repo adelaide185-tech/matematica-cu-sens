@@ -10,7 +10,7 @@ import { SUBIECTE } from "@/antrenament/registru";
 const NIVEL: Record<Nivel, NivelJoc> = { consolidare: "usor", aprofundare: "mediu", evaluare: "mediu", competitie: "provocare" };
 
 /** Se poate rezolva pe hârtie? */
-function printabil(e: Omit<Exercitiu, "subiectId">): boolean {
+export function printabil(e: Omit<Exercitiu, "subiectId">): boolean {
   const m = e.mecanica;
   if (e.raspuns.tip === "construit" || e.raspuns.tip === "multime") return false;
   if (m.tip === "blocuri" || m.tip === "magazin" || m.tip === "ordonare" || m.tip === "farfurii") return false;

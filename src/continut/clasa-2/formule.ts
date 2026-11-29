@@ -1,0 +1,110 @@
+import type { GrupFormule } from "@/domeniu/formule";
+
+/** Formule și reguli — clasa a II-a (cartonașul de buzunar, tipăribil). */
+export const FORMULE_CLASA_2: GrupFormule[] = [
+  {
+    capitol: "c2-cap0",
+    titlu: "Calcul mental până la 20",
+    formule: [
+      { f: "Perechile lui 10", ex: "1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5" },
+      { f: "Trecerea peste 10: întâi până la 10, apoi restul", ex: "8 + 5 = 8 + 2 + 3 = 13" },
+      { f: "Trucul cu 9: iau 1 de la celălalt număr", ex: "9 + 7 = 10 + 6 = 16" },
+      { f: "Trucul cu 8: iau 2 de la celălalt număr", ex: "8 + 6 = 10 + 4 = 14" },
+      { f: "Scăderea în pași: cobor întâi la 10", ex: "13 − 5 = 13 − 3 − 2 = 8" },
+      { f: "Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50)", ex: "37 = stânga 3 degete, dreapta mare + 2" },
+    ],
+  },
+  {
+    capitol: "c2-cap1",
+    titlu: "Numerele de la 0 la 1000",
+    formule: [
+      { f: "10 unități = 1 zece; 10 zeci = 1 sută; 10 sute = 1 mie" },
+      { f: "număr = sute + zeci + unități", ex: "465 = 400 + 60 + 5" },
+      { f: "predecesor = n − 1; succesor = n + 1", ex: "vecinii lui 400: 399 și 401" },
+      { f: "Comparăm: sute → zeci → unități", ex: "352 > 325" },
+      { f: "Pare: ultima cifră 0, 2, 4, 6, 8; impare: 1, 3, 5, 7, 9" },
+    ],
+  },
+  {
+    capitol: "c2-cap2",
+    titlu: "Adunarea și scăderea",
+    formule: [
+      { f: "termen + termen = sumă", ex: "342 + 125 = 467" },
+      { f: "descăzut − scăzător = diferență", ex: "467 − 125 = 342" },
+      { f: "Proba adunării: sumă − termen = celălalt termen", ex: "467 − 125 = 342" },
+      { f: "Proba scăderii: diferență + scăzător = descăzut", ex: "342 + 125 = 467" },
+      { f: "Termen necunoscut: a + b = c → a = c − b", ex: "a + 128 = 400 → a = 272" },
+      { f: "Descăzut necunoscut: a − b = c → a = c + b", ex: "a − 150 = 320 → a = 470" },
+      { f: "Scăzător necunoscut: a − b = c → b = a − c", ex: "500 − b = 180 → b = 320" },
+      { f: "În coloană: U sub U, Z sub Z, S sub S; începem din dreapta", nota: "La 10 sau mai mult „ținem minte 1”; când cifra de sus e mai mică „împrumutăm 1”." },
+    ],
+  },
+  {
+    capitol: "c2-cap3",
+    titlu: "Înmulțirea și împărțirea",
+    formule: [
+      { f: "factor × factor = produs", ex: "4 × 3 = 12" },
+      { f: "Înmulțirea = adunare repetată", ex: "3 + 3 + 3 + 3 = 4 × 3" },
+      { f: "Ordinea factorilor nu schimbă produsul", ex: "3 × 5 = 5 × 3 = 15" },
+      { f: "deîmpărțit : împărțitor = cât", ex: "12 : 3 = 4" },
+      { f: "Proba împărțirii: cât × împărțitor = deîmpărțit", ex: "4 × 3 = 12" },
+      { f: "n × 1 = n; n × 0 = 0; n : 1 = n; n : n = 1" },
+      { f: "× 2 = dublul; × 4 = dublul dublului; × 10 = adaug un 0", ex: "6 × 4 = 12 + 12 = 24" },
+      { f: "× 9 = × 10 − o dată", ex: "7 × 9 = 70 − 7 = 63" },
+      { f: "jumătatea = : 2; sfertul = : 4; dublul = × 2", ex: "jumătate din 18 = 9" },
+      { f: "Ordinea operațiilor: întâi × și :, apoi + și −", ex: "3 + 4 × 2 = 11" },
+    ],
+  },
+  {
+    capitol: "c2-cap4",
+    titlu: "Fracții",
+    formule: [
+      { f: "½ = o parte din 2 părți egale (o doime, o jumătate)" },
+      { f: "¼ = o parte din 4 părți egale (o pătrime, un sfert)" },
+      { f: "½ = 2/4", nota: "o jumătate acoperă exact două sferturi" },
+      { f: "2/2 = 4/4 = întregul" },
+      { f: "¼ < ½", nota: "cu cât sunt mai multe părți, cu atât fiecare parte e mai mică" },
+      { f: "½ din n = n : 2; ¼ din n = n : 4", ex: "¼ din 20 = 5" },
+    ],
+  },
+  {
+    capitol: "c2-cap5",
+    titlu: "Geometrie",
+    formule: [
+      { f: "Segment: 2 capete; semidreaptă: 1 capăt; dreaptă: niciun capăt" },
+      { f: "Triunghi: 3 laturi, 3 vârfuri" },
+      { f: "Pătrat: 4 laturi egale, 4 unghiuri drepte" },
+      { f: "Dreptunghi: laturile opuse egale, 4 unghiuri drepte" },
+      { f: "Cub: 6 fețe pătrate; cuboid: 6 fețe dreptunghiulare" },
+      { f: "Perimetrul = suma lungimilor laturilor (Nivel 2)", ex: "5 + 3 + 5 + 3 = 16 cm" },
+      { f: "Axa de simetrie: cele două părți se suprapun prin pliere" },
+    ],
+  },
+  {
+    capitol: "c2-cap6",
+    titlu: "Unități de măsură",
+    formule: [
+      { f: "1 m = 10 dm = 100 cm; 1 dm = 10 cm" },
+      { f: "Masa se măsoară în kilograme (kg)" },
+      { f: "Capacitatea se măsoară în litri (l)" },
+      { f: "1 oră = 60 de minute; ½ oră = 30 min; ¼ oră = 15 min" },
+      { f: "1 zi = 24 de ore; 1 săptămână = 7 zile; 1 an = 12 luni" },
+      { f: "1 leu = 100 de bani" },
+      { f: "rest = suma dată − preț", ex: "50 − 37 = 13 lei" },
+    ],
+  },
+  {
+    capitol: "c2-cap7",
+    titlu: "Probleme și date",
+    formule: [
+      { f: "Cei 4 pași: Ce știu? Ce caut? Desenez. Calculez + răspuns + probă." },
+      { f: "parte + parte = întreg; întreg − parte = cealaltă parte" },
+      { f: "„cu … mai mult” → +; „cu … mai puțin” → −" },
+      { f: "„de … ori mai mult” → ×; „de … ori mai puțin” → :" },
+      { f: "„cu cât mai mult?” → diferența (scădere)" },
+      { f: "Suma și diferența: (sumă − diferență) : 2 = numărul mic", ex: "(90 − 18) : 2 = 36" },
+      { f: "Mersul invers: operațiile inverse, de la sfârșit spre început" },
+      { f: "Pictogramă: citește legenda (un simbol = ? obiecte)" },
+    ],
+  },
+];

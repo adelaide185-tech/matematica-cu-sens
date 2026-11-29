@@ -69,6 +69,17 @@ export default function ZonaElev() {
           </span>
         </Link>
 
+        {clasa === 2 && (
+          <Link href="/invata/2"
+            className="mt-4 flex flex-wrap items-center gap-5 rounded-3xl bg-hartie p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+            <span className="text-5xl" aria-hidden>📖</span>
+            <span className="flex-1">
+              <span className="block text-2xl font-bold text-mov">Lecții și teste</span>
+              <span className="block text-gray-600">Teoria explicată pas cu pas, formulele clasei, teste și „Află-ți nivelul”.</span>
+            </span>
+          </Link>
+        )}
+
         {clasa <= 2 && (
           <Link href="/elev/atelier/degete"
             className="mt-4 flex flex-wrap items-center gap-5 rounded-3xl bg-hartie p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl">

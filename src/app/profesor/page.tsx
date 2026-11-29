@@ -50,6 +50,10 @@ export default function PanouProfesor() {
           <span className="text-2xl" aria-hidden>🧮</span>
           <span><b className="text-mov">Generator de calcul</b> — 5–200 de exerciții, PDF cu barem, Word, teme online</span>
         </Link>
+        <Link href="/invata/2" className="mt-2 flex items-center gap-3 rounded-2xl bg-mov-deschis p-3 text-sm hover:brightness-95">
+          <span className="text-2xl" aria-hidden>📖</span>
+          <span><b className="text-mov">Clasa a II-a: lecții, teste, barem</b> — cum predăm fiecare noțiune, test inițial și de diagnostic</span>
+        </Link>
 
         <Sectiune titlu="1. Clasa">
           <div className="grid grid-cols-5 gap-2">

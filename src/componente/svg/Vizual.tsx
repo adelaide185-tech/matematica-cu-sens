@@ -102,6 +102,9 @@ export function Fractie({
   );
 }
 
+/** rotunjit la 3 zecimale: serverul și browserul dau aceleași coordonate (fără avertismente de hidratare) */
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+
 export function Ceas({ ore, minute, marime = 1 }: { ore: number; minute: number; marime?: number }) {
   const unghiM = (minute / 60) * 360;
   const unghiO = ((ore % 12) / 12) * 360 + (minute / 60) * 30;
@@ -112,14 +115,14 @@ export function Ceas({ ore, minute, marime = 1 }: { ore: number; minute: number;
       {Array.from({ length: 60 }, (_, i) => {
         const a = (i / 60) * 2 * Math.PI;
         const r1 = i % 5 === 0 ? 46 : 50;
-        return <line key={i} x1={60 + r1 * Math.sin(a)} y1={60 - r1 * Math.cos(a)} x2={60 + 53 * Math.sin(a)} y2={60 - 53 * Math.cos(a)} stroke="#333" strokeWidth={i % 5 === 0 ? 2 : 0.8} />;
+        return <line key={i} x1={r3(60 + r1 * Math.sin(a))} y1={r3(60 - r1 * Math.cos(a))} x2={r3(60 + 53 * Math.sin(a))} y2={r3(60 - 53 * Math.cos(a))} stroke="#333" strokeWidth={i % 5 === 0 ? 2 : 0.8} />;
       })}
       {Array.from({ length: 12 }, (_, i) => {
         const a = ((i + 1) / 12) * 2 * Math.PI;
-        return <text key={i} x={60 + 37 * Math.sin(a)} y={60 - 37 * Math.cos(a) + 4.5} textAnchor="middle" fontSize="12" fontWeight="700" fill="#222">{i + 1}</text>;
+        return <text key={i} x={r3(60 + 37 * Math.sin(a))} y={r3(60 - 37 * Math.cos(a) + 4.5)} textAnchor="middle" fontSize="12" fontWeight="700" fill="#222">{i + 1}</text>;
       })}
-      <line x1="60" y1="60" x2={60 + 26 * Math.sin((unghiO * Math.PI) / 180)} y2={60 - 26 * Math.cos((unghiO * Math.PI) / 180)} stroke="#222" strokeWidth="5" strokeLinecap="round" />
-      <line x1="60" y1="60" x2={60 + 42 * Math.sin((unghiM * Math.PI) / 180)} y2={60 - 42 * Math.cos((unghiM * Math.PI) / 180)} stroke="#6a59a7" strokeWidth="3" strokeLinecap="round" />
+      <line x1="60" y1="60" x2={r3(60 + 26 * Math.sin((unghiO * Math.PI) / 180))} y2={r3(60 - 26 * Math.cos((unghiO * Math.PI) / 180))} stroke="#222" strokeWidth="5" strokeLinecap="round" />
+      <line x1="60" y1="60" x2={r3(60 + 42 * Math.sin((unghiM * Math.PI) / 180))} y2={r3(60 - 42 * Math.cos((unghiM * Math.PI) / 180))} stroke="#6a59a7" strokeWidth="3" strokeLinecap="round" />
       <circle cx="60" cy="60" r="4" fill="#222" />
     </svg>
   );
