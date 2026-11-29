@@ -30,7 +30,7 @@ export type Mecanica =
   | { tip: "axa"; de: number; pana: number; pas: number; marcaj?: number; alege?: boolean }
   | { tip: "balanta"; stanga: string; dreapta: string; valStanga: number; valDreapta: number; necunoscut?: "stanga" | "dreapta" }
   | { tip: "cadru10"; a: number; b: number; operatie: "+" | "−"; /** b este necunoscut (se completează până la a + b) */ lipsa?: boolean;
-      /** copilul pune / taie bulinele cu click (răspuns „construit”) */ interactiv?: boolean; cadre?: 1 | 2 }
+      /** copilul pune / taie bulinele cu click (sprijin), apoi scrie rezultatul */ interactiv?: boolean; cadre?: 1 | 2 }
   | { tip: "matrice"; randuri: number; coloane: number; arataTotal?: boolean }
   | { tip: "grupe"; grupe: number; cate: number; simbol: string }
   | { tip: "farfurii"; total: number; farfurii: number; simbol: string }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { tranzitie } from "@/jocuri/miscare";
 
@@ -10,27 +10,25 @@ import { tranzitie } from "@/jocuri/miscare";
  * Scădere: copilul atinge bulinele ca să le taie; vede cum coboară întâi la 10.
  * Sub cadre apare descompunerea (ex. 6 = 1 + 5) și egalitățile intermediare (9 + 1 = 10, 10 + 5 = 15).
  *
- * Valoarea raportată: adunare → totalul (a + puse); „a + ? = n” → câte a pus; scădere → câte rămân.
+ * Bulinele sunt sprijin: copilul scrie singur rezultatul. Rezultatul final din desen apare abia după „Verifică” (`rezolvat`).
  */
 
 const ROSU = "#e0483e";
 const ALBASTRU = "#2f6fd1";
 const GALBEN = "#f9c50f";
 
-export function Cadru10Interactiv({ a, op, lipsa, cadre, indiciu, onValoare }: {
+export function Cadru10Interactiv({ a, op, lipsa, cadre, indiciu, rezolvat }: {
   a: number;
   op: "+" | "−";
   lipsa?: boolean;
   cadre: 1 | 2;
   indiciu: number;
-  onValoare?: (v: number) => void;
+  rezolvat: boolean;
 }) {
   const redus = useReducedMotion();
   const max = cadre * 10;
   // adunare: câte buline a pus copilul; scădere: câte a tăiat
   const [k, setK] = useState(0);
-  const valoare = op === "+" ? (lipsa ? k : a + k) : a - k;
-  useEffect(() => onValoare?.(valoare), [valoare, onValoare]);
 
   const atinge = (i: number) => {
     if (op === "+") {
@@ -96,14 +94,16 @@ export function Cadru10Interactiv({ a, op, lipsa, cadre, indiciu, onValoare }: {
       <p className="mt-2 text-center text-sm text-gray-600">
         {op === "+" ? "Atinge căsuțele goale ca să pui buline. Atinge ultima bulină ca s-o iei înapoi." : "Atinge bulinele ca să le tai. Atinge ultima bulină tăiată ca s-o pui la loc."}
       </p>
-      <Pasi a={a} op={op} lipsa={lipsa} k={k} />
+      <Pasi a={a} op={op} lipsa={lipsa} k={k} rezolvat={rezolvat} />
     </div>
   );
 }
 
 /** Descompunerea și egalitățile intermediare, calculate din ce a pus copilul. */
-function Pasi({ a, op, lipsa, k }: { a: number; op: "+" | "−"; lipsa?: boolean; k: number }) {
+function Pasi({ a, op, lipsa, k, rezolvat }: { a: number; op: "+" | "−"; lipsa?: boolean; k: number; rezolvat: boolean }) {
   if (k === 0) return null;
+  /** rezultatul pe care trebuie să-l găsească singur: ascuns până la „Verifică” */
+  const R = ({ v }: { v: number }) => <span className={rezolvat ? "text-verde" : ""}>{rezolvat ? v : "?"}</span>;
   const Eg = ({ children, final }: { children: React.ReactNode; final?: boolean }) => (
     <div className={`rounded-xl px-3 py-1 text-xl font-bold sm:text-2xl ${final ? "bg-galben-deschis text-mov-inchis" : "bg-hartie text-cerneala"}`}>{children}</div>
   );
@@ -117,23 +117,22 @@ function Pasi({ a, op, lipsa, k }: { a: number; op: "+" | "−"; lipsa?: boolean
     const trece = a < 10 && total > 10;
     return (
       <div className="mt-3 flex flex-col items-center gap-2" aria-live="polite">
-        {trece && (
+        {trece && !lipsa && (
           <div className="flex items-center gap-2 text-lg font-semibold">
             <Cutie v={k} c={ALBASTRU} /> = <Cutie v={pana10} c="#b38900" /> + <Cutie v={k - pana10} c={ALBASTRU} />
             <span className="text-gray-600">(întâi până la 10, apoi restul)</span>
           </div>
         )}
         <div className="flex flex-wrap justify-center gap-2">
-          {trece ? (
+          {trece && (
             <>
               <Eg>{a} + {pana10} = 10</Eg>
-              <Eg>10 + {k - pana10} = {total}</Eg>
+              {lipsa ? <Eg>10 + {k - pana10} = {total}</Eg> : <Eg final>10 + {k - pana10} = <R v={total} /></Eg>}
             </>
-          ) : (
-            <Eg final={!lipsa}>{a} + {k} = {total}</Eg>
           )}
+          {/* la „a + ? = n” necunoscutul e câte buline a pus; la „a + b = ?” e totalul */}
+          {lipsa ? <Eg final>{a} + <R v={k} /> = {total}</Eg> : !trece && <Eg final>{a} + {k} = <R v={total} /></Eg>}
         </div>
-        {lipsa && <div className="text-lg font-semibold text-mov-inchis">Ai pus {k} {k === 1 ? "bulină" : "buline"}.</div>}
       </div>
     );
   }
@@ -152,10 +151,10 @@ function Pasi({ a, op, lipsa, k }: { a: number; op: "+" | "−"; lipsa?: boolean
         {trece ? (
           <>
             <Eg>{a} − {pana10} = 10</Eg>
-            <Eg>10 − {k - pana10} = {rest}</Eg>
+            <Eg final>10 − {k - pana10} = <R v={rest} /></Eg>
           </>
         ) : (
-          <Eg>{a} − {k} = {rest}</Eg>
+          <Eg final>{a} − {k} = <R v={rest} /></Eg>
         )}
       </div>
     </div>

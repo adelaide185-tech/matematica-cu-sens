@@ -26,7 +26,7 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <Balanta stanga={m.stanga} dreapta={m.dreapta} a={m.valStanga} b={m.valDreapta} rezolvat={rezolvat} />;
     case "cadru10":
       return m.interactiv
-        ? <Cadru10Interactiv a={m.a} op={m.operatie} lipsa={m.lipsa} cadre={m.cadre ?? (m.a + m.b > 10 ? 2 : 1)} indiciu={indiciu} onValoare={onValoare} />
+        ? <Cadru10Interactiv a={m.a} op={m.operatie} lipsa={m.lipsa} cadre={m.cadre ?? (m.a + m.b > 10 ? 2 : 1)} indiciu={indiciu} rezolvat={rezolvat} />
         : <Cadru10 a={m.a} b={m.b} op={m.operatie} lipsa={m.lipsa} indiciu={indiciu} />;
     case "matrice":
       return <Matrice r={m.randuri} c={m.coloane} indiciu={indiciu} total={m.arataTotal} />;
@@ -104,7 +104,6 @@ export function areIntrareProprie(m: Mecanica): boolean {
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
     (m.tip === "degete" && Boolean(m.interactiv)) ||
-    (m.tip === "cadru10" && Boolean(m.interactiv)) ||
     (m.tip === "ceas" && Boolean(m.interactiv)) ||
     (m.tip === "simetrie" && m.interactiv) ||
     (m.tip === "coordonate" && Boolean(m.interactiv))
