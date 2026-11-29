@@ -1,5 +1,6 @@
 import type { Rng } from "@/motor/rng";
 import type { Clasa } from "@/motor/tipuri";
+import { descriereMaini } from "@/motor/fingerMath";
 
 export type NivelJoc = "usor" | "mediu" | "provocare";
 
@@ -38,6 +39,8 @@ export type Mecanica =
   | { tip: "perechi"; n: number; simbol: string }
   | { tip: "ordonare"; numere: number[]; crescator: boolean }
   | { tip: "expresie"; text: string }
+  /** Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50); interactiv = copilul ridică degetele (răspuns „construit”) */
+  | { tip: "degete"; valoare: number; interactiv?: boolean; doarDreapta?: boolean }
   // ── faza C: fracții, măsurări, timp, bani ──
   /** pizza / ciocolată; interactiv = copilul colorează părțile (răspuns „construit” = câte părți) */
   | { tip: "fractie"; forma: "cerc" | "dreptunghi"; parti: number; colorate: number; interactiv?: boolean; intregi?: number }
@@ -157,6 +160,7 @@ export function raspunsPentruCopil(e: Pick<Exercitiu, "raspuns" | "mecanica">): 
     }
     if (m.tip === "fractie") return `colorează ${r.valoare} ${r.valoare === 1 ? "parte" : "părți"}`;
     if (m.tip === "coordonate") return `punctul (${Math.floor(r.valoare / 100)}, ${r.valoare % 100})`;
+    if (m.tip === "degete") return `${r.valoare}: ${descriereMaini(r.valoare)}`;
   }
   if (r.tip === "multime" && m.tip === "simetrie") return `colorează ${r.valori.length} pătrățele, în oglindă față de linia punctată`;
   return raspunsText(r);

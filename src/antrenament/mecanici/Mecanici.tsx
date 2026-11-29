@@ -6,6 +6,7 @@ import type { Mecanica } from "../tipuri";
 import { AxaNumerelor, Numaratoare } from "@/componente/svg/Vizual";
 import { pas, tranzitie } from "@/jocuri/miscare";
 import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Scena, SimetrieGrila, Tabel, Unghi } from "./MecaniciD";
+import { DegeteAfisate, DegeteInteractive } from "./Degete";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
 
 /**
@@ -42,6 +43,10 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <Ordonare numere={m.numere} onValoare={onValoare} />;
     case "expresie":
       return m.text ? <div className="text-center text-4xl font-bold text-mov-inchis sm:text-5xl">{m.text}</div> : null;
+    case "degete":
+      return m.interactiv
+        ? <DegeteInteractive indiciu={indiciu} doarDreapta={m.doarDreapta} onValoare={onValoare} />
+        : <DegeteAfisate valoare={m.valoare} indiciu={indiciu} doarDreapta={m.doarDreapta} />;
     case "fractie":
       return m.interactiv ? <FractieInteractiva forma={m.forma} parti={m.parti} onValoare={onValoare} indiciu={indiciu} /> : <FractieAfisata forma={m.forma} parti={m.parti} colorate={m.colorate} intregi={m.intregi} />;
     case "benzi":
@@ -95,6 +100,7 @@ export function areIntrareProprie(m: Mecanica): boolean {
     m.tip === "blocuri" || m.tip === "ordonare" || m.tip === "magazin" ||
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
+    (m.tip === "degete" && Boolean(m.interactiv)) ||
     (m.tip === "ceas" && Boolean(m.interactiv)) ||
     (m.tip === "simetrie" && m.interactiv) ||
     (m.tip === "coordonate" && Boolean(m.interactiv))

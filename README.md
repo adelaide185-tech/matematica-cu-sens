@@ -89,5 +89,10 @@ Generatorul de calcul (`/profesor/calcul`, detalii în `docs/04_GENERATOR_CALCUL
 - teme și teste online pentru o grupă sau un elev, cu cronometru, verificare automată și rezultate pentru profesor
 - verificare matematică: teste automate + SymPy (`npm run valideaza:sympy`)
 
+Modulul ELEV, clasa a II-a (pasul 1, `docs/02_MAPA_CURRICULARA.md` rămâne referința istorică):
+- curriculumul clasei a II-a stă în `src/continut/clasa-2/curriculum.json`: 8 capitole după programă (Cap. 0 Recapitulare … Cap. 7 Date și probleme), **Fracții capitol separat**, cu introducerea la Împărțire; id-uri stabile `c2-lNN`, iar linkurile vechi `l24`–`l55` funcționează în continuare
+- contractele comune pentru modulele Elev / Profesor / Părinte: `src/domeniu/` (curriculum, lecții cu materiale, teste, progres, AI)
+- **Finger Math** (`src/motor/fingerMath.ts`, `src/antrenament/mecanici/Degete.tsx`): mâna dreaptă = unități (degetul mare = 5), mâna stângă = zeci (degetul mare = 50); subiectul de antrenament „Numerele pe degete” (`fm.degete`), fișe tipăribile și atelierul `/elev/atelier/degete`
+
 Urmează:
 - rapoarte de progres pe noțiuni pentru profesor

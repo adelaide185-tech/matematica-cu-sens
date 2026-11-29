@@ -65,6 +65,7 @@ const PENTRU_FISE = [
   "geo.figuri", "geo.corpuri", "geo.linii", "geo.unghiuri", "geo.numara", "geo.perimetru", "geo.arie", "geo.simetrie", "geo.coordonate",
   "date.tabel", "date.grafic", "date.pictograma",
   "mas.lungime", "mas.masa", "mas.capacitate", "timp.calendar", "timp.durata", "bani.numara", "bani.rest", "fr.procente", "fr.operatii",
+  "fr.din-obiecte", "fm.degete", "num.par-impar",
   // clasa a V-a
   "v.puteri", "v.ordine", "v.factor-comun", "v.unitate", "v.metode", "v.divizibilitate", "v.prime",
   "v.fr-echivalente", "v.fr-comparare", "v.fr-operatii", "v.zecimale", "v.zecimale-op", "v.segmente", "v.unghiuri", "v.arie-volum",
