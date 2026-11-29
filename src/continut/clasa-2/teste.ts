@@ -20,7 +20,7 @@ function formativ(capitol: string, nr: number, titlu: string, sectiuni: Test["se
     id: `formativ-cap${nr}`,
     clasa: 2,
     tip: "formativ",
-    titlu: `Test formativ · Cap. ${nr} · ${titlu}`,
+    titlu: `Evaluare pe capitol · Cap. ${nr} · ${titlu}`,
     descriere: `Verifică ce ai învățat în capitolul „${titlu}”. Alege nivelul: Start, Antrenament sau Campion.`,
     capitol,
     cuNivel: true,
@@ -35,7 +35,7 @@ export const TESTE_CLASA_2: Test[] = [
     id: "initial",
     clasa: 2,
     tip: "initial",
-    titlu: "Test inițial · clasa a II-a",
+    titlu: "Evaluare inițială · clasa a II-a",
     descriere: "La începutul anului: ce ți-a rămas din clasa I? Numerele până la 100, calculul până la 100, problemele, măsurările.",
     cuNivel: false,
     sectiuni: [
@@ -105,7 +105,7 @@ export const TESTE_CLASA_2: Test[] = [
     id: "final",
     clasa: 2,
     tip: "sumativ",
-    titlu: "Test final · clasa a II-a",
+    titlu: "Evaluare finală · clasa a II-a",
     descriere: "Evaluarea de la sfârșitul anului: câte două întrebări din fiecare capitol și o problemă de sinteză. Alege nivelul.",
     cuNivel: true,
     sectiuni: [

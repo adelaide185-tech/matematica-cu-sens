@@ -27,8 +27,8 @@ export default async function Hub({ params }: { params: Promise<{ clasa: string 
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Scurtături">
         <Card href="/invata/2/teste/diagnostic" icon="🧭" titlu="Află-ți nivelul" text="Nu știi la ce nivel ești? Test de diagnostic pe toate capitolele." culoare="#6a59a7" />
-        <Card href="/invata/2/teste/initial" icon="🚦" titlu="Test inițial" text="Ce ți-a rămas din clasa I." culoare="#2e9e5b" />
-        <Card href="/invata/2/teste" icon="📝" titlu="Teste" text="Teste pe capitole și testul final, pe 3 niveluri." culoare="#e07a1f" />
+        <Card href="/invata/2/teste/initial" icon="🚦" titlu="Evaluare inițială" text="Ce ți-a rămas din clasa I. În aplicație sau pe hârtie." culoare="#2e9e5b" />
+        <Card href="/invata/2/teste" icon="📝" titlu="Teste și evaluări" text="Pe capitole și finală, pe 3 niveluri. În aplicație sau pe hârtie, cu barem." culoare="#e07a1f" />
         <Card href="/invata/2/formule" icon="📐" titlu="Formule și reguli" text="Toate regulile clasei pe o pagină, de tipărit." culoare="#2f6fd1" />
       </section>
 
@@ -41,7 +41,7 @@ export default async function Hub({ params }: { params: Promise<{ clasa: string 
                 <span className="text-3xl" aria-hidden>{c.icon}</span>
                 <h3 className="text-xl font-bold">Cap. {c.numar} · {c.titlu}</h3>
                 {c.numar > 0 && (
-                  <Link href={`/invata/2/teste/formativ-cap${c.numar}`} className="ml-auto rounded-xl bg-white/20 px-3 py-1 text-sm font-semibold hover:bg-white/30">Test ▶</Link>
+                  <Link href={`/invata/2/teste/formativ-cap${c.numar}`} className="ml-auto rounded-xl bg-white/20 px-3 py-1 text-sm font-semibold hover:bg-white/30">Evaluare ▶</Link>
                 )}
               </div>
               <ol className="divide-y divide-mov/10">

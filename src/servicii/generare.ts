@@ -43,15 +43,19 @@ export function genereazaTest(test: Test, varianta: number, baza: number | null)
       if (!sub) throw new Error(`Subiect inexistent în test ${test.id}: ${item.subiect}`);
       const clasa = (item.clasa ?? test.clasa) as Clasa;
       const nivel = test.cuNivel ? nivelItem(item, baza) : NIVELURI[REL[item.nivel]];
+      // Preferăm itemi care se pot rezolva și pe hârtie: aceeași variantă arată la fel în aplicație și pe foaie.
       let ex: Omit<Exercitiu, "subiectId"> | null = null;
-      for (let k = 0; k < 40; k++) {
+      let rezerva: Omit<Exercitiu, "subiectId"> | null = null;
+      for (let k = 0; k < 60; k++) {
         const e = sub.exercitiu(rng, nivel, clasa);
-        if (!chei.has(e.cheie)) {
+        if (chei.has(e.cheie)) continue;
+        if (printabil(e)) {
           ex = e;
           break;
         }
+        rezerva ??= e;
       }
-      ex ??= sub.exercitiu(rng, nivel, clasa);
+      ex ??= rezerva ?? sub.exercitiu(rng, nivel, clasa);
       chei.add(ex.cheie);
       out.push({ ex: { ...ex, subiectId: sub.id }, puncte: item.puncte, nivel: item.nivel, capitol: item.capitol, sectiune: si });
     }
