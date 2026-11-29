@@ -60,6 +60,27 @@ function verificaMatematic(e: Omit<Exercitiu, "subiectId"> & { subiectId?: strin
     const [[a, p], [b, q]] = m.fractii;
     expect(r.valoare).toBe(Math.abs(a / p - b / q) < 1e-9 ? "=" : a / p < b / q ? "<" : ">");
   }
+  // ── răspunsuri construite (Atelier) ──
+  if (m.tip === "baraDesen") {
+    for (const rd of m.randuri) {
+      rd.parti.forEach((p) => expect(p.valoare, e.enunt).toBeGreaterThan(0));
+      if (rd.total && !rd.total.ascuns) expect(rd.parti.reduce((t, p) => t + p.valoare, 0), e.enunt).toBe(rd.total.valoare);
+    }
+    const intrebate = m.randuri.flatMap((rd) => [...rd.parti.filter((p) => p.ascuns).map((p) => p.valoare), ...(rd.total?.ascuns ? [rd.parti.reduce((t, p) => t + p.valoare, 0)] : [])]);
+    expect(intrebate, e.enunt).toContain(val);
+  }
+  if (m.tip === "axaSalturi") {
+    expect(val!, e.enunt).toBeGreaterThanOrEqual(m.de);
+    expect(val!, e.enunt).toBeLessThanOrEqual(m.pana);
+    expect(m.start).toBeGreaterThanOrEqual(m.de);
+    // ținta se poate atinge cu salturile disponibile
+    expect(Math.abs(val! - m.start) % Math.min(...m.salturi.map(Math.abs)), e.enunt).toBe(0);
+  }
+  if (m.tip === "plansa") {
+    expect(val, e.enunt).toBe(m.mod === "adunare" ? m.a + m.b : m.a - m.b);
+    if (m.mod === "adunare") expect(m.a % 10 + (m.b % 10)).toBeGreaterThanOrEqual(10);
+    if (m.mod === "scadere") expect(m.a % 10).toBeLessThan(m.b % 10);
+  }
   if (m.tip === "grila100") {
     expect(m.colorate).toBeGreaterThan(0);
     expect(m.colorate).toBeLessThan(100);

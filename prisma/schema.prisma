@@ -29,6 +29,7 @@ enum Rol {
   ADMIN_SCOALA
   PROFESOR
   ELEV
+  PARINTE
 }
 
 model Utilizator {
@@ -52,6 +53,10 @@ model Utilizator {
   stapaniri     Stapanire[]
   recompense    RecompensaObtinuta[]
   sesiuniJoc    SesiuneJoc[]
+  /// părinte → copiii lui (elevi); elev → părinții lui
+  copii         LegaturaParinte[] @relation("ParinteCopil")
+  parinti       LegaturaParinte[] @relation("CopilParinte")
+  evenimente    EvenimentInvatare[]
   puncteLogica  Int       @default(0)
   puncteViteza  Int       @default(0)
 
@@ -62,6 +67,17 @@ model Utilizator {
 enum TipLicenta {
   GRATUIT
   PLATIT
+}
+
+/// Un părinte vede progresul copiilor lui (RBAC: doar al lor).
+model LegaturaParinte {
+  parinteId String
+  parinte   Utilizator @relation("ParinteCopil", fields: [parinteId], references: [id], onDelete: Cascade)
+  elevId    String
+  elev      Utilizator @relation("CopilParinte", fields: [elevId], references: [id], onDelete: Cascade)
+  creatLa   DateTime   @default(now())
+  @@id([parinteId, elevId])
+  @@index([elevId])
 }
 
 model Licenta {
@@ -201,6 +217,8 @@ model Stapanire {
   competenta  String
   scor        Float      @default(30)        // 0–100
   incercari   Int        @default(0)
+  /// repetiție spațiată: când trebuie reluată noțiunea (AI Memory Engine)
+  repetaLa    DateTime?
   actualizat  DateTime   @updatedAt
   @@id([elevId, competenta])
 }
@@ -238,4 +256,30 @@ model SesiuneJoc {
   actualizat DateTime   @updatedAt
 
   @@index([elevId, stare])
+}
+
+// Evenimente de învățare: o singură sursă de adevăr pentru stăpânire, „Temele mele”,
+// rapoartele profesorului (greșeli frecvente) și ale părintelui.
+model EvenimentInvatare {
+  id         String     @id @default(cuid())
+  elevId     String
+  elev       Utilizator @relation(fields: [elevId], references: [id], onDelete: Cascade)
+  subiect    String
+  /// „antrenament” | „tema” | „atelier” | „test” | „joc”
+  sursa      String
+  temaId     String?
+  /// corect din prima încercare
+  corect     Boolean
+  incercari  Int        @default(1)
+  cuAjutor   Boolean    @default(false)
+  /// tipul greșelii (diagnoză deterministă): fara-transport, fara-imprumut, fapt-tabla…
+  eroare     String?
+  /// faptul matematic (ex. „47+38”) și răspunsul greșit dat, pentru raportul profesorului
+  fapt       String?
+  raspunsDat String?
+  timpMs     Int        @default(0)
+  la         DateTime   @default(now())
+
+  @@index([elevId, la])
+  @@index([elevId, subiect])
 }

@@ -11,7 +11,7 @@ export default async function TemeProfesor() {
   if (!dbConfigurata) return <p className="p-8 text-center">Temele online funcționează când aplicația are conturi.</p>;
   const s = await cereRol("PROFESOR", "ADMIN_SCOALA");
   const teme = await db.tema.findMany({
-    where: { ...filtruTemeProfesor(s), mecanica: "calcul" },
+    where: { ...filtruTemeProfesor(s), mecanica: { in: ["calcul", "antrenament"] } },
     orderBy: { creatLa: "desc" },
     include: {
       clasa: { select: { nume: true, _count: { select: { elevi: true } } } },
@@ -23,7 +23,10 @@ export default async function TemeProfesor() {
     <main className="mx-auto max-w-5xl p-4 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-bold text-mov">Teme și teste online</h1>
-        <Link href="/profesor/calcul" className="rounded-xl bg-mov px-4 py-2 font-bold text-white hover:bg-mov-inchis">+ Temă nouă din generatorul de calcul</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/profesor/clase" className="rounded-xl bg-galben px-4 py-2 font-bold text-mov-inchis hover:brightness-95">+ Temă joc / antrenament pentru o clasă</Link>
+          <Link href="/profesor/calcul" className="rounded-xl bg-mov px-4 py-2 font-bold text-white hover:bg-mov-inchis">+ Temă din generatorul de calcul</Link>
+        </div>
       </div>
       {!teme.length && <p className="mt-6 rounded-2xl bg-white p-6 shadow">Nu ai trimis încă nicio temă. Generează o fișă și apasă „Trimite elevilor”.</p>}
       <div className="mt-6 grid gap-3">
@@ -37,7 +40,7 @@ export default async function TemeProfesor() {
               <div className="flex-1">
                 <Link href={`/profesor/teme/${t.id}`} className="text-lg font-bold text-mov hover:underline">{t.titlu}</Link>
                 <div className="text-sm text-gray-600">
-                  {t.test ? "Test" : "Temă"} · {tinta} · {t.nrItemi} exerciții{t.limitaMinute ? ` · ${t.limitaMinute} min` : ""}
+                  {t.mecanica === "antrenament" ? "🎮 Joc/antrenament" : t.test ? "Test" : "Temă"} · {tinta} · {t.nrItemi} exerciții{t.limitaMinute ? ` · ${t.limitaMinute} min` : ""}
                   {t.termen ? ` · termen ${t.termen.toLocaleDateString("ro-RO")}` : ""}
                 </div>
               </div>

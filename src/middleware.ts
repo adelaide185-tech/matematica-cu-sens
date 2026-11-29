@@ -8,13 +8,20 @@ function dbConfigurata(): boolean {
   );
 }
 
+/**
+ * RBAC: fiecare zonă e deschisă doar rolurilor ei. Ordinea contează (prefixele mai specifice întâi).
+ * Datele (al cui copil, a cui clasă) se verifică suplimentar pe server, în fiecare pagină/acțiune.
+ */
 const REGULI: { prefix: string; roluri: string[] }[] = [
   { prefix: "/admin", roluri: ["ADMIN_SCOALA"] },
+  { prefix: "/parinte", roluri: ["PARINTE"] },
+  // atelierul (manipulative) e deschis și părinților, pentru lucrul acasă cu copilul
+  { prefix: "/elev/atelier", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA", "PARINTE"] },
   { prefix: "/profesor", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/fisa", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/elev", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA"] },
   // lecții, teste și formule: comune elevilor și profesorilor
-  { prefix: "/invata", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA"] },
+  { prefix: "/invata", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA", "PARINTE"] },
 ];
 
 export async function middleware(req: NextRequest) {
@@ -35,4 +42,4 @@ export async function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/admin/:path*", "/profesor/:path*", "/fisa/:path*", "/elev/:path*", "/invata/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/parinte/:path*", "/profesor/:path*", "/fisa/:path*", "/elev/:path*", "/invata/:path*"] };

@@ -50,8 +50,8 @@ export function parolaTemporara(): string {
   return `${CUVINTE[r[0] % CUVINTE.length]}-${String(1000 + (r[1] % 9000))}`;
 }
 
-export const ROL_NUME: Record<Rol, string> = { ADMIN_SCOALA: "Administrator", PROFESOR: "Profesor", ELEV: "Elev" };
+export const ROL_NUME: Record<Rol, string> = { ADMIN_SCOALA: "Administrator", PROFESOR: "Profesor", ELEV: "Elev", PARINTE: "Părinte" };
 
 export function paginaDeStart(rol: Rol): string {
-  return rol === "ADMIN_SCOALA" ? "/admin" : rol === "PROFESOR" ? "/profesor" : "/elev";
+  return rol === "ADMIN_SCOALA" ? "/admin" : rol === "PROFESOR" ? "/profesor/clase" : rol === "PARINTE" ? "/parinte" : "/elev";
 }

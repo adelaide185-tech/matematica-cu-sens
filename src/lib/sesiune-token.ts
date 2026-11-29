@@ -3,7 +3,7 @@
  */
 import { SignJWT, jwtVerify } from "jose";
 
-export type Rol = "ADMIN_SCOALA" | "PROFESOR" | "ELEV";
+export type Rol = "ADMIN_SCOALA" | "PROFESOR" | "ELEV" | "PARINTE";
 
 export interface Sesiune {
   id: string;

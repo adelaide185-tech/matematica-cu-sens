@@ -8,6 +8,9 @@ import { pas, tranzitie } from "@/jocuri/miscare";
 import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Scena, SimetrieGrila, Tabel, Unghi } from "./MecaniciD";
 import { DegeteAfisate, DegeteInteractive } from "./Degete";
 import { Cadru10Interactiv } from "./Cadru10Interactiv";
+import { ModelBare } from "@/atelier/ModelBare";
+import { AxaSalturi } from "@/atelier/AxaSalturi";
+import { PlanseBlocuri } from "@/atelier/PlanseBlocuri";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
 
 /**
@@ -94,6 +97,12 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <Tabel titlu={m.titlu} coloane={m.coloane} randuri={m.randuri} />;
     case "grafic":
       return <Grafic titlu={m.titlu} bare={m.bare} pas={m.pas} pictograma={m.pictograma} />;
+    case "baraDesen":
+      return <ModelBare randuri={m.randuri} indiciu={indiciu} onValoare={onValoare} />;
+    case "axaSalturi":
+      return <AxaSalturi start={m.start} salturi={m.salturi} de={m.de} pana={m.pana} indiciu={indiciu} onValoare={onValoare} />;
+    case "plansa":
+      return <PlanseBlocuri mod={m.mod} a={m.a} cuSute={m.cuSute} indiciu={indiciu} onValoare={onValoare} />;
   }
 }
 
@@ -101,6 +110,7 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
 export function areIntrareProprie(m: Mecanica): boolean {
   return (
     m.tip === "blocuri" || m.tip === "ordonare" || m.tip === "magazin" ||
+    m.tip === "baraDesen" || m.tip === "axaSalturi" || m.tip === "plansa" ||
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
     (m.tip === "degete" && Boolean(m.interactiv)) ||

@@ -21,12 +21,30 @@ export function exercitiiTema(tema: Pick<Tema, "config" | "seed">, elevId: strin
 }
 
 /** Temele pe care le vede un elev: ale claselor în care e înscris și cele primite personal. */
-export function filtruTemeElev(elevId: string): Prisma.TemaWhereInput {
-  return { mecanica: "calcul", OR: [{ elevId }, { elevId: null, clasa: { elevi: { some: { elevId } } } }] };
+export function filtruTemeElev(elevId: string, mecanici: string[] = ["calcul", "antrenament"]): Prisma.TemaWhereInput {
+  return { mecanica: { in: mecanici }, OR: [{ elevId }, { elevId: null, clasa: { elevi: { some: { elevId } } } }] };
 }
 
 export async function temaPentruElev(cod: string, elevId: string) {
-  return db.tema.findFirst({ where: { cod: cod.toUpperCase(), ...filtruTemeElev(elevId) } });
+  return db.tema.findFirst({ where: { cod: cod.toUpperCase(), ...filtruTemeElev(elevId, ["calcul"]) } });
+}
+
+/** Configurația unei teme de tip „antrenament” (noțiuni + nivel + nr. exerciții). */
+export interface ConfigTemaAntrenament {
+  clasa: number;
+  subiecte: string[];
+  nivel: "usor" | "mediu" | "provocare";
+  n: number;
+  /** nivelul se adaptează fiecărui elev după stăpânire (AI Memory Engine) */
+  adaptiv?: boolean;
+}
+
+/** Linkul care pornește direct sesiunea (temă, recomandare). */
+export function linkSesiune(c: { clasa: number; subiecte: string[]; nivel: string; n: number }, extra: { tema?: string; sursa?: string } = {}): string {
+  const q = new URLSearchParams({ clasa: String(c.clasa), subiecte: c.subiecte.join(","), nivel: c.nivel, n: String(c.n) });
+  if (extra.tema) q.set("tema", extra.tema);
+  if (extra.sursa) q.set("sursa", extra.sursa);
+  return `/elev/antrenament/porneste?${q}`;
 }
 
 /** Grupele (clasele) unui profesor; administratorul vede toate clasele școlii. */

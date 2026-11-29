@@ -82,7 +82,20 @@ export type Mecanica =
   | { tip: "coordonate"; max: number; punct?: [number, number]; interactiv?: boolean }
   | { tip: "tabel"; titlu: string; coloane: [string, string]; randuri: [string, number][] }
   /** grafic cu bare sau pictogramă (un simbol = `pictograma.valoare`) */
-  | { tip: "grafic"; titlu: string; bare: { eticheta: string; valoare: number }[]; pas: number; pictograma?: { simbol: string; valoare: number } };
+  | { tip: "grafic"; titlu: string; bare: { eticheta: string; valoare: number }[]; pas: number; pictograma?: { simbol: string; valoare: number } }
+  // ── Atelier: răspunsuri construite vizual ──
+  /** modelul în bare DESENAT de copil (Singapore): trage segmentele cunoscute, apoi calculează „?” */
+  | { tip: "baraDesen"; randuri: RandBaraDesen[] }
+  /** salturi pe axa numerelor de la `start`; răspunsul = unde ajunge */
+  | { tip: "axaSalturi"; start: number; salturi: number[]; de: number; pana: number }
+  /** planșa cu blocuri U/Z/S: adaugă / ia blocuri și fă schimburile; răspunsul = numărul de pe planșă */
+  | { tip: "plansa"; mod: "construieste" | "adunare" | "scadere"; a: number; b: number; cuSute?: boolean };
+
+export interface RandBaraDesen {
+  eticheta: string;
+  parti: { valoare: number; ascuns?: boolean; culoare?: string; eticheta?: string }[];
+  total?: { valoare: number; ascuns?: boolean };
+}
 
 export type FormaPlana = "triunghi" | "patrat" | "dreptunghi" | "cerc" | "pentagon" | "hexagon" | "romb" | "trapez" | "oval";
 export type Corp = "cub" | "sfera" | "cilindru" | "con" | "paralelipiped" | "piramida";

@@ -7,6 +7,7 @@ import { deconectare } from "@/lib/actiuni-cont";
 export async function BaraCont() {
   const s = await sesiuneCurenta();
   if (!s) return null;
+  const prof = s.rol === "PROFESOR" || s.rol === "ADMIN_SCOALA";
   return (
     <div className="nu-printa flex items-center justify-between gap-3 border-b border-mov/10 bg-white px-4 py-2 text-sm">
       <Link href="/" className="flex items-center gap-2 font-bold text-mov">
@@ -15,11 +16,14 @@ export async function BaraCont() {
       </Link>
       <nav className="flex items-center gap-3">
         {s.rol === "ADMIN_SCOALA" && <Link href="/admin" className="font-semibold text-mov hover:underline">Administrare</Link>}
-        {s.rol !== "ELEV" && <Link href="/profesor" className="font-semibold text-mov hover:underline">Fișe</Link>}
-        {s.rol !== "ELEV" && <Link href="/profesor/calcul" className="font-semibold text-mov hover:underline">Calcul</Link>}
-        {s.rol !== "ELEV" && <Link href="/profesor/teme" className="font-semibold text-mov hover:underline">Teme</Link>}
+        {prof && <Link href="/profesor/clase" className="font-semibold text-mov hover:underline">Clasele mele</Link>}
+        {prof && <Link href="/profesor" className="font-semibold text-mov hover:underline">Fișe</Link>}
+        {prof && <Link href="/profesor/calcul" className="font-semibold text-mov hover:underline">Calcul</Link>}
+        {prof && <Link href="/profesor/teme" className="font-semibold text-mov hover:underline">Teme</Link>}
         {s.rol === "ELEV" && <Link href="/elev/teme" className="font-semibold text-mov hover:underline">Temele mele</Link>}
-        <Link href="/elev" className="font-semibold text-mov hover:underline">Jocuri</Link>
+        {s.rol === "PARINTE" && <Link href="/parinte" className="font-semibold text-mov hover:underline">Copiii mei</Link>}
+        {s.rol !== "PARINTE" && <Link href="/elev" className="font-semibold text-mov hover:underline">Jocuri</Link>}
+        <Link href="/elev/atelier" className="font-semibold text-mov hover:underline">Atelier</Link>
         <span className="hidden text-gray-600 md:inline">{s.nume} · {ROL_NUME[s.rol]}</span>
         <Link href="/schimba-parola" className="text-gray-600 hover:underline">Parola</Link>
         <form action={deconectare}><button className="rounded-lg bg-mov-deschis px-3 py-1 font-semibold text-mov">Ieși</button></form>

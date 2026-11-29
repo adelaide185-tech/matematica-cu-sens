@@ -23,7 +23,7 @@ export default function AtelierDegete() {
   return (
     <main className="mx-auto max-w-4xl px-4 pb-12">
       <div className="py-4">
-        <Link href="/elev" className="text-mov underline">← Înapoi la meniu</Link>
+        <Link href="/elev/atelier" className="text-mov underline">← Atelierul</Link>
       </div>
       <h1 className="text-center text-3xl font-bold text-mov sm:text-4xl">✋ Atelier: numerele pe degete</h1>
       <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-gray-700">
