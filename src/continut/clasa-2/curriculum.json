@@ -35,6 +35,17 @@
           ]
         },
         {
+          "id": "c2-l13",
+          "titlu": "Numerele până la 100 pe degete (Finger Math): zeci pe stânga, unități pe dreapta",
+          "generatoare": [
+            "antr.fm.degete"
+          ],
+          "subiecte": [
+            "fm.degete"
+          ],
+          "nota": "Recapitulare din clasa I. Pe degete se arată numerele 0–99, deci Finger Math nu acoperă concentrul 0–1000; aici sprijină calculul mental 0–100."
+        },
+        {
           "id": "c2-l02",
           "titlu": "Strategii de calcul mental 0–20: „încă unul”, trucul cu 9 și 8, completarea până la 10",
           "generatoare": [
@@ -214,16 +225,6 @@
           ],
           "aliasuri": [
             "l32"
-          ]
-        },
-        {
-          "id": "c2-l13",
-          "titlu": "Numerele pe degete (Finger Math): zeci pe stânga, unități pe dreapta",
-          "generatoare": [
-            "antr.fm.degete"
-          ],
-          "subiecte": [
-            "fm.degete"
           ]
         },
         {

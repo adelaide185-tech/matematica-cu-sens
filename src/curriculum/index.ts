@@ -38,6 +38,7 @@ const N = {
   sir: "numeratie.sir",
   extreme: "numeratie.extreme",
   cifreDate: "numeratie.cifre-date",
+  degete: "antr.fm.degete",
   romane: "numeratie.cifre-romane",
   adsc: "operatii.adunare-scadere",
   termen: "operatii.termen-necunoscut",
@@ -88,13 +89,13 @@ const C = (id: string, titlu: string, lectii: Lectie[]): Capitol => ({ id, titlu
 export const CURRICULUM: Record<Clasa, Capitol[]> = {
   1: [
     C("c1-u1", "Unitatea 1 · Numerele 0–31", [
-      L("Formarea, citirea și scrierea numerelor de la 0 la 31", [N.numaratoare, N.compun, N.vecini]),
+      L("Formarea, citirea și scrierea numerelor de la 0 la 31", [N.numaratoare, N.compun, N.vecini, N.degete]),
       L("Numere pare. Numere impare", [N.sir, N.vecini]),
       L("Compararea și ordonarea numerelor de la 0 la 31", [N.compar, N.ordon]),
     ]),
     C("c1-u2", "Unitatea 2 · Adunarea și scăderea 0–10", [
       L("Adunarea cu 1, 2, 3, 4, 5", [N.adsc, N.pb1]),
-      L("Adunarea cu 6, 7, 8, 9", [N.adsc, N.pb1]),
+      L("Adunarea cu 6, 7, 8, 9", [N.adsc, N.pb1, N.degete]),
       L("Scăderea cu 1, 2, 3, 4, 5", [N.adsc, N.af]),
       L("Scăderea cu 6, 7, 8, 9 / Aflarea unui termen necunoscut", [N.adsc, N.termen]),
     ]),
@@ -104,12 +105,12 @@ export const CURRICULUM: Record<Clasa, Capitol[]> = {
       L("Scăderea cu trecere peste ordin în concentrul 0–31", [N.adsc, N.termen]),
     ]),
     C("c1-u4", "Unitatea 4 · Numerele 0–100", [
-      L("Recunoașterea, formarea, scrierea și citirea numerelor 0–100", [N.numaratoare, N.descomp, N.compun, N.litere]),
+      L("Recunoașterea, formarea, scrierea și citirea numerelor 0–100", [N.numaratoare, N.descomp, N.compun, N.litere, N.degete]),
       L("Compararea și ordonarea numerelor 0–100", [N.compar, N.ordon, N.vecini]),
       L("Numere pare și impare. Numerația 0–100 (recapitulare)", [N.sir, N.compar, N.descomp]),
     ]),
     C("c1-u5", "Unitatea 5 · Adunarea și scăderea 0–100", [
-      L("Adunarea și scăderea fără trecere peste ordin 0–100", [N.adsc, N.pb1]),
+      L("Adunarea și scăderea fără trecere peste ordin 0–100", [N.adsc, N.pb1, N.degete]),
       L("Adunarea și scăderea cu trecere peste ordin 0–100", [N.adsc, N.termen]),
       L("Recapitularea adunării și scăderii 0–100", [N.adsc, N.termen, N.pb1, N.af]),
     ]),

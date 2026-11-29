@@ -63,3 +63,15 @@ describe("curriculumul clasei a II-a (src/continut/clasa-2)", () => {
     }
   });
 });
+
+describe("Finger Math (0–99) stă unde se potrivește concentrul", () => {
+  test("clasa a II-a: doar în Cap. 0 Recapitulare, nu în capitolele 0–1000", () => {
+    for (const c of CURRICULUM_CLASA_2.capitole)
+      for (const l of c.lectii)
+        if (l.subiecte.includes("fm.degete") || l.generatoare.includes("antr.fm.degete")) expect(c.numar, l.titlu).toBe(0);
+  });
+  test("clasa I: apare în lecțiile de numerație și calcul", () => {
+    const n = CURRICULUM[1].flatMap((c) => c.lectii).filter((l) => l.generatoare.includes("antr.fm.degete")).length;
+    expect(n).toBeGreaterThanOrEqual(3);
+  });
+});

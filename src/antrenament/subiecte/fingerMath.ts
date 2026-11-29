@@ -4,6 +4,7 @@ import { descriereMaini } from "@/motor/fingerMath";
 
 /**
  * Finger Math (fără soroban): dreapta = unitățile (mare = 5), stânga = zecile (mare = 50).
+ * Numerele 0–99: subiect de bază la clasa I; la clasa a II-a doar pentru recapitulare și calcul mental 0–100.
  * Ușor: 0–9, doar mâna dreaptă. Mediu: 10–99, ambele mâini. Provocare: calcul pornind de la mâini.
  */
 export const FM_DEGETE: Subiect = {
