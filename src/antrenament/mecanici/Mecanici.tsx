@@ -7,6 +7,7 @@ import { AxaNumerelor, Numaratoare } from "@/componente/svg/Vizual";
 import { pas, tranzitie } from "@/jocuri/miscare";
 import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Scena, SimetrieGrila, Tabel, Unghi } from "./MecaniciD";
 import { DegeteAfisate, DegeteInteractive } from "./Degete";
+import { Cadru10Interactiv } from "./Cadru10Interactiv";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
 
 /**
@@ -24,7 +25,9 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
     case "balanta":
       return <Balanta stanga={m.stanga} dreapta={m.dreapta} a={m.valStanga} b={m.valDreapta} rezolvat={rezolvat} />;
     case "cadru10":
-      return <Cadru10 a={m.a} b={m.b} op={m.operatie} lipsa={m.lipsa} indiciu={indiciu} />;
+      return m.interactiv
+        ? <Cadru10Interactiv a={m.a} op={m.operatie} lipsa={m.lipsa} cadre={m.cadre ?? (m.a + m.b > 10 ? 2 : 1)} indiciu={indiciu} onValoare={onValoare} />
+        : <Cadru10 a={m.a} b={m.b} op={m.operatie} lipsa={m.lipsa} indiciu={indiciu} />;
     case "matrice":
       return <Matrice r={m.randuri} c={m.coloane} indiciu={indiciu} total={m.arataTotal} />;
     case "grupe":
@@ -101,6 +104,7 @@ export function areIntrareProprie(m: Mecanica): boolean {
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
     (m.tip === "degete" && Boolean(m.interactiv)) ||
+    (m.tip === "cadru10" && Boolean(m.interactiv)) ||
     (m.tip === "ceas" && Boolean(m.interactiv)) ||
     (m.tip === "simetrie" && m.interactiv) ||
     (m.tip === "coordonate" && Boolean(m.interactiv))

@@ -29,7 +29,8 @@ export type Mecanica =
   | { tip: "numaratoare"; tinta: number; text: string; construieste?: boolean; ascuns?: boolean }
   | { tip: "axa"; de: number; pana: number; pas: number; marcaj?: number; alege?: boolean }
   | { tip: "balanta"; stanga: string; dreapta: string; valStanga: number; valDreapta: number; necunoscut?: "stanga" | "dreapta" }
-  | { tip: "cadru10"; a: number; b: number; operatie: "+" | "−"; /** b este necunoscut (se completează până la a + b) */ lipsa?: boolean }
+  | { tip: "cadru10"; a: number; b: number; operatie: "+" | "−"; /** b este necunoscut (se completează până la a + b) */ lipsa?: boolean;
+      /** copilul pune / taie bulinele cu click (răspuns „construit”) */ interactiv?: boolean; cadre?: 1 | 2 }
   | { tip: "matrice"; randuri: number; coloane: number; arataTotal?: boolean }
   | { tip: "grupe"; grupe: number; cate: number; simbol: string }
   | { tip: "farfurii"; total: number; farfurii: number; simbol: string }
@@ -160,6 +161,11 @@ export function raspunsPentruCopil(e: Pick<Exercitiu, "raspuns" | "mecanica">): 
     }
     if (m.tip === "fractie") return `colorează ${r.valoare} ${r.valoare === 1 ? "parte" : "părți"}`;
     if (m.tip === "coordonate") return `punctul (${Math.floor(r.valoare / 100)}, ${r.valoare % 100})`;
+    if (m.tip === "cadru10") {
+      if (m.operatie === "−") return `taie ${m.b} ${m.b === 1 ? "bulină" : "buline"}: ${m.a} − ${m.b} = ${r.valoare}`;
+      if (m.lipsa) return `pune ${r.valoare} ${r.valoare === 1 ? "bulină" : "buline"}: ${m.a} + ${r.valoare} = ${m.a + r.valoare}`;
+      return `pune ${m.b} ${m.b === 1 ? "bulină" : "buline"}: ${m.a} + ${m.b} = ${r.valoare}`;
+    }
     if (m.tip === "degete") return `${r.valoare}: ${descriereMaini(r.valoare)}`;
   }
   if (r.tip === "multime" && m.tip === "simetrie") return `colorează ${r.valori.length} pătrățele, în oglindă față de linia punctată`;
