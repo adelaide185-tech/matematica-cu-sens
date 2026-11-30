@@ -125,7 +125,7 @@ export function MainiFingerMath({ maini, interactiv = false, indiciu = 0, doarDr
 const ROSU_SUTE = "#e0483e";
 
 /** Sutele, ca jetoane de 100 (clasa a II-a, numerele 10–999): mâinile arată doar zecile și unitățile. */
-export function JetoaneSute({ sute, indiciu = 0, onSchimba }: { sute: number; indiciu?: number; onSchimba?: (s: number) => void }) {
+export function JetoaneSute({ sute, indiciu = 0, onSchimba, max = 9 }: { sute: number; indiciu?: number; onSchimba?: (s: number) => void; max?: number }) {
   return (
     <div className="mb-3 flex flex-col items-center">
       <div className="flex min-h-14 flex-wrap items-center justify-center gap-1.5" aria-label={`Sute: ${sute} ${sute === 1 ? "jeton" : "jetoane"} de 100`}>
@@ -138,7 +138,7 @@ export function JetoaneSute({ sute, indiciu = 0, onSchimba }: { sute: number; in
           <span key={i} className="flex h-12 w-14 items-center justify-center rounded-lg text-lg font-black text-white shadow" style={{ background: ROSU_SUTE }}>100</span>
         ))}
         {onSchimba && (
-          <button type="button" onClick={() => onSchimba(Math.min(9, sute + 1))} disabled={sute >= 9} aria-label="adaugă un jeton de 100"
+          <button type="button" onClick={() => onSchimba(Math.min(max, sute + 1))} disabled={sute >= max} aria-label="adaugă un jeton de 100"
             className="h-12 w-12 rounded-xl bg-white text-2xl font-bold text-mov shadow disabled:opacity-40">+</button>
         )}
       </div>
