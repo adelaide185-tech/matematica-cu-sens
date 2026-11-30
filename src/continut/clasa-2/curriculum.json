@@ -50,10 +50,12 @@
           "titlu": "Strategii de calcul mental 0–20: „încă unul”, trucul cu 9 și 8, completarea până la 10",
           "generatoare": [
             "operatii.adunare-scadere",
-            "operatii.termen-necunoscut"
+            "operatii.termen-necunoscut",
+            "antr.op.compensare"
           ],
           "subiecte": [
-            "op.termen"
+            "op.termen",
+            "op.compensare"
           ],
           "planificate": [
             "strat.inca-unul",

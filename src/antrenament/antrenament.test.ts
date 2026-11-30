@@ -82,6 +82,8 @@ function verificaMatematic(e: Omit<Exercitiu, "subiectId"> & { subiectId?: strin
     expect(m.rot % 10, e.enunt).toBe(0);
     expect(m.rot - m.b, e.enunt).toBeGreaterThan(0);
     expect(m.rot - m.b, e.enunt).toBeLessThanOrEqual(5);
+    // rotunjire la zecea următoare = prietenul lui 10 al unităților
+    if (m.rot % 100 !== 0) expect((m.b % 10) + (m.rot - m.b), e.enunt).toBe(10);
   }
   if (m.tip === "degete" && e.subiectId === "fm.degete" && clasa === 2) {
     // clasa a II-a: Finger Math doar în concentrul 10–1000

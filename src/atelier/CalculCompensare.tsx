@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { pasiCompensare, type DateCompensare } from "@/antrenament/subiecte/compensare";
+import { pasiCompensare, PRIETENII_LUI_10, type DateCompensare } from "@/antrenament/subiecte/compensare";
 
 /**
  * Calculul prin rotunjire, scris unul sub altul, cu căsuțe de completat.
@@ -16,6 +16,9 @@ export function CalculCompensare({ d, interactiv = false, rezolvat = false, onVa
   d: DateCompensare; interactiv?: boolean; rezolvat?: boolean; onValoare?: (v: number | null) => void; indiciu?: number;
 }) {
   const { adaos, partial, final } = pasiCompensare(d);
+  // rotunjire la zecea următoare: adăugăm prietenul lui 10 al cifrei unităților
+  const u = d.b % 10;
+  const laZece = d.rot % 100 !== 0 && u !== 0 && adaos === 10 - u;
   const corect: Record<Camp, number> = { rot: d.rot, adaos, partial, final };
   const [v, setV] = useState<Record<Camp, string>>({ rot: "", adaos: "", partial: "", final: "" });
   const ok = (c: Camp) => v[c] !== "" && Number(v[c]) === corect[c];
@@ -46,10 +49,26 @@ export function CalculCompensare({ d, interactiv = false, rezolvat = false, onVa
   return (
     // pe ecran mare; pe fișă (în .fisa-mecanica) mai mic și fără rupere de rând
     <div className="mx-auto w-fit text-left text-[clamp(1.4rem,4vw,2.2rem)] font-bold leading-loose tabular-nums text-mov-inchis [.fisa-mecanica_&]:text-[1.15rem] [.fisa-mecanica_&]:leading-relaxed [.fisa-mecanica_&_div]:flex-nowrap [.fisa-mecanica_&_div]:whitespace-nowrap">
+      {/* prietenii lui 10, cu perechea folosită evidențiată (doar pe ecran; pe fișă ocupă prea mult loc) */}
+      {laZece && (
+        <div className="mb-1 flex flex-wrap items-center gap-1.5 text-base font-semibold [.fisa-mecanica_&]:hidden" aria-label="Prietenii lui 10">
+          <span className="mr-1 text-gray-600">Prietenii lui 10:</span>
+          {PRIETENII_LUI_10.map(([x, y]) => {
+            const aici = (x === u && y === adaos) || (y === u && x === adaos);
+            const vizibil = aici && (interactiv ? ok("adaos") || indiciu >= 1 : rezolvat || indiciu >= 1);
+            return (
+              <span key={x} className={`rounded-xl px-2 py-0.5 tabular-nums ${vizibil ? "bg-galben text-mov-inchis ring-2 ring-galben" : "bg-mov-deschis text-mov"}`}>{x} + {y}</span>
+            );
+          })}
+        </div>
+      )}
       <div>{d.a} {s} {d.b} = ?</div>
       <div className="flex flex-wrap items-center gap-2 text-[0.85em]">
         <span>{d.b} →</span> {casuta("rot")}
         <span className="text-[0.7em] font-semibold text-gray-600">am adăugat</span> {casuta("adaos", 3)}
+        {laZece && ((interactiv && ok("adaos")) || rezolvat || (!interactiv && indiciu >= 1)) && (
+          <span className="text-[0.6em] font-semibold text-mov">({u} + {adaos} = 10)</span>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <span>{d.a} {s}</span>
