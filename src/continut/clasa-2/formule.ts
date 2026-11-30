@@ -11,7 +11,7 @@ export const FORMULE_CLASA_2: GrupFormule[] = [
       { f: "Trucul cu 9: iau 1 de la celălalt număr", ex: "9 + 7 = 10 + 6 = 16" },
       { f: "Trucul cu 8: iau 2 de la celălalt număr", ex: "8 + 6 = 10 + 4 = 14" },
       { f: "Scăderea în pași: cobor întâi la 10", ex: "13 − 5 = 13 − 3 − 2 = 8" },
-      { f: "Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50)", ex: "37 = stânga 3 degete, dreapta mare + 2" },
+      { f: "Finger Math (10–1000): sutele = jetoane de 100, stânga = zeci (mare = 50), dreapta = unități (mare = 5)", ex: "237 = 2 jetoane, stânga 3 degete, dreapta mare + 2" },
     ],
   },
   {

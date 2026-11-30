@@ -122,26 +122,63 @@ export function MainiFingerMath({ maini, interactiv = false, indiciu = 0, doarDr
   );
 }
 
-/** Afișare fixă: „Ce număr arată mâinile?” */
+const ROSU_SUTE = "#e0483e";
+
+/** Sutele, ca jetoane de 100 (clasa a II-a, numerele 10–999): mâinile arată doar zecile și unitățile. */
+export function JetoaneSute({ sute, indiciu = 0, onSchimba }: { sute: number; indiciu?: number; onSchimba?: (s: number) => void }) {
+  return (
+    <div className="mb-3 flex flex-col items-center">
+      <div className="flex min-h-14 flex-wrap items-center justify-center gap-1.5" aria-label={`Sute: ${sute} ${sute === 1 ? "jeton" : "jetoane"} de 100`}>
+        {onSchimba && (
+          <button type="button" onClick={() => onSchimba(Math.max(0, sute - 1))} disabled={!sute} aria-label="scoate un jeton de 100"
+            className="h-12 w-12 rounded-xl bg-white text-2xl font-bold text-mov shadow disabled:opacity-40">−</button>
+        )}
+        {sute === 0 && <span className="px-2 text-gray-400">nicio sută</span>}
+        {Array.from({ length: sute }, (_, i) => (
+          <span key={i} className="flex h-12 w-14 items-center justify-center rounded-lg text-lg font-black text-white shadow" style={{ background: ROSU_SUTE }}>100</span>
+        ))}
+        {onSchimba && (
+          <button type="button" onClick={() => onSchimba(Math.min(9, sute + 1))} disabled={sute >= 9} aria-label="adaugă un jeton de 100"
+            className="h-12 w-12 rounded-xl bg-white text-2xl font-bold text-mov shadow disabled:opacity-40">+</button>
+        )}
+      </div>
+      <div className="text-lg font-bold" style={{ color: ROSU_SUTE }}>Sute{indiciu >= 2 && ` · ${sute * 100}`}</div>
+    </div>
+  );
+}
+
+/** Afișare fixă: „Ce număr arată mâinile?” (de la 100 în sus, cu jetoanele sutelor). */
 export function DegeteAfisate({ valoare, indiciu, doarDreapta }: { valoare: number; indiciu: number; doarDreapta?: boolean }) {
+  if (valoare >= 100) {
+    return (
+      <div className="w-full">
+        <JetoaneSute sute={Math.floor(valoare / 100)} indiciu={indiciu} />
+        <MainiFingerMath maini={inMaini(valoare % 100)} indiciu={indiciu} />
+      </div>
+    );
+  }
   return <MainiFingerMath maini={inMaini(valoare)} indiciu={indiciu} doarDreapta={doarDreapta} />;
 }
 
 /** Interactiv: copilul ridică degetele; raportează numărul prin onValoare. */
-export function DegeteInteractive({ indiciu, doarDreapta, onValoare, initial = 0, arataNumar = false }: {
+export function DegeteInteractive({ indiciu, doarDreapta, cuSute, onValoare, initial = 0, arataNumar = false }: {
   indiciu: number;
   doarDreapta?: boolean;
+  /** sutele se pun cu jetoane de 100 (numerele 10–999) */
+  cuSute?: boolean;
   onValoare?: (v: number) => void;
   initial?: number;
   arataNumar?: boolean;
 }) {
-  const [m, setM] = useState<Maini>(() => inMaini(initial));
-  const total = dinMaini(m);
+  const [m, setM] = useState<Maini>(() => inMaini(initial % 100));
+  const [sute, setSute] = useState(cuSute ? Math.floor(initial / 100) : 0);
+  const total = sute * 100 + dinMaini(m);
   useEffect(() => onValoare?.(total), [total, onValoare]);
   return (
     <div className="w-full">
+      {cuSute && <JetoaneSute sute={sute} indiciu={indiciu} onSchimba={setSute} />}
       <MainiFingerMath maini={m} interactiv indiciu={indiciu} doarDreapta={doarDreapta} arataNumar={arataNumar} onSchimba={setM} />
-      <p className="mt-2 text-center text-sm text-gray-600">Atinge degetele ca să le ridici sau să le cobori.</p>
+      <p className="mt-2 text-center text-sm text-gray-600">Atinge degetele ca să le ridici sau să le cobori.{cuSute ? " Sutele le pui cu + și − la jetoanele roșii." : ""}</p>
     </div>
   );
 }

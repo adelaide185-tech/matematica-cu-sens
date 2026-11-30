@@ -8,7 +8,7 @@ const UNELTE = [
   { href: "/elev/atelier/bare", icon: "📏", titlu: "Model în bare", text: "Desenează problema (Singapore Math): trage segmentele, apoi află „?”.", culoare: "#6a59a7", clase: "I–IV" },
   { href: "/elev/atelier/blocuri", icon: "🧱", titlu: "Blocuri U / Z / S", text: "Construiește numere, adună cu schimb (10 U → 1 Z), scade cu împrumut.", culoare: "#2f6fd1", clase: "I–III" },
   { href: "/elev/atelier/axa", icon: "🐸", titlu: "Axa numerelor", text: "Sari din 10 în 10 și din 1 în 1; înmulțirea ca salturi egale.", culoare: "#2e9e5b", clase: "I–III" },
-  { href: "/elev/atelier/degete", icon: "✋", titlu: "Finger Math", text: "Zecile pe mâna stângă, unitățile pe dreapta.", culoare: "#e07a1f", clase: "I–II" },
+  { href: "/elev/atelier/degete", icon: "✋", titlu: "Finger Math", text: "Zecile pe mâna stângă, unitățile pe dreapta; la clasa a II-a, sutele pe jetoane (10–1000).", culoare: "#e07a1f", clase: "I–II" },
   { href: "/elev/atelier/fractii", icon: "🍕", titlu: "Fracții: colorează", text: "Colorează exact 1/4, 2/3, 3/8 dintr-o figură.", culoare: "#e0483e", clase: "II–IV" },
   { href: "/elev/atelier/ceas", icon: "🕒", titlu: "Ceasul", text: "Trage acele ceasului la ora cerută.", culoare: "#4f4183", clase: "I–III" },
   { href: "/elev/atelier/bani", icon: "🪙", titlu: "Magazinul", text: "Trage bancnotele și monedele potrivite ca să plătești exact.", culoare: "#b38f00", clase: "I–III" },

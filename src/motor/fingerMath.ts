@@ -69,6 +69,14 @@ export function descriereMana(m: Mana, zeci: boolean): string {
   return `${zeci ? "stânga" : "dreapta"}: ${parti.join(" și ")} (${v})`;
 }
 
+/** Numerele 10–999 (clasa a II-a): sutele pe jetoane de 100, zecile și unitățile pe degete. */
+export function descriereNumar(n: number): string {
+  if (n < 100) return descriereMaini(n);
+  const s = Math.floor(n / 100);
+  const jetoane = `${s === 1 ? "un jeton" : `${s} jetoane`} de 100 (${s * 100})`;
+  return n % 100 === 0 ? `${jetoane}; mâinile: niciun deget` : `${jetoane}; ${descriereMaini(n % 100)}`;
+}
+
 export function descriereMaini(n: number): string {
   const m = inMaini(n);
   return n < 10 ? descriereMana(m.dreapta, false) : `${descriereMana(m.stanga, true)}; ${descriereMana(m.dreapta, false)}`;

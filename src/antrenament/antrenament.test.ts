@@ -76,6 +76,20 @@ function verificaMatematic(e: Omit<Exercitiu, "subiectId"> & { subiectId?: strin
     // ținta se poate atinge cu salturile disponibile
     expect(Math.abs(val! - m.start) % Math.min(...m.salturi.map(Math.abs)), e.enunt).toBe(0);
   }
+  if (m.tip === "compensare") {
+    const real = m.op === "+" ? m.a + m.b : m.a - m.b;
+    expect(val, e.enunt).toBe(real);
+    expect(m.rot % 10, e.enunt).toBe(0);
+    expect(m.rot - m.b, e.enunt).toBeGreaterThan(0);
+    expect(m.rot - m.b, e.enunt).toBeLessThanOrEqual(5);
+  }
+  if (m.tip === "degete" && e.subiectId === "fm.degete" && clasa === 2) {
+    // clasa a II-a: Finger Math doar în concentrul 10–1000
+    const n = m.interactiv ? val! : m.valoare;
+    expect(n, e.enunt).toBeGreaterThanOrEqual(10);
+    expect(n, e.enunt).toBeLessThanOrEqual(1000);
+    expect(m.doarDreapta, e.enunt).toBeFalsy();
+  }
   if (m.tip === "plansa") {
     expect(val, e.enunt).toBe(m.mod === "adunare" ? m.a + m.b : m.a - m.b);
     if (m.mod === "adunare") expect(m.a % 10 + (m.b % 10)).toBeGreaterThanOrEqual(10);

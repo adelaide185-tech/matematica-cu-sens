@@ -80,11 +80,11 @@ export const CAP0: LectieTeorie[] = [
   },
   {
     lectie: "c2-l13",
-    rezumat: "Arătăm numerele până la 99 pe degete, cu metoda Finger Math: mâna stângă arată zecile, mâna dreaptă arată unitățile.",
+    rezumat: "Arătăm numerele de la 10 la 1000 cu metoda Finger Math: sutele cu jetoane de 100, zecile pe mâna stângă, unitățile pe mâna dreaptă.",
     obiective: [
-      "să arăți pe degete orice număr de la 0 la 99",
+      "să arăți orice număr de la 10 la 999: sutele cu jetoane, zecile și unitățile pe degete",
       "să citești numărul arătat de mâini",
-      "să folosești degetele ca sprijin la calculul mental 0–100",
+      "să folosești degetele ca sprijin la calculul mental în concentrul 0–1000",
     ],
     descopera: {
       text: [
@@ -96,8 +96,8 @@ export const CAP0: LectieTeorie[] = [
     sectiuni: [
       {
         titlu: "1. Unitățile pe mâna dreaptă",
-        text: ["De la 1 la 4 ridicăm degetele unul câte unul, începând cu arătătorul. 5 este degetul mare singur. 6 = degetul mare + un deget; 9 = degetul mare + patru degete."],
-        vizual: { m: { tip: "degete", valoare: 8, doarDreapta: true }, indiciu: 2, legenda: "8 = 5 + 3" },
+        text: ["Unitățile le arătăm pe mâna dreaptă: fiecare deget valorează 1, degetul mare valorează 5. De exemplu, în 18, cele 8 unități sunt degetul mare + trei degete."],
+        vizual: { m: { tip: "degete", valoare: 18 }, indiciu: 2, legenda: "18 = 10 + 8: stânga un deget, dreapta degetul mare și 3 degete" },
         regula: "Degetul mare de la mâna dreaptă = 5.",
       },
       {
@@ -106,8 +106,14 @@ export const CAP0: LectieTeorie[] = [
         vizual: { m: { tip: "degete", valoare: 70 }, indiciu: 2 },
       },
       {
-        titlu: "3. Calcul cu degetele",
-        text: ["Pentru 34 + 5, arătăm 34 și adăugăm 5 pe mâna dreaptă: ridicăm degetul mare. Mâinile arată acum 39.", "Pentru 46 − 4, coborâm 4 degete de la unități: rămâne 42."],
+        titlu: "3. Sutele: jetoane de 100",
+        text: ["Mâinile ajung până la 99. Pentru numerele mai mari punem sutele cu jetoane de 100, iar zecile și unitățile rămân pe degete. 345 = 3 jetoane de 100 + 45 pe degete."],
+        vizual: { m: { tip: "degete", valoare: 345 }, indiciu: 2, legenda: "345 = 300 + 40 + 5" },
+        regula: "Sutele pe jetoane, zecile pe stânga, unitățile pe dreapta.",
+      },
+      {
+        titlu: "4. Calcul cu degetele",
+        text: ["Pentru 234 + 5, jetoanele (200) rămân pe masă; arătăm 34 și adăugăm 5 pe mâna dreaptă: ridicăm degetul mare. Avem acum 239.", "Pentru 546 − 20, coborâm 2 degete de la zeci: rămâne 526."],
         regula: "Degetele ne ajută la început. Scopul este să vedem numărul „în minte”, fără mâini.",
       },
     ],
@@ -115,24 +121,24 @@ export const CAP0: LectieTeorie[] = [
       { enunt: "Cum arăți 62 pe degete?", pasi: ["62 = 60 + 2.", "60 pe stânga: degetul mare (50) + un deget (10).", "2 pe dreapta: două degete."], raspuns: "stânga: degetul mare și un deget; dreapta: două degete" },
       { enunt: "Mâinile arată: stânga 4 degete, dreapta degetul mare. Ce număr este?", pasi: ["Stânga: 4 degete = 40.", "Dreapta: degetul mare = 5.", "40 + 5 = 45"], raspuns: "45" },
     ],
-    deRetinut: ["Dreapta = unități (mare = 5, deget = 1).", "Stânga = zeci (mare = 50, deget = 10).", "Pe degete arătăm numerele de la 0 la 99."],
+    deRetinut: ["Dreapta = unități (mare = 5, deget = 1).", "Stânga = zeci (mare = 50, deget = 10).", "Sutele = jetoane de 100; pe degete rămân zecile și unitățile (10–999)."],
     greseli: [
       { greseala: "Inversează mâinile (zecile pe dreapta).", sfat: "Lipiți un abțibild albastru pe mâna stângă („zeci”) în primele zile." },
       { greseala: "Numără degetul mare ca 1.", sfat: "Repetați: „degetul mare face 5”, cu mâna pe masă." },
     ],
     jocAcasa: [
-      { titlu: "Ghicește numărul", materiale: "nimic, doar mâinile", cum: "Părintele arată un număr pe degete, copilul îl spune; apoi schimbați rolurile. Începeți cu 0–9, apoi până la 99." },
+      { titlu: "Ghicește numărul", materiale: "nimic, doar mâinile", cum: "Părintele arată un număr pe degete, copilul îl spune; apoi schimbați rolurile. Începeți cu 10–99, apoi adăugați jetoane de 100 (hârtiuțe pe care scrie 100)." },
     ],
     profesori: {
       cumPredam: [
-        "Finger Math este o **recapitulare** și un sprijin pentru calculul mental 0–100. Concentrul 0–1000 al clasei a II-a se lucrează cu blocuri S/Z/U și numărătoarea.",
+        "La clasa a II-a, Finger Math se lucrează **doar în concentrul 10–1000**: sutele cu jetoane de 100, zecile și unitățile pe degete. Numerele 0–9 pe o singură mână sunt materie de clasa I.",
         "Lucrăm cu palmele pe bancă: degetele „apăsate” pe bancă sunt cele numărate.",
         "Ordinea: unitățile 0–9 pe dreapta, apoi zecile pe stânga, apoi numere de două cifre, apoi ± o cifră.",
         "Folosiți atelierul interactiv „Numerele pe degete” la tablă.",
       ],
       intrebari: ["De ce degetul mare valorează 5?", "Cum arăți 50? Dar 55?", "Ce se schimbă pe mâini când adaugi 10?"],
       verificare: ["Copilul arată corect 5 numere dictate în mai puțin de un minut.", "Citește numărul arătat de colegul de bancă."],
-      diferentiere: ["**Sprijin:** doar mâna dreaptă, numere 0–9.", "**Extindere:** adunări de tipul 37 + 6 cu trecere peste zece (mâna dreaptă „se umple” și trece 10 pe stânga)."],
+      diferentiere: ["**Sprijin:** numere 10–99, fără jetoane.", "**Extindere:** adunări de tipul 37 + 6 cu trecere peste zece (mâna dreaptă „se umple” și trece 10 pe stânga)."],
       materiale: ["atelierul „Numerele pe degete” (pe ecran)", "abțibilduri colorate pentru mâini"],
     },
   },

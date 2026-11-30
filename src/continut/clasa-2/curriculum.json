@@ -5,7 +5,7 @@
     "Programa MEM clasele I–II (OM 3418/2013): capitolele și fracțiile ½, ¼",
     "Curriculumul „Matematică cu Sens” clasa a II-a (36 de lecții) și pilotul Singapore de 12 săptămâni",
     "Manualul propriu „Adunare-Scădere 0–20” (strategiile de calcul mental)",
-    "Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50)"
+    "Finger Math (doar 10–1000): sutele = jetoane de 100, stânga = zeci (mare = 50), dreapta = unități (mare = 5)"
   ],
   "capitole": [
     {
@@ -36,14 +36,14 @@
         },
         {
           "id": "c2-l13",
-          "titlu": "Numerele până la 100 pe degete (Finger Math): zeci pe stânga, unități pe dreapta",
+          "titlu": "Numerele 10–1000 pe degete (Finger Math): sutele pe jetoane, zecile pe stânga, unitățile pe dreapta",
           "generatoare": [
             "antr.fm.degete"
           ],
           "subiecte": [
             "fm.degete"
           ],
-          "nota": "Recapitulare din clasa I. Pe degete se arată numerele 0–99, deci Finger Math nu acoperă concentrul 0–1000; aici sprijină calculul mental 0–100."
+          "nota": "La clasa a II-a, Finger Math se lucrează doar în concentrul 10–1000: sutele cu jetoane de 100, zecile pe mâna stângă, unitățile pe mâna dreaptă."
         },
         {
           "id": "c2-l02",
@@ -53,8 +53,7 @@
             "operatii.termen-necunoscut"
           ],
           "subiecte": [
-            "op.termen",
-            "fm.degete"
+            "op.termen"
           ],
           "planificate": [
             "strat.inca-unul",
@@ -281,11 +280,13 @@
           "titlu": "Adunarea și scăderea cu trecere peste ordin",
           "generatoare": [
             "operatii.adunare-scadere",
-            "operatii.termen-necunoscut"
+            "operatii.termen-necunoscut",
+            "antr.op.compensare"
           ],
           "subiecte": [
             "op.adunare",
-            "op.scadere"
+            "op.scadere",
+            "op.compensare"
           ],
           "aliasuri": [
             "l35"
@@ -331,13 +332,15 @@
             "operatii.adunare-scadere",
             "operatii.termen-necunoscut",
             "probleme.o-operatie",
-            "probleme.doua-operatii"
+            "probleme.doua-operatii",
+            "antr.op.compensare"
           ],
           "subiecte": [
             "op.adunare",
             "op.scadere",
             "op.termen",
-            "pb.doua"
+            "pb.doua",
+            "op.compensare"
           ],
           "aliasuri": [
             "l37"

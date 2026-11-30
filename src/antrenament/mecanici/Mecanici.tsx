@@ -11,6 +11,7 @@ import { Cadru10Interactiv } from "./Cadru10Interactiv";
 import { ModelBare } from "@/atelier/ModelBare";
 import { AxaSalturi } from "@/atelier/AxaSalturi";
 import { PlanseBlocuri } from "@/atelier/PlanseBlocuri";
+import { CalculCompensare } from "@/atelier/CalculCompensare";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
 
 /**
@@ -51,7 +52,7 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return m.text ? <div className="text-center text-4xl font-bold text-mov-inchis sm:text-5xl">{m.text}</div> : null;
     case "degete":
       return m.interactiv
-        ? <DegeteInteractive indiciu={indiciu} doarDreapta={m.doarDreapta} onValoare={onValoare} />
+        ? <DegeteInteractive indiciu={indiciu} doarDreapta={m.doarDreapta} cuSute={m.cuSute} onValoare={onValoare} />
         : <DegeteAfisate valoare={m.valoare} indiciu={indiciu} doarDreapta={m.doarDreapta} />;
     case "fractie":
       return m.interactiv ? <FractieInteractiva forma={m.forma} parti={m.parti} onValoare={onValoare} indiciu={indiciu} /> : <FractieAfisata forma={m.forma} parti={m.parti} colorate={m.colorate} intregi={m.intregi} />;
@@ -101,6 +102,8 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <ModelBare randuri={m.randuri} indiciu={indiciu} onValoare={onValoare} />;
     case "axaSalturi":
       return <AxaSalturi start={m.start} salturi={m.salturi} de={m.de} pana={m.pana} indiciu={indiciu} onValoare={onValoare} />;
+    case "compensare":
+      return <CalculCompensare d={m} interactiv={m.interactiv} rezolvat={rezolvat} indiciu={indiciu} onValoare={onValoare} />;
     case "plansa":
       return <PlanseBlocuri mod={m.mod} a={m.a} cuSute={m.cuSute} indiciu={indiciu} onValoare={onValoare} />;
   }
@@ -110,7 +113,7 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
 export function areIntrareProprie(m: Mecanica): boolean {
   return (
     m.tip === "blocuri" || m.tip === "ordonare" || m.tip === "magazin" ||
-    m.tip === "baraDesen" || m.tip === "axaSalturi" || m.tip === "plansa" ||
+    m.tip === "baraDesen" || m.tip === "axaSalturi" || m.tip === "plansa" || (m.tip === "compensare" && Boolean(m.interactiv)) ||
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
     (m.tip === "degete" && Boolean(m.interactiv)) ||

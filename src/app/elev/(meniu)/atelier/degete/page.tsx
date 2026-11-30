@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MainiFingerMath } from "@/antrenament/mecanici/Degete";
-import { descriereMaini, dinMaini, inMaini, type Maini } from "@/motor/fingerMath";
+import { JetoaneSute, MainiFingerMath } from "@/antrenament/mecanici/Degete";
+import { descriereNumar, dinMaini, inMaini, type Maini } from "@/motor/fingerMath";
 
 /**
  * Atelier interactiv · Finger Math: spațiu liber de explorare.
@@ -13,11 +13,15 @@ export default function AtelierDegete() {
   const [maini, setMaini] = useState<Maini>(inMaini(0));
   const [indiciu, setIndiciu] = useState(1);
   const [doarDreapta, setDoarDreapta] = useState(false);
-  const n = dinMaini(maini);
+  // clasa a II-a: concentrul 10–1000, sutele pe jetoane de 100
+  const [cuSute, setCuSute] = useState(false);
+  const [sute, setSute] = useState(0);
+  const n = (cuSute ? sute * 100 : 0) + dinMaini(maini);
 
   const seteaza = (v: number) => {
-    const x = Math.max(0, Math.min(doarDreapta ? 9 : 99, Math.round(v)));
-    setMaini(inMaini(x));
+    const x = Math.max(0, Math.min(doarDreapta ? 9 : cuSute ? 999 : 99, Math.round(v)));
+    if (cuSute) setSute(Math.floor(x / 100));
+    setMaini(inMaini(x % 100));
   };
 
   return (
@@ -32,15 +36,17 @@ export default function AtelierDegete() {
       </p>
 
       <section className="mt-6 rounded-3xl bg-hartie p-5 shadow-md">
-        <MainiFingerMath maini={maini} interactiv indiciu={indiciu} doarDreapta={doarDreapta} arataNumar
+        {cuSute && <JetoaneSute sute={sute} indiciu={indiciu} onSchimba={setSute} />}
+        <MainiFingerMath maini={maini} interactiv indiciu={indiciu} doarDreapta={doarDreapta} arataNumar={!cuSute}
           onSchimba={(m) => setMaini(doarDreapta ? { ...m, stanga: { mare: false, degete: 0 } } : m)} />
-        <p className="mt-2 text-center text-gray-600">{descriereMaini(n)}</p>
+        {cuSute && <div className="mt-2 text-center text-4xl font-bold text-mov-inchis tabular-nums">{sute * 100} + {dinMaini(maini)} = {n}</div>}
+        <p className="mt-2 text-center text-gray-600">{descriereNumar(n)}</p>
       </section>
 
       <section className="mt-5 flex flex-wrap items-center justify-center gap-3">
         <label className="flex items-center gap-2 text-lg font-semibold">
           Arată numărul:
-          <input type="number" min={0} max={doarDreapta ? 9 : 99} value={n}
+          <input type="number" min={0} max={doarDreapta ? 9 : cuSute ? 999 : 99} value={n}
             onChange={(e) => seteaza(Number(e.target.value))}
             className="h-tinta w-24 rounded-2xl border-2 border-mov px-3 text-center text-2xl font-bold" />
         </label>
@@ -52,8 +58,12 @@ export default function AtelierDegete() {
 
       <section className="mt-4 flex flex-wrap justify-center gap-4 text-lg">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={doarDreapta} onChange={(e) => { setDoarDreapta(e.target.checked); setMaini(inMaini(Math.min(n % 10, 9))); }} />
-          Doar unitățile (0–9)
+          <input type="checkbox" checked={doarDreapta} onChange={(e) => { setDoarDreapta(e.target.checked); setCuSute(false); setSute(0); setMaini(inMaini(Math.min(n % 10, 9))); }} />
+          Doar unitățile (0–9, clasa I)
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={cuSute} onChange={(e) => { setCuSute(e.target.checked); setDoarDreapta(false); setSute(0); }} />
+          Cu sute pe jetoane (10–1000, clasa a II-a)
         </label>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={indiciu >= 1} onChange={(e) => setIndiciu(e.target.checked ? 2 : 0)} />

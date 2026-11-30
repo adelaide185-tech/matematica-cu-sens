@@ -39,8 +39,9 @@ export function dinSubiect(s: Subiect): Generator {
       }
       const cerinte: Cerinta[] = ex.map((e) => ({
         // pe fișă, „= ?” de la final devine „=” urmat de linia de răspuns
-        text: e.enunt.replace(/ = \?( \(|$)/, " =$1").replace(/^(.*) = \? \((.*)\)$/, "$1 = ($2)"),
-        raspuns: raspunsText(e.raspuns),
+        // calculul prin rotunjire are deja exercițiul scris în pași; în barem apar toți pașii
+        text: e.mecanica.tip === "compensare" ? "" : e.enunt.replace(/ = \?( \(|$)/, " =$1").replace(/^(.*) = \? \((.*)\)$/, "$1 = ($2)"),
+        raspuns: e.mecanica.tip === "compensare" ? e.indicii[e.indicii.length - 1] : raspunsText(e.raspuns),
         mecanica: e.mecanica,
         ...(e.raspuns.tip === "optiune" && { optiuni: e.raspuns.optiuni, alegere: true }),
         ...(e.raspuns.tip === "campuri" && { dupa: "", campuri: e.raspuns.etichete }),
@@ -65,7 +66,7 @@ const PENTRU_FISE = [
   "geo.figuri", "geo.corpuri", "geo.linii", "geo.unghiuri", "geo.numara", "geo.perimetru", "geo.arie", "geo.simetrie", "geo.coordonate",
   "date.tabel", "date.grafic", "date.pictograma",
   "mas.lungime", "mas.masa", "mas.capacitate", "timp.calendar", "timp.durata", "bani.numara", "bani.rest", "fr.procente", "fr.operatii",
-  "fr.din-obiecte", "fm.degete", "num.par-impar",
+  "fr.din-obiecte", "fm.degete", "num.par-impar", "op.compensare",
   // clasa a V-a
   "v.puteri", "v.ordine", "v.factor-comun", "v.unitate", "v.metode", "v.divizibilitate", "v.prime",
   "v.fr-echivalente", "v.fr-comparare", "v.fr-operatii", "v.zecimale", "v.zecimale-op", "v.segmente", "v.unghiuri", "v.arie-volum",

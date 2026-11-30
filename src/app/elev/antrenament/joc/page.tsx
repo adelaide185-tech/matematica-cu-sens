@@ -101,7 +101,8 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
     }
     // greșit: diagnoza greșelii (prima dată) + ajutor treptat, fără penalizare
     if (nIncercari === 1) {
-      const d = ex.raspuns.tip === "numar" || ex.raspuns.tip === "construit" ? diagnosticheaza(ex.fapt, dat) : null;
+      // la calculul prin rotunjire, pașii sunt deja pe ecran (unul sub altul), nu mai adăugăm alt panou
+      const d = (ex.raspuns.tip === "numar" || ex.raspuns.tip === "construit") && ex.mecanica.tip !== "compensare" ? diagnosticheaza(ex.fapt, dat) : null;
       primaGreseala.current = { gresit: String(Array.isArray(dat) ? dat.join(",") : dat ?? "").slice(0, 20), eroare: d?.eroare };
       setDiag(d);
     }
