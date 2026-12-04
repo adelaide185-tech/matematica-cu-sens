@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { ENGLEZA_DESCHISA } from "@/lib/cursuri";
 
 /** Cursurile platformei. Pentru un curs nou se adaugă o intrare aici (și pagina lui). */
 export const CURSURI = [
   { id: "mate", nume: "Mate cu SENS", icon: "🔢", descriere: "Matematică pentru clasele I–V: fișe, lecții, jocuri și teme", gata: true },
-  { id: "engleza", nume: "Engleză", icon: "🇬🇧", descriere: "English 4–6 ani: cuvinte ascultate, imagini și jocuri", gata: true },
+  { id: "engleza", nume: "Engleză", icon: "🇬🇧", descriere: "English 4–6 ani: cuvinte ascultate, imagini și jocuri", gata: ENGLEZA_DESCHISA },
 ] as const;
 
 /** Unde duce fiecare curs, după rolul celui conectat (fără cont: pagina de prezentare). */
@@ -26,7 +27,7 @@ export function MeniuCursuri({ rol, aliniere = "dreapta" }: { rol?: string | nul
           <Link key={c.id} href={linkCurs(c.id, rol)} className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-mov-deschis">
             <span className="text-2xl" aria-hidden>{c.icon}</span>
             <span>
-              <span className="block font-bold text-mov">{c.nume}{!c.gata && <span className="ml-2 rounded-full bg-galben px-2 py-0.5 text-xs text-mov-inchis">în curând</span>}</span>
+              <span className="block font-bold text-mov">{c.nume}{!c.gata && <span className="ml-2 rounded-full bg-galben px-2 py-0.5 text-xs text-mov-inchis">ÎN CURÂND</span>}</span>
               <span className="block text-xs text-gray-600">{c.descriere}</span>
             </span>
           </Link>

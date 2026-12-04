@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ENGLEZA_DESCHISA } from "@/lib/cursuri";
 import { CURRICULUM, NUME_CLASA } from "@/curriculum";
 import { FisaPrint } from "@/componente/FisaPrint";
 import { construiesteFisa, query, type ParametriFisa } from "@/lib/parametri";
@@ -72,7 +73,7 @@ export default function PanouProfesor() {
         </Link>
         <Link href="/profesor/engleza" className="mt-2 flex items-center gap-3 rounded-2xl bg-mov-deschis p-3 text-sm hover:brightness-95">
           <span className="text-2xl" aria-hidden>🇬🇧</span>
-          <span><b className="text-mov">Fișe English 4–6 ani</b> — ascultă și încercuiește, umbre, colorează, numără, intrusul, scrie peste litere; cu fișa educatoarei</span>
+          <span><b className="text-mov">Fișe English 4–6 ani</b>{!ENGLEZA_DESCHISA && <span className="ml-2 rounded-full bg-galben px-2 py-0.5 text-xs font-bold text-mov-inchis">ÎN CURÂND</span>} — ascultă și încercuiește, umbre, colorează, numără, intrusul, scrie peste litere; cu fișa educatoarei</span>
         </Link>
         <Link href="/profesor/clasa2" className={`mt-2 flex items-center gap-3 rounded-2xl p-3 text-sm hover:brightness-95 ${p.clasa === 2 ? "bg-mov text-white" : "bg-mov-deschis"}`}>
           <span className="text-2xl" aria-hidden>🎮</span>

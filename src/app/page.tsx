@@ -15,7 +15,7 @@ export default function Acasa() {
         </Link>
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <Image src="/brand/logo-orizontal.jpg" alt="Fabrica de Inteligență" width={420} height={142} priority className="h-auto w-[280px] rounded-2xl mix-blend-multiply sm:w-[400px]" />
-          <p className="mt-3 max-w-md text-xl font-semibold text-violet-inchis">Bună! Eu sunt <span className="text-violet">Sclipici</span>. Hai să descoperim împreună matematica și engleza! 🚀</p>
+          <p className="mt-3 max-w-md text-xl font-semibold text-violet-inchis">Bună! Eu sunt <span className="text-violet">Sclipici</span>. Hai să descoperim împreună matematica! 🚀</p>
         </div>
       </section>
 
@@ -26,7 +26,7 @@ export default function Acasa() {
             <Link key={c.id} href={linkCurs(c.id)} className={`flex items-center gap-4 rounded-3xl p-5 shadow-lg ring-4 ring-white/70 transition hover:-translate-y-0.5 hover:shadow-xl ${c.gata ? `${c.id === "engleza" ? "card-curs-engleza" : "card-curs-mate"} text-white` : "bg-white text-mov"}`}>
               <span className="text-5xl" aria-hidden>{c.icon}</span>
               <span>
-                <span className="block text-2xl font-bold">{c.nume}{!c.gata && <span className="ml-2 rounded-full bg-galben px-2 py-0.5 align-middle text-xs text-mov-inchis">în curând</span>}</span>
+                <span className="block text-2xl font-bold">{c.nume}{!c.gata && <span className="ml-2 rounded-full bg-galben px-2 py-0.5 align-middle text-xs text-mov-inchis">ÎN CURÂND</span>}</span>
                 <span className={`block text-sm ${c.gata ? "text-white/85" : "text-gray-600"}`}>{c.descriere}</span>
               </span>
             </Link>
