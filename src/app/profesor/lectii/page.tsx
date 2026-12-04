@@ -16,14 +16,14 @@ export default function LectiiProfesor() {
         </div>
         <div className="flex gap-2">
           <Link href="/profesor" className="rounded-xl bg-white px-4 py-2 font-bold text-mov shadow ring-1 ring-mov/10">📝 Fișe</Link>
-          <Link href="/elev/atelier" className="rounded-xl bg-mov px-4 py-2 font-bold text-white shadow">🧰 Atelierul</Link>
+          <Link href="/elev/materiale" className="rounded-xl bg-mov px-4 py-2 font-bold text-white shadow">🧰 Materiale virtuale</Link>
         </div>
       </header>
 
       <section className="mx-auto max-w-5xl space-y-4">
         <div className="rounded-2xl bg-galben-deschis p-4 text-gray-800">
           <b>Cum le folosiți:</b> „Proiectează la clasă” deschide lecția cu notele alături. Elevii primesc linkul lecției
-          (fără note). În <Link href="/elev/atelier" className="font-bold text-mov underline">Atelier</Link> pregătiți orice situație
+          (fără note). În <Link href="/elev/materiale" className="font-bold text-mov underline">Materiale virtuale</Link> pregătiți orice situație
           (de exemplu, o tablă a sutelor cu numere acoperite) și copiați linkul: elevii pornesc exact de acolo.
         </div>
 
@@ -46,7 +46,7 @@ export default function LectiiProfesor() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link href={`/elev/lectii/${l.id}?profesor=1`} className="rounded-xl bg-mov px-4 py-2 font-bold text-white">▶ Proiectează la clasă</Link>
                   <Link href={`/elev/lectii/${l.id}`} className="rounded-xl bg-mov-deschis px-4 py-2 font-bold text-mov">Linkul pentru elevi</Link>
-                  <Link href={`/elev/atelier?m=${l.manipulativ}`} className="rounded-xl bg-white px-4 py-2 font-bold text-mov ring-1 ring-mov/20">Deschide {m?.nume} în Atelier</Link>
+                  <Link href={`/elev/materiale?m=${l.manipulativ}`} className="rounded-xl bg-white px-4 py-2 font-bold text-mov ring-1 ring-mov/20">Deschide {m?.nume} </Link>
                 </div>
               </div>
             </details>

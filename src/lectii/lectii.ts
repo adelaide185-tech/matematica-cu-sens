@@ -484,7 +484,7 @@ export const LECTII: Lectie[] = [
       desfasurare: [
         "Colorarea numerelor care se termină în 7 scoate în evidență coloana: cifra unităților rămâne, crește cifra zecilor.",
         "Numere ascunse: copiii explică cu vecinii („e sub 124, deci cu 10 mai mare”).",
-        "În Atelier puteți pregăti propriile table cu numere acoperite și trimite linkul.",
+        "În Materiale virtuale puteți pregăti propriile table cu numere acoperite și trimite linkul.",
       ],
       intrebari: ["Ce se schimbă când cobori un rând? Dar când mergi la dreapta?", "Unde ar fi 207 dacă tabla ar continua?"],
       greseli: ["Confuzia sus/jos (−10/+10).", "La capăt de rând: crezi că după 130 urmează 140, nu 131."],

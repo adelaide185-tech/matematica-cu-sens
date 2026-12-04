@@ -16,7 +16,7 @@ Aplicația pornește la http://localhost:3000.
 
 - `/profesor`: generatorul de fișe
 - `/elev`: jocurile (Scara, Numărătoarea magică, Pizza fracțiilor)
-- `/elev/atelier`: Atelierul cu materiale (blocuri baza 10, rekenrek, cadrul de 10, axa numerelor, tabla sutelor, modelul în bară), cu link de partajare
+- `/elev/materiale`: materialele virtuale (blocuri baza 10, rekenrek, cadrul de 10, axa numerelor, tabla sutelor, modelul în bară), cu link de partajare
 - `/elev/lectii`: lecții ghidate pe materiale (clasa a II-a)
 - `/profesor/lectii`: lecțiile cu notele pentru profesor și modul „Proiectează la clasă”
 - `/fisa?...`: pagina A4 de printare

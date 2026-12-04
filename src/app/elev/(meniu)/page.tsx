@@ -162,10 +162,10 @@ export default function ZonaElev() {
               <span className="block text-white/85">Blocuri, axa numerelor, modelul în bară și altele, pas cu pas.</span>
             </span>
           </Link>
-          <Link href="/elev/atelier" className="flex items-center gap-4 rounded-3xl bg-white p-6 shadow-md ring-2 ring-mov/20 transition hover:-translate-y-1 hover:shadow-xl">
+          <Link href="/elev/materiale" className="flex items-center gap-4 rounded-3xl bg-white p-6 shadow-md ring-2 ring-mov/20 transition hover:-translate-y-1 hover:shadow-xl">
             <span className="text-6xl" aria-hidden>🧰</span>
             <span>
-              <span className="block text-2xl font-bold text-mov">Atelierul</span>
+              <span className="block text-2xl font-bold text-mov">Materiale virtuale</span>
               <span className="block text-gray-600">Lucrează liber cu materialele: construiește, mută, descoperă.</span>
             </span>
           </Link>

@@ -183,7 +183,7 @@ export function Perechi({ u, varsta, seed, inapoi, onReia }: { u: Unitate; varst
   );
 }
 
-export function FinalEn({ u, stele, inapoi, onReia }: { u: Unitate; stele: number; inapoi: string; onReia: () => void }) {
+export function FinalEn({ stele, inapoi, onReia }: { u: Unitate; stele: number; inapoi: string; onReia: () => void }) {
   useCelebrare(true, stele === 3 ? "mare" : "mica");
   useEffect(() => { spune(stele === 3 ? "Fantastic! Well done!" : "Well done!"); }, [stele]);
   return (

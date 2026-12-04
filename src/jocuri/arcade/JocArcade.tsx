@@ -68,7 +68,7 @@ export function JocArcade({ joc, viteza, intrebari, seed, inapoi, titlu, onFinal
       setFinal(f);
       onFinal?.(f);
     } else setIdx(idx + 1);
-  }, [rezultate, idx, intrebari.length, onFinal]);
+  }, [rezultate, idx, intrebari, onFinal]);
 
   /** v = null: obiectele au scăpat (timpul a expirat) */
   const raspunde = useCallback((v: string | null) => {

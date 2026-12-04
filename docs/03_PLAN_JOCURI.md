@@ -260,7 +260,7 @@ Brainingcamp oferă 18 materiale virtuale („manipulative”), lecții gata fă
 | Clock, Money, Fraction Tiles/Circles, Geoboard, Pattern Blocks, Color Tiles, Linking Cubes, Cuisenaire, XY Board | M13, M15, M14, M16 + geometrie | următoarele faze |
 | LIVE (profesorul vede ecranele elevilor) | rapoarte din `/api/progres`; vizualizare live mai târziu | de discutat |
 
-**Atelierul** (`/elev/atelier`): lucru liber cu fiecare material. Profesorul pregătește o situație și apasă „Copiază linkul pentru elevi”: starea e codificată în link (echivalentul codurilor de partajare, fără bază de date).
+**Materialele virtuale** (`/elev/materiale`, fost „Atelierul”): lucru liber cu fiecare material. Profesorul pregătește o situație și apasă „Copiază linkul pentru elevi”: starea e codificată în link (echivalentul codurilor de partajare, fără bază de date).
 
 **Lecțiile ghidate** (`/elev/lectii`, clasa a II-a): 9 lecții, 3–5 pași fiecare, concret → pictorial → abstract. Fiecare pas are verificare automată cu mesaj specific, două indicii și rezolvarea arătată după ultimul indiciu (pasul se notează „cu ajutor”, nu „greșit”). Stelele: ≥ 90% din prima → 3, ≥ 60% → 2.
 

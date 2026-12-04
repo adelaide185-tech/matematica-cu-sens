@@ -79,7 +79,7 @@ function Setari({ s, set }: { s: StareManip; set: (s: StareManip) => void }) {
 }
 
 /**
- * Atelierul: manipulativele, de folosit liber (ca „spațiul de lucru” din Brainingcamp).
+ * Materialele virtuale: manipulativele, de folosit liber (ca „spațiul de lucru” din Brainingcamp).
  * Profesorul pregătește o situație și o trimite elevilor printr-un link care păstrează starea.
  */
 export default function Atelier() {
@@ -106,7 +106,7 @@ export default function Atelier() {
   const info = MANIPULATIVE.find((m) => m.tip === tip)!;
 
   const copiazaLink = async () => {
-    const url = `${location.origin}/elev/atelier?s=${codifica(stare)}${arataNumar ? "" : "&n=0"}`;
+    const url = `${location.origin}/elev/materiale?s=${codifica(stare)}${arataNumar ? "" : "&n=0"}`;
     try {
       await navigator.clipboard.writeText(url);
     } catch {
@@ -125,7 +125,7 @@ export default function Atelier() {
     <main className="min-h-screen bg-gradient-to-b from-galben-deschis to-mov-deschis pb-12">
       <header className="flex flex-wrap items-center justify-between gap-3 p-4">
         <Link href="/elev" className="rounded-xl bg-white px-3 py-2 font-bold text-mov shadow">← Înapoi</Link>
-        <h1 className="text-2xl font-bold text-mov sm:text-3xl">🧰 Atelierul cu materiale</h1>
+        <h1 className="text-2xl font-bold text-mov sm:text-3xl">🧰 Materiale virtuale</h1>
         <Link href="/elev/lectii" className="rounded-xl bg-mov px-3 py-2 font-bold text-white shadow">Lecții ghidate →</Link>
       </header>
 

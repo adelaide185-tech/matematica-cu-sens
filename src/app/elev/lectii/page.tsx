@@ -15,7 +15,7 @@ export default function ListaLectii() {
     <main className="min-h-screen bg-gradient-to-b from-galben-deschis to-mov-deschis px-4 pb-12">
       <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 py-4">
         <Link href="/elev" className="rounded-xl bg-white px-3 py-2 font-bold text-mov shadow">← Jocuri</Link>
-        <Link href="/elev/atelier" className="rounded-xl bg-white px-3 py-2 font-bold text-mov shadow">🧰 Atelierul</Link>
+        <Link href="/elev/materiale" className="rounded-xl bg-white px-3 py-2 font-bold text-mov shadow">🧰 Materiale virtuale</Link>
       </header>
       <section className="mx-auto max-w-5xl">
         <h1 className="text-center text-3xl font-bold text-mov sm:text-4xl">Lecții cu materiale</h1>

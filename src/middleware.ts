@@ -17,6 +17,7 @@ const REGULI: { prefix: string; roluri: string[] }[] = [
   { prefix: "/parinte", roluri: ["PARINTE"] },
   // atelierul (manipulative) e deschis și părinților, pentru lucrul acasă cu copilul
   { prefix: "/elev/atelier", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA", "PARINTE"] },
+  { prefix: "/elev/materiale", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA", "PARINTE"] },
   { prefix: "/profesor", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/fisa", roluri: ["PROFESOR", "ADMIN_SCOALA"] },
   { prefix: "/elev", roluri: ["ELEV", "PROFESOR", "ADMIN_SCOALA"] },
