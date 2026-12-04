@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Quicksand } from "next/font/google";
+import "./fonturi.css";
 import "./globals.css";
-
-const quicksand = Quicksand({ subsets: ["latin", "latin-ext"], variable: "--font-quicksand", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "Matematică cu Sens · Fabrica de Inteligență",
@@ -11,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ro" className={quicksand.variable}>
+    <html lang="ro">
       <body className="antialiased">{children}</body>
     </html>
   );
