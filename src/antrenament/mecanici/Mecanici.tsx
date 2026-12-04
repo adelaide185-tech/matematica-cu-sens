@@ -5,8 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { Mecanica } from "../tipuri";
 import { AxaNumerelor, Numaratoare } from "@/componente/svg/Vizual";
 import { pas, tranzitie } from "@/jocuri/miscare";
-import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Scena, SimetrieGrila, Tabel, Unghi } from "./MecaniciD";
-import { Betisoare, Pozitie } from "./MecaniciC1";
+import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Pozitie, Scena, SimetrieGrila, Tabel, Traseu, Unghi } from "./MecaniciD";
+import { Betisoare, Pozitie as PozitieReper } from "./MecaniciC1";
 import { DegeteAfisate, DegeteInteractive } from "./Degete";
 import { Cadru10Interactiv } from "./Cadru10Interactiv";
 import { ModelBare } from "@/atelier/ModelBare";
@@ -83,6 +83,10 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <CorpSVG corp={m.corp} culoare={m.culoare} />;
     case "obiecte":
       return <Obiecte elemente={m.elemente} />;
+    case "traseu":
+      return <Traseu fel={m.fel} orientare={m.orientare} inchisa={m.inchisa} />;
+    case "pozitie":
+      return <Pozitie forma={m.forma} unde={m.unde} simbol={m.simbol} />;
     case "linie":
       return <Linie fel={m.fel} rotatie={m.rotatie} />;
     case "unghi":
@@ -101,8 +105,8 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <Grafic titlu={m.titlu} bare={m.bare} pas={m.pas} pictograma={m.pictograma} />;
     case "betisoare":
       return <Betisoare zeci={m.zeci} unitati={m.unitati} />;
-    case "pozitie":
-      return <Pozitie reper={m.reper} obiect={m.obiect} relatie={m.relatie} />;
+    case "pozitieReper":
+      return <PozitieReper reper={m.reper} obiect={m.obiect} relatie={m.relatie} />;
     case "baraDesen":
       return <ModelBare randuri={m.randuri} indiciu={indiciu} onValoare={onValoare} />;
     case "axaSalturi":

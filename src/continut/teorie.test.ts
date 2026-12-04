@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { lectiiClasa2 } from "@/continut";
+import { CURRICULUM_CLASA_1, lectiiClasa1, lectiiClasa2 } from "@/continut";
+import { TEORIE_CLASA_1 } from "@/continut/clasa-1/teorie";
+import { FORMULE_CLASA_1 } from "@/continut/clasa-1/formule";
+import { TESTE_CLASA_1 } from "@/continut/clasa-1/teste";
 import { TEORIE_CLASA_2 } from "@/continut/clasa-2/teorie";
 import { FORMULE_CLASA_2 } from "@/continut/clasa-2/formule";
 import { TESTE_CLASA_2 } from "@/continut/clasa-2/teste";
@@ -126,6 +129,59 @@ describe("testele clasei a II-a", () => {
   test("diagnosticul are câte 3 întrebări (Start, Antrenament, Campion) pe fiecare capitol", () => {
     const d = TESTE_CLASA_2.find((t) => t.id === "diagnostic")!;
     expect(d.sectiuni.length).toBe(8);
+    for (const s of d.sectiuni) expect(s.itemi.map((x) => x.nivel)).toEqual(["start", "antrenament", "campion"]);
+  });
+});
+
+describe("clasa I: teorie, formule, teste", () => {
+  const lectii = lectiiClasa1();
+
+  test("fiecare lecție din curriculum are teorie (și invers)", () => {
+    const cuTeorie = new Set(TEORIE_CLASA_1.map((t) => t.lectie));
+    for (const l of lectii) expect(cuTeorie.has(l.id), `${l.id} ${l.titlu}`).toBe(true);
+    expect(TEORIE_CLASA_1.length).toBe(lectii.length);
+  });
+
+  test("fiecare lecție are toate secțiunile, inclusiv „cum predăm”", () => {
+    for (const t of TEORIE_CLASA_1) {
+      for (const k of ["obiective", "sectiuni", "exemple", "deRetinut", "greseli", "jocAcasa"] as const) expect(t[k].length, `${t.lectie} ${k}`).toBeGreaterThan(0);
+      for (const k of ["cumPredam", "intrebari", "verificare", "diferentiere", "materiale"] as const) expect(t.profesori[k].length, `${t.lectie} ${k}`).toBeGreaterThan(0);
+      for (const r of t.recapituleaza ?? []) expect(lectii.some((l) => l.id === r), `${t.lectie} → ${r}`).toBe(true);
+    }
+  });
+
+  test("toate calculele scrise în lecții și formule sunt corecte", () => {
+    for (const t of TEORIE_CLASA_1) for (const s of toateTextele(t)) verificaCalcule(s, t.lectie);
+    for (const g of FORMULE_CLASA_1) for (const s of toateTextele(g)) verificaCalcule(s, g.titlu);
+  });
+
+  test("formulele acoperă fiecare capitol", () => {
+    expect(FORMULE_CLASA_1.map((g) => g.capitol)).toEqual(CURRICULUM_CLASA_1.capitole.map((c) => c.id));
+  });
+
+  test("„Să exersăm” are exerciții la fiecare lecție (clasa I)", () => {
+    for (const l of lectii) {
+      const ex = exercitiiLectie(l.id, exersamImplicit(l.subiecte), 1);
+      expect(ex.length, l.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  test("testele: subiecte active la clasa I, toate variantele, fără repetări", () => {
+    for (const t of TESTE_CLASA_1) {
+      for (const s of t.sectiuni) for (const it of s.itemi) expect(subiect(it.subiect)?.clase, `${t.id}: ${it.subiect}`).toContain(1);
+      for (const v of [1, 2, 3])
+        for (const baza of t.cuNivel ? [0, 1, 2] : [null]) {
+          const itemi = genereazaTest(t, v, baza);
+          expect(new Set(itemi.map((x) => x.ex.cheie)).size, `${t.id} v${v} n${baza}`).toBe(itemi.length);
+        }
+    }
+    const capitole = CURRICULUM_CLASA_1.capitole.filter((c) => c.numar > 0).map((c) => `formativ-cap${c.numar}`);
+    for (const id of capitole) expect(TESTE_CLASA_1.some((t) => t.id === id), id).toBe(true);
+  });
+
+  test("diagnosticul: 3 întrebări (Start, Antrenament, Campion) pe fiecare capitol", () => {
+    const d = TESTE_CLASA_1.find((t) => t.id === "diagnostic")!;
+    expect(d.sectiuni.length).toBe(CURRICULUM_CLASA_1.capitole.length);
     for (const s of d.sectiuni) expect(s.itemi.map((x) => x.nivel)).toEqual(["start", "antrenament", "campion"]);
   });
 });

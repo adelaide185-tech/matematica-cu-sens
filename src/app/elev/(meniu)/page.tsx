@@ -134,8 +134,8 @@ export default function ZonaElev() {
           </span>
         </Link>
 
-        {clasa === 2 && (
-          <Link href="/invata/2"
+        {clasa <= 2 && (
+          <Link href={`/invata/${clasa}`}
             className="mt-4 flex flex-wrap items-center gap-5 rounded-3xl bg-hartie p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
             <span className="text-5xl" aria-hidden>📖</span>
             <span className="flex-1">

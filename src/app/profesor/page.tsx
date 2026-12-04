@@ -24,7 +24,12 @@ export default function PanouProfesor() {
     try {
       antet = JSON.parse(localStorage.getItem(CHEIE_ANTET) ?? "{}");
     } catch {}
-    setP((x) => ({ ...x, ...antet, seed: seedNou(), data: new Date().toLocaleDateString("ro-RO") }));
+    // ?clasa=1 (din „Lecții, teste, barem”) deschide direct clasa cerută
+    const q = new URLSearchParams(window.location.search);
+    const c = Number(q.get("clasa"));
+    const deschide = c >= 1 && c <= 5 ? (c as Clasa) : null;
+    const prima = deschide ? CURRICULUM[deschide].flatMap((x) => x.lectii).find((l) => l.generatoare.length) : null;
+    setP((x) => ({ ...x, ...antet, ...(deschide && prima && { clasa: deschide, lectie: prima.id }), seed: seedNou(), data: new Date().toLocaleDateString("ro-RO") }));
   }, []);
   useEffect(() => {
     try {
@@ -49,14 +54,18 @@ export default function PanouProfesor() {
           <Link href="/profesor/lectii" className="rounded-lg bg-mov-deschis px-2.5 py-1 text-sm font-bold text-mov hover:bg-mov/20">🧱 Lecții cu materiale</Link>
         </div>
         <h1 className="mt-2 text-2xl font-bold text-mov">Generator de fișe</h1>
-        <Link href="/profesor/calcul" className="mt-3 flex items-center gap-3 rounded-2xl bg-galben-deschis p-3 text-sm hover:brightness-95">
+        <Link href={`/profesor/calcul?clasa=${p.clasa}`} className="mt-3 flex items-center gap-3 rounded-2xl bg-galben-deschis p-3 text-sm hover:brightness-95">
           <span className="text-2xl" aria-hidden>🧮</span>
           <span><b className="text-mov">Generator de calcul</b> — 5–200 de exerciții, PDF cu barem, Word, teme online</span>
         </Link>
-        <Link href="/invata/2" className="mt-2 flex items-center gap-3 rounded-2xl bg-mov-deschis p-3 text-sm hover:brightness-95">
-          <span className="text-2xl" aria-hidden>📖</span>
-          <span><b className="text-mov">Clasa a II-a: lecții, teste, barem</b> — cum predăm fiecare noțiune, test inițial și de diagnostic</span>
-        </Link>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {([1, 2] as const).map((c) => (
+            <Link key={c} href={`/invata/${c}`} className={`flex items-center gap-2 rounded-2xl p-3 text-sm hover:brightness-95 ${p.clasa === c ? "bg-mov-deschis ring-2 ring-mov/40" : "bg-mov-deschis/60"}`}>
+              <span className="text-2xl" aria-hidden>📖</span>
+              <span><b className="text-mov">{c === 1 ? "Clasa I" : "Clasa a II-a"}</b><br />lecții, teste, barem</span>
+            </Link>
+          ))}
+        </div>
         <Link href="/profesor/arcade" className="mt-2 flex items-center gap-3 rounded-2xl p-3 text-sm text-white hover:brightness-95" style={{ background: "linear-gradient(120deg, #e0483e, #6a59a7)" }}>
           <span className="text-2xl" aria-hidden>🕹️</span>
           <span><b>Jocuri arcade (clasele I–V)</b> — Baloanele, Cursa cu porți, Racheta: previzualizare și trimitere ca temă</span>

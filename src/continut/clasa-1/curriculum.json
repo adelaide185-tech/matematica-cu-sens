@@ -1,0 +1,695 @@
+{
+  "clasa": 1,
+  "versiune": "2026-12-04",
+  "surse": [
+    "Programa MEM clasele pregătitoare, I și a II-a (OMEN 3418/2013): concentrele 0–31 și 0–100, adunarea și scăderea fără/cu trecere peste ordin, probleme cu o operație",
+    "Standardele naționale de evaluare MEM I–II: 0–100 cu trecere peste ordin = nivel consolidat",
+    "Structura de pe Matepolis (clasa I) folosită doar ca reper de ordonare; textele sunt originale Mate cu Sens",
+    "Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50); cadrul de 10; modelul în bare (Singapore)"
+  ],
+  "capitole": [
+    {
+      "id": "c1-cap0",
+      "numar": 0,
+      "titlu": "Recapitulare: numerele 0–31",
+      "icon": "🔁",
+      "culoare": "#8a7fb8",
+      "lectii": [
+        {
+          "id": "c1-l01",
+          "titlu": "Numerele de la 0 la 10: numărăm, scriem, arătăm pe degete",
+          "generatoare": [
+            "antr.c1.numara",
+            "antr.fm.degete"
+          ],
+          "subiecte": [
+            "c1.numara",
+            "fm.degete"
+          ]
+        },
+        {
+          "id": "c1-l02",
+          "titlu": "Numerele de la 10 la 31: zeci și unități",
+          "generatoare": [
+            "antr.num.descompunere",
+            "antr.num.litere"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.descompunere"
+          ],
+          "aliasuri": [
+            "l1"
+          ]
+        },
+        {
+          "id": "c1-l03",
+          "titlu": "Vecinii numerelor și axa numerelor",
+          "generatoare": [
+            "antr.num.vecini",
+            "antr.num.sir"
+          ],
+          "subiecte": [
+            "num.vecini",
+            "num.sir"
+          ]
+        },
+        {
+          "id": "c1-l04",
+          "titlu": "Comparăm și ordonăm numerele până la 31",
+          "generatoare": [
+            "antr.num.comparare",
+            "numeratie.ordonare"
+          ],
+          "subiecte": [
+            "num.comparare",
+            "num.ordonare"
+          ],
+          "aliasuri": [
+            "l3"
+          ]
+        },
+        {
+          "id": "c1-l05",
+          "titlu": "Numere pare și numere impare",
+          "generatoare": [
+            "antr.num.par-impar"
+          ],
+          "subiecte": [
+            "num.par-impar"
+          ],
+          "aliasuri": [
+            "l2"
+          ]
+        },
+        {
+          "id": "c1-l06",
+          "titlu": "Al câtelea? Numerele ordinale",
+          "generatoare": [
+            "antr.c1.ordinal"
+          ],
+          "subiecte": [
+            "c1.ordinal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap1",
+      "numar": 1,
+      "titlu": "Adunarea și scăderea 0–31",
+      "icon": "➕",
+      "culoare": "#2e9e5b",
+      "lectii": [
+        {
+          "id": "c1-l07",
+          "titlu": "Adunarea până la 10: punem împreună",
+          "generatoare": [
+            "antr.c1.plus10",
+            "antr.fm.degete"
+          ],
+          "subiecte": [
+            "c1.plus10",
+            "op.cadru10"
+          ],
+          "aliasuri": [
+            "l4",
+            "l5"
+          ]
+        },
+        {
+          "id": "c1-l08",
+          "titlu": "Scăderea până la 10: luăm de la",
+          "generatoare": [
+            "antr.c1.minus10"
+          ],
+          "subiecte": [
+            "c1.minus10"
+          ],
+          "aliasuri": [
+            "l6",
+            "l7"
+          ]
+        },
+        {
+          "id": "c1-l09",
+          "titlu": "Prietenii lui 10: perechile care fac 10",
+          "generatoare": [
+            "antr.c1.perechi10"
+          ],
+          "subiecte": [
+            "c1.perechi10",
+            "op.cadru10"
+          ]
+        },
+        {
+          "id": "c1-l10",
+          "titlu": "Numărul care lipsește: balanța (0–20)",
+          "generatoare": [
+            "antr.c1.termen"
+          ],
+          "subiecte": [
+            "c1.termen"
+          ]
+        },
+        {
+          "id": "c1-l11",
+          "titlu": "Adunarea și scăderea 0–20, fără trecere peste ordin",
+          "generatoare": [
+            "antr.c1.plus20",
+            "antr.c1.minus20"
+          ],
+          "subiecte": [
+            "c1.plus20",
+            "c1.minus20"
+          ],
+          "aliasuri": [
+            "l8"
+          ]
+        },
+        {
+          "id": "c1-l12",
+          "titlu": "Adunarea cu trecere peste 10: completăm până la 10",
+          "generatoare": [
+            "antr.c1.plus-peste10",
+            "antr.op.cadru10"
+          ],
+          "subiecte": [
+            "c1.plus-peste10",
+            "op.cadru10"
+          ],
+          "aliasuri": [
+            "l9"
+          ]
+        },
+        {
+          "id": "c1-l13",
+          "titlu": "Scăderea cu trecere peste 10: coborâm la 10",
+          "generatoare": [
+            "antr.c1.minus-peste10"
+          ],
+          "subiecte": [
+            "c1.minus-peste10",
+            "op.cadru10"
+          ],
+          "aliasuri": [
+            "l10"
+          ]
+        },
+        {
+          "id": "c1-l14",
+          "titlu": "Calculăm până la 31 (recapitulare)",
+          "generatoare": [
+            "antr.c1.calc31",
+            "antr.pb.una"
+          ],
+          "subiecte": [
+            "c1.calc31",
+            "pb.una"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap2",
+      "numar": 2,
+      "titlu": "Numerele naturale 0–100",
+      "icon": "🔢",
+      "culoare": "#2f6fd1",
+      "lectii": [
+        {
+          "id": "c1-l15",
+          "titlu": "Zecile întregi: 10, 20, 30, …, 100",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "antr.num.sir"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.sir"
+          ]
+        },
+        {
+          "id": "c1-l16",
+          "titlu": "Formăm numerele până la 100 din zeci și unități",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "numeratie.descompunere",
+            "numeratie.compunere"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.descompunere"
+          ],
+          "aliasuri": [
+            "l11"
+          ]
+        },
+        {
+          "id": "c1-l17",
+          "titlu": "Citim și scriem numerele până la 100",
+          "generatoare": [
+            "numeratie.litere"
+          ],
+          "subiecte": [
+            "num.litere"
+          ]
+        },
+        {
+          "id": "c1-l18",
+          "titlu": "Numerele până la 100 pe degete (Finger Math)",
+          "generatoare": [
+            "antr.fm.degete"
+          ],
+          "subiecte": [
+            "fm.degete"
+          ]
+        },
+        {
+          "id": "c1-l19",
+          "titlu": "Vecinii; numărăm din 2 în 2, din 5 în 5, din 10 în 10",
+          "generatoare": [
+            "numeratie.vecini",
+            "numeratie.sir"
+          ],
+          "subiecte": [
+            "num.vecini",
+            "num.sir",
+            "num.par-impar"
+          ],
+          "aliasuri": [
+            "l13"
+          ]
+        },
+        {
+          "id": "c1-l20",
+          "titlu": "Comparăm și ordonăm numerele până la 100",
+          "generatoare": [
+            "numeratie.comparare",
+            "numeratie.ordonare"
+          ],
+          "subiecte": [
+            "num.comparare",
+            "num.ordonare"
+          ],
+          "aliasuri": [
+            "l12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap3",
+      "numar": 3,
+      "titlu": "Adunarea și scăderea 0–100, fără trecere peste ordin",
+      "icon": "🧮",
+      "culoare": "#e07a1f",
+      "lectii": [
+        {
+          "id": "c1-l21",
+          "titlu": "Adunăm și scădem zeci întregi",
+          "generatoare": [
+            "antr.c1.zeci"
+          ],
+          "subiecte": [
+            "c1.zeci"
+          ]
+        },
+        {
+          "id": "c1-l22",
+          "titlu": "ZU ± U: adunăm și scădem unități",
+          "generatoare": [
+            "antr.c1.zu-u"
+          ],
+          "subiecte": [
+            "c1.zu-u"
+          ]
+        },
+        {
+          "id": "c1-l23",
+          "titlu": "ZU ± Z și ZU ± ZU: zeci cu zeci, unități cu unități",
+          "generatoare": [
+            "antr.c1.zu-zu"
+          ],
+          "subiecte": [
+            "c1.zu-zu"
+          ],
+          "aliasuri": [
+            "l14"
+          ]
+        },
+        {
+          "id": "c1-l24",
+          "titlu": "Ordinea termenilor; grupăm prietenii lui 10",
+          "generatoare": [
+            "antr.c1.ordine"
+          ],
+          "subiecte": [
+            "c1.ordine"
+          ]
+        },
+        {
+          "id": "c1-l25",
+          "titlu": "Proba adunării și a scăderii",
+          "generatoare": [
+            "antr.c1.proba"
+          ],
+          "subiecte": [
+            "c1.proba"
+          ]
+        },
+        {
+          "id": "c1-l26",
+          "titlu": "Aflarea numărului necunoscut (0–100)",
+          "generatoare": [
+            "antr.c1.termen"
+          ],
+          "subiecte": [
+            "c1.termen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap4",
+      "numar": 4,
+      "titlu": "Adunarea și scăderea 0–100, cu trecere peste ordin",
+      "icon": "⤴️",
+      "culoare": "#d9534f",
+      "lectii": [
+        {
+          "id": "c1-l27",
+          "titlu": "Până la zecea următoare: strategia „prin 10”",
+          "generatoare": [
+            "antr.c1.completare"
+          ],
+          "subiecte": [
+            "c1.completare"
+          ]
+        },
+        {
+          "id": "c1-l28",
+          "titlu": "Adunarea cu trecere peste ordin până la 100",
+          "generatoare": [
+            "antr.c1.trecere-plus"
+          ],
+          "subiecte": [
+            "c1.trecere-plus"
+          ],
+          "aliasuri": [
+            "l15"
+          ]
+        },
+        {
+          "id": "c1-l29",
+          "titlu": "Scăderea cu trecere peste ordin până la 100",
+          "generatoare": [
+            "antr.c1.trecere-minus"
+          ],
+          "subiecte": [
+            "c1.trecere-minus"
+          ]
+        },
+        {
+          "id": "c1-l30",
+          "titlu": "Adunări repetate și scăderi repetate",
+          "generatoare": [
+            "antr.c1.repetat"
+          ],
+          "subiecte": [
+            "c1.repetat"
+          ]
+        },
+        {
+          "id": "c1-l31",
+          "titlu": "Dublul și jumătatea unui număr",
+          "generatoare": [
+            "antr.c1.dublu"
+          ],
+          "subiecte": [
+            "c1.dublu"
+          ],
+          "nivel2": true,
+          "nota": "Extindere: pregătește înmulțirea și împărțirea din clasa a II-a."
+        },
+        {
+          "id": "c1-l32",
+          "titlu": "Recapitulare: adunarea și scăderea 0–100",
+          "generatoare": [
+            "antr.c1.zu-zu",
+            "antr.c1.trecere-plus",
+            "antr.c1.trecere-minus",
+            "antr.pb.una"
+          ],
+          "subiecte": [
+            "c1.zu-zu",
+            "c1.trecere-plus",
+            "c1.trecere-minus",
+            "c1.termen"
+          ],
+          "aliasuri": [
+            "l16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap5",
+      "numar": 5,
+      "titlu": "Probleme",
+      "icon": "🧩",
+      "culoare": "#b5651d",
+      "lectii": [
+        {
+          "id": "c1-l33",
+          "titlu": "Ce ne spune o problemă: date, întrebare, operație",
+          "generatoare": [
+            "antr.pb.una",
+            "antr.pb.af"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.af"
+          ]
+        },
+        {
+          "id": "c1-l34",
+          "titlu": "Desenăm problema: modelul în bare",
+          "generatoare": [
+            "antr.pb.una"
+          ],
+          "subiecte": [
+            "pb.una"
+          ]
+        },
+        {
+          "id": "c1-l35",
+          "titlu": "„Cu atât mai mult”, „cu atât mai puțin”",
+          "generatoare": [
+            "antr.pb.una"
+          ],
+          "subiecte": [
+            "pb.una"
+          ]
+        },
+        {
+          "id": "c1-l36",
+          "titlu": "Probleme cu două operații",
+          "generatoare": [
+            "antr.pb.doua"
+          ],
+          "subiecte": [
+            "pb.doua"
+          ],
+          "nivel2": true,
+          "nota": "Extindere: programa clasei I cere probleme cu o operație; cele cu două operații pregătesc clasa a II-a."
+        },
+        {
+          "id": "c1-l37",
+          "titlu": "Inventăm probleme",
+          "generatoare": [
+            "antr.pb.una",
+            "antr.pb.af"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.af"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap6",
+      "numar": 6,
+      "titlu": "Orientare și geometrie",
+      "icon": "📐",
+      "culoare": "#2a9d8f",
+      "lectii": [
+        {
+          "id": "c1-l38",
+          "titlu": "Unde se află? Poziții, interior și exterior",
+          "generatoare": [
+            "antr.c1.pozitii"
+          ],
+          "subiecte": [
+            "c1.pozitii"
+          ]
+        },
+        {
+          "id": "c1-l39",
+          "titlu": "Linii: dreaptă, curbă, frântă",
+          "generatoare": [
+            "antr.c1.linii"
+          ],
+          "subiecte": [
+            "c1.linii"
+          ],
+          "nivel2": true
+        },
+        {
+          "id": "c1-l40",
+          "titlu": "Figuri plane: pătrat, dreptunghi, triunghi, cerc",
+          "generatoare": [
+            "antr.geo.figuri",
+            "antr.geo.numara"
+          ],
+          "subiecte": [
+            "geo.figuri",
+            "geo.numara"
+          ],
+          "aliasuri": [
+            "l17"
+          ]
+        },
+        {
+          "id": "c1-l41",
+          "titlu": "Corpuri: cub, sferă, cilindru, con",
+          "generatoare": [
+            "antr.geo.corpuri"
+          ],
+          "subiecte": [
+            "geo.corpuri"
+          ],
+          "aliasuri": [
+            "l18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap7",
+      "numar": 7,
+      "titlu": "Măsurări: lungime, capacitate, masă, timp, bani",
+      "icon": "📏",
+      "culoare": "#8c6d1f",
+      "lectii": [
+        {
+          "id": "c1-l42",
+          "titlu": "Măsurăm lungimea: palma, pasul, centimetrul",
+          "generatoare": [
+            "antr.mas.lungime"
+          ],
+          "subiecte": [
+            "mas.lungime"
+          ],
+          "aliasuri": [
+            "l19"
+          ]
+        },
+        {
+          "id": "c1-l43",
+          "titlu": "Capacitatea: paharul și litrul",
+          "generatoare": [
+            "antr.mas.capacitate"
+          ],
+          "subiecte": [
+            "mas.capacitate"
+          ],
+          "aliasuri": [
+            "l20"
+          ]
+        },
+        {
+          "id": "c1-l44",
+          "titlu": "Masa: mai greu, mai ușor; kilogramul",
+          "generatoare": [
+            "antr.mas.masa"
+          ],
+          "subiecte": [
+            "mas.masa"
+          ],
+          "nivel2": true
+        },
+        {
+          "id": "c1-l45",
+          "titlu": "Ziua, săptămâna, lunile și anotimpurile",
+          "generatoare": [
+            "antr.timp.calendar"
+          ],
+          "subiecte": [
+            "timp.calendar"
+          ],
+          "aliasuri": [
+            "l22"
+          ]
+        },
+        {
+          "id": "c1-l46",
+          "titlu": "Ceasul: ora fixă și jumătatea de oră",
+          "generatoare": [
+            "masuri.ceas"
+          ],
+          "subiecte": [
+            "timp.ceas"
+          ],
+          "aliasuri": [
+            "l21"
+          ]
+        },
+        {
+          "id": "c1-l47",
+          "titlu": "Banii: leul, monede și bancnote",
+          "generatoare": [
+            "antr.bani.numara"
+          ],
+          "subiecte": [
+            "bani.numara",
+            "bani.plateste"
+          ],
+          "aliasuri": [
+            "l23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1-cap8",
+      "numar": 8,
+      "titlu": "Organizarea datelor",
+      "icon": "📊",
+      "culoare": "#5b8def",
+      "lectii": [
+        {
+          "id": "c1-l48",
+          "titlu": "Sortăm și numărăm: tabele simple",
+          "generatoare": [
+            "antr.date.tabel"
+          ],
+          "subiecte": [
+            "date.tabel"
+          ]
+        },
+        {
+          "id": "c1-l49",
+          "titlu": "Pictograme: desenăm datele",
+          "generatoare": [
+            "antr.date.pictograma"
+          ],
+          "subiecte": [
+            "date.pictograma"
+          ]
+        }
+      ]
+    }
+  ]
+}

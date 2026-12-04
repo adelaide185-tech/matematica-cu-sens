@@ -52,7 +52,8 @@ Testele verifică fiecare generator, pentru fiecare clasă și fiecare nivel, pe
 | Folder | Conținut |
 |---|---|
 | `src/motor/` | motorul de exerciții: `rng.ts` (seed reproductibil), `tipuri.ts`, `limba.ts` (numere în litere, acordul cu „de”), `barem.ts` (FB/B/S/I, note), `fisa.ts` (compunerea fișelor), `generatoare/*` |
-| `src/curriculum/` | mapa curriculară: lecțiile Eduten (cl. I, III, IV), curriculumul „Matematică cu Sens” (cl. II), programa (cl. V) |
+| `src/curriculum/` | mapa curriculară: curriculumul „Matematică cu Sens” (cl. I și II, din `src/continut/clasa-N`), lecțiile Eduten (cl. III, IV), programa (cl. V) |
+| `src/continut/` | cl. I și II: curriculum (JSON), teorie pe lecții, formule, teste (inițial, diagnostic, pe capitol, final); registrul `clase.ts` alimentează paginile `/invata/1` și `/invata/2` |
 | `src/componente/svg/` | desenele SVG comune fișelor și jocurilor: numărătoare, fracții, ceas, axa numerelor |
 | `src/componente/FisaPrint.tsx` | fișa A4 (antet, itemi, spațiu de lucru, rezolvări, barem) |
 | `src/manipulative/` | materialele virtuale: logica pură (`logica.ts`, testată), componentele interactive, starea + linkul de partajare (`stare.ts`) |

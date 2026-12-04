@@ -70,6 +70,10 @@ export type Mecanica =
   | { tip: "figura"; forma: FormaPlana; rotatie: number; culoare: string; axa?: number }
   | { tip: "corp"; corp: Corp; culoare: string }
   | { tip: "obiecte"; elemente: string[] }
+  /** clasa I: linie dreaptă / curbă / frântă, deschisă sau închisă, orizontală / verticală / oblică */
+  | { tip: "traseu"; fel: "dreapta" | "curba" | "franta"; orientare?: "orizontala" | "verticala" | "oblica"; inchisa?: boolean }
+  /** clasa I: un obiect în interiorul, în exteriorul sau pe frontiera unei figuri */
+  | { tip: "pozitie"; forma: "cerc" | "patrat" | "triunghi"; unde: "interior" | "exterior" | "frontiera"; simbol: string }
   | { tip: "linie"; fel: "punct" | "dreapta" | "semidreapta" | "segment" | "paralele" | "perpendiculare" | "concurente"; rotatie: number }
   | { tip: "unghi"; grade: number; rotatie: number }
   /** mai multe figuri împrăștiate (pentru numărare) */
@@ -87,7 +91,7 @@ export type Mecanica =
   /** mănunchiuri de câte 10 bețișoare + bețișoare libere (zeci și unități, fără cifre) */
   | { tip: "betisoare"; zeci: number; unitati: number }
   /** orientare spațială: un obiect așezat față de un reper (sau în interiorul / exteriorul unui chenar) */
-  | { tip: "pozitie"; reper: string; obiect: string; relatie: RelatieSpatiala }
+  | { tip: "pozitieReper"; reper: string; obiect: string; relatie: RelatieSpatiala }
 
   // ── Atelier: răspunsuri construite vizual ──
   /** modelul în bare DESENAT de copil (Singapore): trage segmentele cunoscute, apoi calculează „?” */

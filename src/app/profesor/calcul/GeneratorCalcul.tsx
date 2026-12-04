@@ -10,6 +10,7 @@ import {
   type Bloc, type ConfigCalcul, type OpSimbol, type TipOperatie, type VariantaMentala,
 } from "@/motor/calcul/tipuri";
 import { seedNou } from "@/motor/rng";
+import { SABLOANE_CLASA_1, type Sablon } from "@/motor/calcul/sabloane";
 import { exportCsv, exportDocx } from "@/lib/export-calcul";
 import { creeazaTemaCalcul } from "@/lib/actiuni-teme";
 
@@ -30,6 +31,8 @@ export function GeneratorCalcul({ grupe, online }: { grupe: Grupa[]; online: boo
   const [gata, setGata] = useState(false);
   const [vedere, setVedere] = useState<"elev" | "raspunsuri" | "barem">("elev");
   const [exportInCurs, setExportInCurs] = useState(false);
+  const [deschisSabloane, setDeschisSabloane] = useState(false);
+  const [ales, setAles] = useState<string | null>(null);
 
   // ultima configurație a profesorului (doar în acest browser) + seed nou
   useEffect(() => {
@@ -40,6 +43,8 @@ export function GeneratorCalcul({ grupe, online }: { grupe: Grupa[]; online: boo
     } catch {
       setCfg((c) => ({ ...c, seed: seedNou() }));
     }
+    // venit din „Clasa I” (/invata/1, /profesor?clasa=1): șabloanele clasei I sunt deschise
+    if (new URLSearchParams(window.location.search).get("clasa") === "1") setDeschisSabloane(true);
     setGata(true);
   }, []);
   useEffect(() => {
@@ -65,6 +70,10 @@ export function GeneratorCalcul({ grupe, online }: { grupe: Grupa[]; online: boo
   const setTotal = (n: number) => setCfg((x) => ({ ...x, blocuri: distribuie(x.blocuri, Math.min(NR_MAX, Math.max(NR_MIN, n))) }));
   const regenereaza = (id: string) => setCfg((x) => ({ ...x, inlocuiri: { ...x.inlocuiri, [id]: (x.inlocuiri[id] ?? 0) + 1 } }));
   const altele = () => set({ seed: seedNou(), inlocuiri: {} });
+  const aplicaSablon = (sb: Sablon) => {
+    setAles(sb.id);
+    setCfg((x) => ({ ...x, blocuri: sb.blocuri.map((b) => ({ ...b })), amesteca: !!sb.amesteca, inlocuiri: {}, seed: seedNou(), antet: { ...x.antet, titlu: sb.antet } }));
+  };
 
   const exporta = async (f: () => Promise<void> | void) => {
     setExportInCurs(true);
@@ -84,6 +93,19 @@ export function GeneratorCalcul({ grupe, online }: { grupe: Grupa[]; online: boo
         </div>
         <h1 className="mt-2 text-2xl font-bold text-mov">Generator de calcul</h1>
         <p className="text-sm text-gray-600">Fișe cu 5–200 de exerciții, pe tipuri de operații, intervale și condiții alese de tine.</p>
+
+        <details open={deschisSabloane} onToggle={(e) => setDeschisSabloane((e.target as HTMLDetailsElement).open)} className="mt-4 rounded-2xl bg-galben-deschis p-3">
+          <summary className="cursor-pointer font-bold text-mov">⚡ Șabloane rapide · Clasa I</summary>
+          <p className="mt-1 text-xs text-gray-600">Pe concentrele programei. Numărul de exerciții e ales ca să nu se repete; îl poți schimba mai jos.</p>
+          <div className="mt-2 grid gap-1.5">
+            {SABLOANE_CLASA_1.map((sb) => (
+              <button key={sb.id} type="button" onClick={() => aplicaSablon(sb)} aria-pressed={ales === sb.id}
+                className={`rounded-xl px-3 py-2 text-left text-sm ${ales === sb.id ? "bg-mov text-white" : "bg-white text-cerneala hover:bg-mov/10"}`}>
+                <b>{sb.titlu}</b> <span className={ales === sb.id ? "text-white/80" : "text-gray-500"}>· {sb.blocuri.reduce((a, b) => a + b.nr, 0)} ex. · {sb.descriere}</span>
+              </button>
+            ))}
+          </div>
+        </details>
 
         <Sectiune titlu="1. Câte exerciții">
           <div className="grid grid-cols-6 gap-1.5">

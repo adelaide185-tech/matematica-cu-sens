@@ -446,7 +446,7 @@ function exGeometrie(rng: Rng, ctx: CtxC1): ExercitiuC1 {
       const optiuni = chenar ? ["în interior", "în exterior"] : ["în stânga", "în dreapta", "deasupra", "dedesubt"];
       const corect = textRelatie(relatie);
       const fata = chenar ? "chenarului" : `${NUME_REPERE[reper]}`;
-      const m: Mecanica = { tip: "pozitie", reper, obiect, relatie };
+      const m: Mecanica = { tip: "pozitieReper", reper, obiect, relatie };
       return ex({
         capitol: "geometrie", cheie: `geo.poz:${obiect}:${chenar ? "chenar" : reper}:${relatie}`, fapt: `poz:${relatie}`, ecran: "intrebare", dificultate: 1,
         enunt: chenar ? `Unde este ${NUME_OBIECTE[obiect]} față de chenar?` : `Unde este ${NUME_OBIECTE[obiect]} față de ${NUME_REPERE[reper]}?`,

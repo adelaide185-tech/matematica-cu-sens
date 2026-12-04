@@ -118,7 +118,50 @@ export function CorpSVG({ corp, culoare }: { corp: Corp; culoare: string }) {
 }
 
 export function Obiecte({ elemente }: { elemente: string[] }) {
-  return <div className="flex justify-center gap-4 text-6xl">{elemente.map((e, i) => <span key={i}>{e}</span>)}</div>;
+  // multe obiecte (numărare până la 20): mai mici, în grupe de câte 5, ca să se poată număra ușor
+  if (elemente.length > 8) {
+    const grupe = Array.from({ length: Math.ceil(elemente.length / 5) }, (_, g) => elemente.slice(g * 5, g * 5 + 5));
+    return (
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-4xl">
+        {grupe.map((g, k) => <span key={k} className="flex gap-1 rounded-xl bg-white/60 px-2 py-1">{g.map((e, i) => <span key={i}>{e}</span>)}</span>)}
+      </div>
+    );
+  }
+  return <div className="flex flex-wrap justify-center gap-4 text-6xl">{elemente.map((e, i) => <span key={i}>{e}</span>)}</div>;
+}
+
+// ───────── clasa I: linii și poziții ─────────
+
+const TRASEE = {
+  dreapta: "M30,90 L290,90",
+  curba: "M30,100 C80,20 130,160 180,80 S260,40 290,90",
+  franta: "M30,120 L90,50 L150,120 L210,50 L290,110",
+} as const;
+const INCHISE = {
+  curba: "M160,25 C250,25 290,85 250,130 C210,175 90,170 60,125 C30,80 80,25 160,25 Z",
+  franta: "M70,40 L250,30 L280,110 L170,160 L40,130 Z",
+} as const;
+
+export function Traseu({ fel, orientare, inchisa }: { fel: "dreapta" | "curba" | "franta"; orientare?: "orizontala" | "verticala" | "oblica"; inchisa?: boolean }) {
+  const d = inchisa && fel !== "dreapta" ? INCHISE[fel] : TRASEE[fel];
+  const rot = inchisa ? 0 : orientare === "verticala" ? 90 : orientare === "oblica" ? -35 : 0;
+  return (
+    <svg viewBox="0 0 320 180" className="mx-auto w-full max-w-md" role="img" aria-label="Desen cu o linie">
+      {/* rotită, linia se micșorează ca să încapă în desen */}
+      <g transform={rot ? `translate(160 90) rotate(${rot}) scale(0.62) translate(-160 -90)` : undefined}><path d={d} fill="none" stroke="#2c2350" strokeWidth={rot ? 8 : 5} strokeLinejoin="round" strokeLinecap="round" /></g>
+    </svg>
+  );
+}
+
+export function Pozitie({ forma, unde, simbol }: { forma: "cerc" | "patrat" | "triunghi"; unde: "interior" | "exterior" | "frontiera"; simbol: string }) {
+  const contur = forma === "cerc" ? <circle cx="160" cy="100" r="70" /> : forma === "patrat" ? <rect x="90" y="30" width="140" height="140" /> : <polygon points="160,25 245,170 75,170" />;
+  const [x, y] = unde === "interior" ? [160, 118] : unde === "exterior" ? [282, 40] : forma === "cerc" ? [230, 100] : forma === "patrat" ? [230, 100] : [118, 98];
+  return (
+    <svg viewBox="0 0 320 200" className="mx-auto w-full max-w-sm" role="img" aria-label={`Un obiect și o figură`}>
+      <g fill="#6a59a722" stroke="#2c2350" strokeWidth="4">{contur}</g>
+      <text x={x} y={y} fontSize="34" textAnchor="middle" dominantBaseline="middle">{simbol}</text>
+    </svg>
+  );
 }
 
 // ───────── linii și unghiuri ─────────

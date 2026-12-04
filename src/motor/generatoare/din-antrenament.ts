@@ -67,6 +67,11 @@ const PENTRU_FISE = [
   "date.tabel", "date.grafic", "date.pictograma",
   "mas.lungime", "mas.masa", "mas.capacitate", "timp.calendar", "timp.durata", "bani.numara", "bani.rest", "fr.procente", "fr.operatii",
   "fr.din-obiecte", "fm.degete", "num.par-impar", "op.compensare",
+  // clasa I: calcul pe concentre, numerație 0–31, probleme 0–20, orientare și linii
+  "c1.numara", "c1.ordinal", "c1.plus10", "c1.minus10", "c1.perechi10", "c1.plus20", "c1.minus20", "c1.plus-peste10", "c1.minus-peste10",
+  "c1.calc31", "c1.zeci", "c1.zu-u", "c1.zu-zu", "c1.trecere-plus", "c1.trecere-minus", "c1.completare", "c1.termen", "c1.proba",
+  "c1.ordine", "c1.repetat", "c1.dublu", "c1.pozitii", "c1.linii",
+  "num.vecini", "num.comparare", "num.sir", "num.descompunere", "num.litere", "pb.una", "pb.doua", "pb.af", "op.cadru10",
   // clasa a V-a
   "v.puteri", "v.ordine", "v.factor-comun", "v.unitate", "v.metode", "v.divizibilitate", "v.prime",
   "v.fr-echivalente", "v.fr-comparare", "v.fr-operatii", "v.zecimale", "v.zecimale-op", "v.segmente", "v.unghiuri", "v.arie-volum",
