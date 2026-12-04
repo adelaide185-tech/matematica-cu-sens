@@ -12,6 +12,8 @@ import { VizualExercitiu, areIntrareProprie } from "@/antrenament/mecanici/Mecan
 import { seedNou } from "@/motor/rng";
 import { Tastatura } from "@/jocuri/componente";
 import { tranzitie, useCelebrare } from "@/jocuri/miscare";
+import { diagnosticheaza, type Diagnoza } from "@/servicii/diagnoza";
+import { PanouExplicatie } from "@/antrenament/PanouExplicatie";
 
 const LAUDE = ["Bravo!", "Foarte bine!", "Super!", "Ai reușit!", "Excelent!", "Așa da!"];
 const INCURAJARI = ["Hai să ne uităm împreună.", "Aproape! Uite un ajutor:", "Nicio problemă, încercăm pas cu pas."];
@@ -52,6 +54,8 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
   const [campActiv, setCampActiv] = useState(0);
   const [blocat, setBlocat] = useState(false);
   const [sunet, setSunet] = useState(false);
+  const [diag, setDiag] = useState<Diagnoza | null>(null);
+  const primaGreseala = useRef<{ gresit?: string; eroare?: string }>({});
   const inceput = useRef(Date.now());
 
   useEffect(() => setSunet(sunetActiv()), []);
@@ -66,6 +70,8 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
     setCampuri(ex?.raspuns.tip === "campuri" ? ex.raspuns.valori.map(() => "") : []);
     setCampActiv(0);
     setBlocat(false);
+    setDiag(null);
+    primaGreseala.current = {};
     inceput.current = Date.now();
   }, [poz, ex]);
 
@@ -82,7 +88,10 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
       sunetBland();
       setBlocat(true);
       setMesaj({ tip: "bravo", text: indiciu >= 3 ? "Bravo, acum ai înțeles!" : LAUDE[(poz + nIncercari) % LAUDE.length] });
-      const rez: RezultatExercitiu = { subiectId: ex.subiectId, incercari: nIncercari, cuAjutor: indiciu >= 3, timpMs: Date.now() - inceput.current };
+      const rez: RezultatExercitiu = {
+        subiectId: ex.subiectId, incercari: nIncercari, cuAjutor: indiciu >= 3, timpMs: Date.now() - inceput.current,
+        fapt: ex.fapt, ...primaGreseala.current,
+      };
       const urm: StareSesiune = { ...stare, pozitie: poz + 1, rezultate: [...stare.rezultate, rez], stare: poz + 1 >= total ? "terminata" : "in_curs" };
       setTimeout(() => {
         setStare(urm);
@@ -90,7 +99,13 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
       }, redus ? 400 : 1000);
       return;
     }
-    // greșit: ajutor treptat, fără penalizare
+    // greșit: diagnoza greșelii (prima dată) + ajutor treptat, fără penalizare
+    if (nIncercari === 1) {
+      // la calculul prin rotunjire, pașii sunt deja pe ecran (unul sub altul), nu mai adăugăm alt panou
+      const d = (ex.raspuns.tip === "numar" || ex.raspuns.tip === "construit") && ex.mecanica.tip !== "compensare" ? diagnosticheaza(ex.fapt, dat) : null;
+      primaGreseala.current = { gresit: String(Array.isArray(dat) ? dat.join(",") : dat ?? "").slice(0, 20), eroare: d?.eroare };
+      setDiag(d);
+    }
     setIncercari(nIncercari);
     const k = Math.min(3, nIncercari);
     setIndiciu(k);
@@ -177,6 +192,8 @@ function Sesiune({ stareInitiala, exercitii }: { stareInitiala: StareSesiune; ex
               </motion.div>
             )}
           </div>
+
+          {diag && !blocat && <PanouExplicatie diag={diag} ex={ex} incercari={incercari} />}
 
           <div className="mt-4">
             <Intrare ex={ex} text={text} campuri={campuri} campActiv={campActiv} setCampActiv={setCampActiv} indiciu={indiciu}

@@ -153,5 +153,23 @@ Engleză 4–6 ani (`/engleza`, din meniul „Cursuri”, detalii în `docs/11_E
 - Cartonașe, Ascultă și atinge, Perechi; dificultatea după vârstă (4, 5 sau 6 ani); stele salvate și în cont
 - generator de fișe pentru educatoare (`/profesor/engleza`): 6 tipuri de exerciții cu imagini, PDF cu „fișa educatoarei” (ce se citește + răspunsuri)
 
+Modulul ELEV, clasa a II-a (pasul 1, `docs/02_MAPA_CURRICULARA.md` rămâne referința istorică):
+- curriculumul clasei a II-a stă în `src/continut/clasa-2/curriculum.json`: 8 capitole după programă (Cap. 0 Recapitulare … Cap. 7 Date și probleme), **Fracții capitol separat**, cu introducerea la Împărțire; id-uri stabile `c2-lNN`, iar linkurile vechi `l24`–`l55` funcționează în continuare
+- contractele comune pentru modulele Elev / Profesor / Părinte: `src/domeniu/` (curriculum, lecții cu materiale, teste, progres, AI)
+- **Finger Math** (`src/motor/fingerMath.ts`, `src/antrenament/mecanici/Degete.tsx`): mâna dreaptă = unități (degetul mare = 5), mâna stângă = zeci (degetul mare = 50); subiectul de antrenament „Numerele pe degete” (`fm.degete`), fișe tipăribile și atelierul `/elev/atelier/degete`. Degetele arată 0–99, deci Finger Math intră în lecțiile clasei I (0–31, 0–100, adunare/scădere) și, la clasa a II-a, doar în Cap. 0 Recapitulare
+
+Gata (etapa 4, detalii în `docs/05_ROLURI_AI_ATELIER.md`):
+- **3 actori cu roluri (RBAC)**: Elev / Profesor / Părinte (+ Administrator)
+  - profesorul creează conturi de părinte din pagina clasei (`/profesor/clase/[id]`); un părinte poate avea mai mulți copii
+  - părintele (`/parinte`) vede doar copiii legați de contul lui: progres pe noțiuni, greșeli frecvente cu sfaturi pentru acasă, temele, ce să exerseze
+  - middleware-ul închide fiecare zonă pe rol; datele (al cui copil, a cui clasă) se verifică și pe server, în fiecare pagină/acțiune
+- **Profesor** (`/profesor/clase`): clasele mele, atribuire de teme joc/antrenament către clasă sau elev (nivel fix sau adaptiv), rezultate pe temă, **raport cu greșeli frecvente și recomandări de intervenție** (`/profesor/clase/[id]/raport`), legături spre generatorul de fișe (PDF + barem)
+- **AI Memory Engine** (`src/servicii/memorie.ts`): stăpânire pe noțiune + repetiție spațiată; „Temele mele” recomandă noțiunile slabe/scadente la nivelul potrivit
+- **Feedback pas cu pas** (`src/servicii/diagnoza.ts`): la greșeală, recunoaște tipul (fără „ține minte”, fără împrumut, operație greșită, tabla înmulțirii, cifre inversate) și explică pe numerele exercițiului
+- **Atelierul interactiv** (`/elev/atelier`): model în bare desenat, blocuri U/Z/S cu tragere și schimburi, axa numerelor cu salturi, Finger Math, fracții de colorat, ceas cu ace trase, magazin cu bani trași
+- noțiuni noi cu răspuns construit: `pb.bare-desen`, `op.axa`, `op.blocuri`; ceasul și magazinul din antrenament folosesc acum ace și bani trași
+
+AI opțional: cu `ANTHROPIC_API_KEY` în Vercel (și, opțional, `AI_MODEL`), explicațiile „Explică-mi altfel” și analiza din raportul profesorului sunt scrise de un model de limbaj. Fără cheie, totul funcționează cu reguli deterministe. Modelului nu i se trimit niciodată nume de elevi.
+
 Urmează:
-- rapoarte de progres pe noțiuni pentru profesor
+- rapoarte pe capitole din curriculum (nu doar pe noțiuni)

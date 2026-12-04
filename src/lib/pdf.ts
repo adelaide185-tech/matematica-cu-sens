@@ -8,7 +8,7 @@ export async function verificaProfesor(req: NextRequest): Promise<Response | nul
   if (!dbConfigurata) return null;
   const s = await verifica(req.cookies.get(COOKIE_SESIUNE)?.value);
   if (!s) return new Response("Autentificare necesară.", { status: 401 });
-  if (s.rol === "ELEV") return new Response("Doar profesorii pot genera fișe.", { status: 403 });
+  if (s.rol === "ELEV" || s.rol === "PARINTE") return new Response("Doar profesorii pot genera fișe.", { status: 403 });
   return null;
 }
 

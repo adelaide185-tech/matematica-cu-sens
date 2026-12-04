@@ -1,5 +1,6 @@
 import type { Rng } from "@/motor/rng";
 import type { Clasa } from "@/motor/tipuri";
+import { descriereNumar } from "@/motor/fingerMath";
 
 export type NivelJoc = "usor" | "mediu" | "provocare";
 
@@ -28,7 +29,8 @@ export type Mecanica =
   | { tip: "numaratoare"; tinta: number; text: string; construieste?: boolean; ascuns?: boolean }
   | { tip: "axa"; de: number; pana: number; pas: number; marcaj?: number; alege?: boolean }
   | { tip: "balanta"; stanga: string; dreapta: string; valStanga: number; valDreapta: number; necunoscut?: "stanga" | "dreapta" }
-  | { tip: "cadru10"; a: number; b: number; operatie: "+" | "−"; /** b este necunoscut (se completează până la a + b) */ lipsa?: boolean }
+  | { tip: "cadru10"; a: number; b: number; operatie: "+" | "−"; /** b este necunoscut (se completează până la a + b) */ lipsa?: boolean;
+      /** copilul pune / taie bulinele cu click (sprijin), apoi scrie rezultatul */ interactiv?: boolean; cadre?: 1 | 2 }
   | { tip: "matrice"; randuri: number; coloane: number; arataTotal?: boolean }
   | { tip: "grupe"; grupe: number; cate: number; simbol: string }
   | { tip: "farfurii"; total: number; farfurii: number; simbol: string }
@@ -38,6 +40,8 @@ export type Mecanica =
   | { tip: "perechi"; n: number; simbol: string }
   | { tip: "ordonare"; numere: number[]; crescator: boolean }
   | { tip: "expresie"; text: string }
+  /** Finger Math: dreapta = unități (mare = 5), stânga = zeci (mare = 50); interactiv = copilul ridică degetele (răspuns „construit”) */
+  | { tip: "degete"; valoare: number; interactiv?: boolean; doarDreapta?: boolean; /** clasa a II-a: sutele pe jetoane (10–999) */ cuSute?: boolean }
   // ── faza C: fracții, măsurări, timp, bani ──
   /** pizza / ciocolată; interactiv = copilul colorează părțile (răspuns „construit” = câte părți) */
   | { tip: "fractie"; forma: "cerc" | "dreptunghi"; parti: number; colorate: number; interactiv?: boolean; intregi?: number }
@@ -83,8 +87,23 @@ export type Mecanica =
   /** mănunchiuri de câte 10 bețișoare + bețișoare libere (zeci și unități, fără cifre) */
   | { tip: "betisoare"; zeci: number; unitati: number }
   /** orientare spațială: un obiect așezat față de un reper (sau în interiorul / exteriorul unui chenar) */
-  | { tip: "pozitie"; reper: string; obiect: string; relatie: RelatieSpatiala };
+  | { tip: "pozitie"; reper: string; obiect: string; relatie: RelatieSpatiala }
 
+  // ── Atelier: răspunsuri construite vizual ──
+  /** modelul în bare DESENAT de copil (Singapore): trage segmentele cunoscute, apoi calculează „?” */
+  | { tip: "baraDesen"; randuri: RandBaraDesen[] }
+  /** salturi pe axa numerelor de la `start`; răspunsul = unde ajunge */
+  | { tip: "axaSalturi"; start: number; salturi: number[]; de: number; pana: number }
+  /** planșa cu blocuri U/Z/S: adaugă / ia blocuri și fă schimburile; răspunsul = numărul de pe planșă */
+  | { tip: "plansa"; mod: "construieste" | "adunare" | "scadere"; a: number; b: number; cuSute?: boolean }
+  /** calcul prin rotunjire, scris unul sub altul: b → rot, a ± rot, apoi ∓ cât am rotunjit */
+  | { tip: "compensare"; a: number; b: number; op: "+" | "-"; rot: number; interactiv?: boolean };
+
+export interface RandBaraDesen {
+  eticheta: string;
+  parti: { valoare: number; ascuns?: boolean; culoare?: string; eticheta?: string }[];
+  total?: { valoare: number; ascuns?: boolean };
+}
 export type RelatieSpatiala = "stanga" | "dreapta" | "sus" | "jos" | "interior" | "exterior";
 
 export type FormaPlana = "triunghi" | "patrat" | "dreptunghi" | "cerc" | "pentagon" | "hexagon" | "romb" | "trapez" | "oval";
@@ -164,6 +183,12 @@ export function raspunsPentruCopil(e: Pick<Exercitiu, "raspuns" | "mecanica">): 
     }
     if (m.tip === "fractie") return `colorează ${r.valoare} ${r.valoare === 1 ? "parte" : "părți"}`;
     if (m.tip === "coordonate") return `punctul (${Math.floor(r.valoare / 100)}, ${r.valoare % 100})`;
+    if (m.tip === "cadru10") {
+      if (m.operatie === "−") return `taie ${m.b} ${m.b === 1 ? "bulină" : "buline"}: ${m.a} − ${m.b} = ${r.valoare}`;
+      if (m.lipsa) return `pune ${r.valoare} ${r.valoare === 1 ? "bulină" : "buline"}: ${m.a} + ${r.valoare} = ${m.a + r.valoare}`;
+      return `pune ${m.b} ${m.b === 1 ? "bulină" : "buline"}: ${m.a} + ${m.b} = ${r.valoare}`;
+    }
+    if (m.tip === "degete") return `${r.valoare}: ${descriereNumar(r.valoare)}`;
   }
   if (r.tip === "multime" && m.tip === "simetrie") return `colorează ${r.valori.length} pătrățele, în oglindă față de linia punctată`;
   return raspunsText(r);

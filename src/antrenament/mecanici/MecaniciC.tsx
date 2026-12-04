@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Ceas, Fractie } from "@/componente/svg/Vizual";
+import { CeasTras } from "@/atelier/CeasTras";
+import { PlataTrasa } from "@/atelier/PlataTrasa";
 
 // ───────── fracții ─────────
 
@@ -59,33 +61,9 @@ export function Grila100({ colorate }: { colorate: number }) {
 
 // ───────── ceasul interactiv ─────────
 
+/** Ceasul la care copilul TRAGE acele (vezi src/atelier/CeasTras). */
 export function CeasInteractiv({ pas, onValoare, indiciu }: { pas: number; onValoare?: (v: number) => void; indiciu: number }) {
-  // o singură stare: minutele de la ora 12 (0–719); acele se mișcă împreună, ca pe un ceas adevărat
-  const [t, setT] = useState(0);
-  useEffect(() => onValoare?.(t), [t, onValoare]);
-  const h = Math.floor(t / 60) || 12;
-  const m = t % 60;
-  const ora = (d: number) => setT((x) => (x + d * 60 + 720) % 720);
-  const minut = (d: number) => setT((x) => (x + d + 720) % 720);
-  const Btn = ({ onClick, children, label }: { onClick: () => void; children: React.ReactNode; label: string }) => (
-    <button type="button" onClick={onClick} aria-label={label} className="h-tinta min-w-tinta rounded-2xl bg-mov px-3 text-xl font-bold text-white shadow active:scale-95">{children}</button>
-  );
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-6">
-      <Ceas ore={h} minute={m} marime={2.2} />
-      <div className="space-y-3">
-        <div className="rounded-2xl bg-mov-deschis p-3 text-center">
-          <div className="text-sm font-bold text-gray-700">Acul mic — ora</div>
-          <div className="mt-1 flex items-center justify-center gap-2"><Btn onClick={() => ora(-1)} label="ora înapoi">−1</Btn><span className="w-10 text-3xl font-bold">{h}</span><Btn onClick={() => ora(1)} label="ora înainte">+1</Btn></div>
-        </div>
-        {pas < 60 && <div className="rounded-2xl bg-mov-deschis p-3 text-center">
-          <div className="text-sm font-bold text-gray-700">Acul mare — minute</div>
-          <div className="mt-1 flex items-center justify-center gap-2"><Btn onClick={() => minut(-pas)} label="minute înapoi">−{pas}</Btn><span className="w-12 text-3xl font-bold">{String(m).padStart(2, "0")}</span><Btn onClick={() => minut(pas)} label="minute înainte">+{pas}</Btn></div>
-        </div>}
-        {indiciu >= 1 && <p className="max-w-56 text-sm text-gray-600">Când acul mare face un ocol complet (60 de minute), acul mic avansează o oră.</p>}
-      </div>
-    </div>
-  );
+  return <CeasTras pas={pas} onValoare={onValoare} indiciu={indiciu} />;
 }
 
 export function CeasAfisat({ ore, minute }: { ore: number; minute: number }) {
@@ -181,25 +159,9 @@ export function Bani({ piese }: { piese: number[] }) {
   return <div className="flex flex-wrap items-center justify-center gap-2">{piese.map((b, i) => <Piesa key={i} b={b} />)}</div>;
 }
 
+/** Magazinul: copilul TRAGE banii pe tejghea (vezi src/atelier/PlataTrasa). */
 export function Magazin({ disponibile, onValoare }: { disponibile: number[]; onValoare?: (v: number) => void }) {
-  const [plata, setPlata] = useState<number[]>([]);
-  const total = plata.reduce((a, b) => a + b, 0);
-  useEffect(() => onValoare?.(total), [total, onValoare]);
-  const text = (b: number) => (b % 100 === 0 ? `${b / 100} ${b === 100 ? "leu" : "lei"}` : b < 100 ? `${b} bani` : `${Math.floor(b / 100)} lei și ${b % 100} bani`);
-  return (
-    <div className="text-center">
-      <div className="min-h-20 rounded-2xl border-4 border-dashed border-mov/40 bg-hartie p-2">
-        <div className="mb-1 text-sm font-semibold text-gray-600">Pe tejghea (atinge ca să iei înapoi):</div>
-        <div className="flex flex-wrap justify-center gap-1">
-          {plata.map((b, i) => <button key={i} type="button" onClick={() => setPlata((p) => p.filter((_, j) => j !== i))} aria-label="ia înapoi" className="flex min-h-tinta min-w-tinta items-center justify-center"><Piesa b={b} /></button>)}
-        </div>
-      </div>
-      <p className="my-2 text-xl">Ai pus: <b>{text(total)}</b></p>
-      <div className="flex flex-wrap justify-center gap-1 rounded-2xl bg-galben-deschis p-2">
-        {[...disponibile].sort((a, b) => b - a).map((b) => <Piesa key={b} b={b} onClick={() => setPlata((p) => [...p, b])} />)}
-      </div>
-    </div>
-  );
+  return <PlataTrasa disponibile={disponibile} onValoare={onValoare} />;
 }
 
 // ───────── calendar și linia timpului ─────────

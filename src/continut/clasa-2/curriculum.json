@@ -1,0 +1,823 @@
+{
+  "clasa": 2,
+  "versiune": "2026-11-29",
+  "surse": [
+    "Programa MEM clasele I–II (OM 3418/2013): capitolele și fracțiile ½, ¼",
+    "Curriculumul „Matematică cu Sens” clasa a II-a (36 de lecții) și pilotul Singapore de 12 săptămâni",
+    "Manualul propriu „Adunare-Scădere 0–20” (strategiile de calcul mental)",
+    "Finger Math (doar 10–1000): sutele = jetoane de 100, stânga = zeci (mare = 50), dreapta = unități (mare = 5)"
+  ],
+  "capitole": [
+    {
+      "id": "c2-cap0",
+      "numar": 0,
+      "titlu": "Recapitulare clasa I",
+      "icon": "🔁",
+      "culoare": "#8a7fb8",
+      "lectii": [
+        {
+          "id": "c2-l01",
+          "titlu": "Numerele până la 100: formare, citire, ordonare",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "numeratie.comparare",
+            "numeratie.ordonare",
+            "numeratie.litere"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.litere",
+            "num.comparare",
+            "num.ordonare"
+          ],
+          "aliasuri": [
+            "l24"
+          ]
+        },
+        {
+          "id": "c2-l13",
+          "titlu": "Numerele 10–1000 pe degete (Finger Math): sutele pe jetoane, zecile pe stânga, unitățile pe dreapta",
+          "generatoare": [
+            "antr.fm.degete"
+          ],
+          "subiecte": [
+            "fm.degete"
+          ],
+          "nota": "La clasa a II-a, Finger Math se lucrează doar în concentrul 10–1000: sutele cu jetoane de 100, zecile pe mâna stângă, unitățile pe mâna dreaptă."
+        },
+        {
+          "id": "c2-l02",
+          "titlu": "Strategii de calcul mental 0–20: „încă unul”, trucul cu 9 și 8, completarea până la 10",
+          "generatoare": [
+            "operatii.adunare-scadere",
+            "operatii.termen-necunoscut",
+            "antr.op.compensare"
+          ],
+          "subiecte": [
+            "op.termen",
+            "op.compensare"
+          ],
+          "planificate": [
+            "strat.inca-unul",
+            "strat.truc-9-8",
+            "strat.completare-10",
+            "strat.scadere-in-pasi",
+            "strat.cat-mai-e",
+            "strat.curcubeu",
+            "strat.familii-0-20"
+          ],
+          "nota": "Strategiile din manualul „Adunare-Scădere 0–20”, reformulate cu exerciții generate."
+        },
+        {
+          "id": "c2-l03",
+          "titlu": "Adunarea și scăderea fără trecere peste ordin (0–100)",
+          "generatoare": [
+            "operatii.adunare-scadere",
+            "operatii.termen-necunoscut"
+          ],
+          "subiecte": [
+            "op.adunare",
+            "op.scadere"
+          ],
+          "aliasuri": [
+            "l25"
+          ]
+        },
+        {
+          "id": "c2-l04",
+          "titlu": "Probleme simple cu o operație",
+          "generatoare": [
+            "probleme.o-operatie",
+            "probleme.adevarat-fals"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.af"
+          ],
+          "aliasuri": [
+            "l26"
+          ]
+        },
+        {
+          "id": "c2-l05",
+          "titlu": "Fișă de recapitulare",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "numeratie.comparare",
+            "operatii.adunare-scadere",
+            "probleme.o-operatie"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.comparare",
+            "op.adunare",
+            "pb.una"
+          ],
+          "aliasuri": [
+            "l27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap1",
+      "numar": 1,
+      "titlu": "Numerele naturale de la 0 la 1000",
+      "icon": "🔢",
+      "culoare": "#e0483e",
+      "lectii": [
+        {
+          "id": "c2-l06",
+          "titlu": "Formarea numerelor din unități, zeci și sute",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "numeratie.descompunere",
+            "numeratie.compunere",
+            "numeratie.cifre-date"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.descompunere"
+          ],
+          "aliasuri": [
+            "l28"
+          ]
+        },
+        {
+          "id": "c2-l07",
+          "titlu": "Citirea și scrierea numerelor până la 1000",
+          "generatoare": [
+            "numeratie.litere",
+            "numeratie.numaratoare",
+            "numeratie.extreme"
+          ],
+          "subiecte": [
+            "num.litere"
+          ],
+          "aliasuri": [
+            "l29"
+          ]
+        },
+        {
+          "id": "c2-l08",
+          "titlu": "Vecinii și descompunerea numerelor",
+          "generatoare": [
+            "numeratie.vecini",
+            "numeratie.descompunere",
+            "numeratie.compunere"
+          ],
+          "subiecte": [
+            "num.vecini",
+            "num.descompunere"
+          ],
+          "aliasuri": [
+            "l30"
+          ]
+        },
+        {
+          "id": "c2-l09",
+          "titlu": "Compararea și ordonarea numerelor",
+          "generatoare": [
+            "numeratie.comparare",
+            "numeratie.ordonare"
+          ],
+          "subiecte": [
+            "num.comparare",
+            "num.ordonare"
+          ],
+          "aliasuri": [
+            "l31"
+          ]
+        },
+        {
+          "id": "c2-l10",
+          "titlu": "Numere pare și numere impare",
+          "generatoare": [
+            "antr.num.par-impar",
+            "numeratie.sir"
+          ],
+          "subiecte": [
+            "num.par-impar"
+          ]
+        },
+        {
+          "id": "c2-l11",
+          "titlu": "Rotunjirea numerelor la zeci și la sute",
+          "generatoare": [
+            "numeratie.rotunjire"
+          ],
+          "subiecte": [
+            "num.rotunjire"
+          ],
+          "nivel2": true,
+          "nota": "De confirmat cu programa: poate fi conținut de Nivel 2 la clasa a II-a."
+        },
+        {
+          "id": "c2-l12",
+          "titlu": "Serii logice și succesiuni numerice",
+          "generatoare": [
+            "numeratie.sir",
+            "numeratie.extreme",
+            "numeratie.cifre-date"
+          ],
+          "subiecte": [
+            "num.sir",
+            "num.extreme"
+          ],
+          "aliasuri": [
+            "l32"
+          ]
+        },
+        {
+          "id": "c2-l14",
+          "titlu": "Recapitulare: structura numerelor naturale",
+          "generatoare": [
+            "numeratie.numaratoare",
+            "numeratie.descompunere",
+            "numeratie.vecini",
+            "numeratie.comparare",
+            "numeratie.ordonare",
+            "numeratie.litere",
+            "numeratie.sir",
+            "numeratie.extreme"
+          ],
+          "subiecte": [
+            "num.formare",
+            "num.descompunere",
+            "num.vecini",
+            "num.comparare",
+            "num.ordonare",
+            "num.sir"
+          ],
+          "aliasuri": [
+            "l33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap2",
+      "numar": 2,
+      "titlu": "Adunarea și scăderea în concentrul 0–1000",
+      "icon": "➕",
+      "culoare": "#2f6fd1",
+      "lectii": [
+        {
+          "id": "c2-l15",
+          "titlu": "Adunarea și scăderea fără trecere peste ordin",
+          "generatoare": [
+            "operatii.adunare-scadere",
+            "probleme.o-operatie"
+          ],
+          "subiecte": [
+            "op.adunare",
+            "op.scadere"
+          ],
+          "aliasuri": [
+            "l34"
+          ]
+        },
+        {
+          "id": "c2-l16",
+          "titlu": "Adunarea și scăderea cu trecere peste ordin",
+          "generatoare": [
+            "operatii.adunare-scadere",
+            "operatii.termen-necunoscut",
+            "antr.op.compensare"
+          ],
+          "subiecte": [
+            "op.adunare",
+            "op.scadere",
+            "op.compensare"
+          ],
+          "aliasuri": [
+            "l35"
+          ]
+        },
+        {
+          "id": "c2-l17",
+          "titlu": "Relația dintre adunare și scădere: proba și operația inversă",
+          "generatoare": [
+            "operatii.termen-necunoscut",
+            "operatii.adunare-scadere",
+            "probleme.adevarat-fals"
+          ],
+          "subiecte": [
+            "op.termen",
+            "pb.af"
+          ],
+          "aliasuri": [
+            "l36"
+          ],
+          "planificate": [
+            "op.operatia-inversa"
+          ]
+        },
+        {
+          "id": "c2-l18",
+          "titlu": "Familia de operații",
+          "generatoare": [
+            "operatii.termen-necunoscut",
+            "operatii.adunare-scadere"
+          ],
+          "subiecte": [
+            "op.termen"
+          ],
+          "planificate": [
+            "op.familia"
+          ]
+        },
+        {
+          "id": "c2-l19",
+          "titlu": "Recapitulare: adunarea și scăderea",
+          "generatoare": [
+            "operatii.adunare-scadere",
+            "operatii.termen-necunoscut",
+            "probleme.o-operatie",
+            "probleme.doua-operatii",
+            "antr.op.compensare"
+          ],
+          "subiecte": [
+            "op.adunare",
+            "op.scadere",
+            "op.termen",
+            "pb.doua",
+            "op.compensare"
+          ],
+          "aliasuri": [
+            "l37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap3",
+      "numar": 3,
+      "titlu": "Înmulțirea și împărțirea în concentrul 0–100",
+      "icon": "✖️",
+      "culoare": "#2e9e5b",
+      "lectii": [
+        {
+          "id": "c2-l20",
+          "titlu": "Adunări repetate și grupe egale",
+          "generatoare": [
+            "operatii.tabla-inmultirii",
+            "probleme.o-operatie"
+          ],
+          "subiecte": [
+            "op.grupe"
+          ],
+          "aliasuri": [
+            "l38"
+          ]
+        },
+        {
+          "id": "c2-l21",
+          "titlu": "Tabla înmulțirii cu 2, 3, 4, 5 și 10",
+          "generatoare": [
+            "operatii.tabla-inmultirii",
+            "probleme.o-operatie"
+          ],
+          "subiecte": [
+            "op.tabla",
+            "op.comutativ"
+          ],
+          "aliasuri": [
+            "l39"
+          ]
+        },
+        {
+          "id": "c2-l22",
+          "titlu": "Tabla înmulțirii cu 6, 7, 8 și 9",
+          "generatoare": [
+            "operatii.tabla-inmultirii"
+          ],
+          "subiecte": [
+            "op.tabla",
+            "op.comutativ"
+          ]
+        },
+        {
+          "id": "c2-l23",
+          "titlu": "Recapitulare: înmulțirea",
+          "generatoare": [
+            "operatii.tabla-inmultirii",
+            "probleme.o-operatie",
+            "operatii.ordinea-operatiilor"
+          ],
+          "subiecte": [
+            "op.tabla",
+            "op.ordine"
+          ],
+          "aliasuri": [
+            "l40"
+          ]
+        },
+        {
+          "id": "c2-l24",
+          "titlu": "Împărțirea: distribuirea în mod egal; legătura cu înmulțirea",
+          "generatoare": [
+            "operatii.impartire-tabla",
+            "operatii.tabla-inmultirii"
+          ],
+          "subiecte": [
+            "op.farfurii",
+            "op.impartire"
+          ],
+          "aliasuri": [
+            "l41"
+          ]
+        },
+        {
+          "id": "c2-l25",
+          "titlu": "Jumătatea și sfertul unui număr (introducere în fracții)",
+          "generatoare": [
+            "antr.fr.din-obiecte",
+            "operatii.impartire-tabla"
+          ],
+          "subiecte": [
+            "fr.din-obiecte",
+            "op.farfurii"
+          ],
+          "planificate": [
+            "op.dublu-jumatate"
+          ],
+          "nota": "Introducerea pentru capitolul 4 · Fracții: jumătatea = împărțirea la 2, sfertul = împărțirea la 4."
+        },
+        {
+          "id": "c2-l26",
+          "titlu": "Probleme cu împărțiri simple",
+          "generatoare": [
+            "probleme.o-operatie",
+            "operatii.impartire-tabla"
+          ],
+          "subiecte": [
+            "pb.una",
+            "op.impartire"
+          ],
+          "aliasuri": [
+            "l42"
+          ],
+          "planificate": [
+            "pb.de-n-ori"
+          ]
+        },
+        {
+          "id": "c2-l27",
+          "titlu": "Recapitulare: împărțirea",
+          "generatoare": [
+            "operatii.impartire-tabla",
+            "operatii.tabla-inmultirii",
+            "probleme.o-operatie"
+          ],
+          "subiecte": [
+            "op.impartire",
+            "op.tabla",
+            "pb.una"
+          ],
+          "aliasuri": [
+            "l43"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap4",
+      "numar": 4,
+      "titlu": "Fracții: jumătatea și sfertul",
+      "icon": "🍕",
+      "culoare": "#e07a1f",
+      "nota": "Introducerea se face la capitolul 3 (lecția „Jumătatea și sfertul unui număr”).",
+      "lectii": [
+        {
+          "id": "c2-l28",
+          "titlu": "Jumătatea (doimea): ½",
+          "generatoare": [
+            "fractii.colorata"
+          ],
+          "subiecte": [
+            "fr.parte"
+          ]
+        },
+        {
+          "id": "c2-l29",
+          "titlu": "Sfertul (pătrimea): ¼",
+          "generatoare": [
+            "fractii.colorata"
+          ],
+          "subiecte": [
+            "fr.parte"
+          ]
+        },
+        {
+          "id": "c2-l30",
+          "titlu": "O jumătate = două pătrimi",
+          "generatoare": [
+            "fractii.colorata"
+          ],
+          "subiecte": [
+            "fr.parte"
+          ],
+          "planificate": [
+            "fr.echivalente-2-4"
+          ]
+        },
+        {
+          "id": "c2-l31",
+          "titlu": "Jumătatea și sfertul dintr-o mulțime de obiecte",
+          "generatoare": [
+            "antr.fr.din-obiecte"
+          ],
+          "subiecte": [
+            "fr.din-obiecte"
+          ]
+        },
+        {
+          "id": "c2-l32",
+          "titlu": "Recapitulare: fracții",
+          "generatoare": [
+            "fractii.colorata",
+            "antr.fr.din-obiecte"
+          ],
+          "subiecte": [
+            "fr.parte",
+            "fr.din-obiecte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap5",
+      "numar": 5,
+      "titlu": "Elemente intuitive de geometrie",
+      "icon": "📐",
+      "culoare": "#6a59a7",
+      "lectii": [
+        {
+          "id": "c2-l33",
+          "titlu": "Punct, linie, segment",
+          "generatoare": [
+            "antr.geo.linii"
+          ],
+          "subiecte": [
+            "geo.linii"
+          ],
+          "aliasuri": [
+            "l48"
+          ]
+        },
+        {
+          "id": "c2-l34",
+          "titlu": "Figuri plane: triunghi, pătrat, dreptunghi, cerc",
+          "generatoare": [
+            "antr.geo.figuri",
+            "antr.geo.numara"
+          ],
+          "subiecte": [
+            "geo.figuri",
+            "geo.numara"
+          ],
+          "aliasuri": [
+            "l49"
+          ]
+        },
+        {
+          "id": "c2-l35",
+          "titlu": "Corpuri geometrice: cub, cuboid, sferă, cilindru, con",
+          "generatoare": [
+            "antr.geo.corpuri"
+          ],
+          "subiecte": [
+            "geo.corpuri"
+          ]
+        },
+        {
+          "id": "c2-l36",
+          "titlu": "Interior, exterior, pe figură",
+          "generatoare": [
+            "antr.geo.figuri"
+          ],
+          "subiecte": [
+            "geo.figuri"
+          ],
+          "planificate": [
+            "geo.interior-exterior"
+          ]
+        },
+        {
+          "id": "c2-l37",
+          "titlu": "Simetria",
+          "generatoare": [
+            "antr.geo.simetrie"
+          ],
+          "subiecte": [
+            "geo.simetrie"
+          ],
+          "aliasuri": [
+            "l51"
+          ]
+        },
+        {
+          "id": "c2-l38",
+          "titlu": "Perimetrul",
+          "generatoare": [
+            "antr.geo.perimetru"
+          ],
+          "subiecte": [
+            "geo.perimetru"
+          ],
+          "aliasuri": [
+            "l50"
+          ],
+          "nivel2": true,
+          "nota": "De confirmat cu programa: poate fi conținut de Nivel 2 la clasa a II-a."
+        }
+      ]
+    },
+    {
+      "id": "c2-cap6",
+      "numar": 6,
+      "titlu": "Unități de măsură",
+      "icon": "📏",
+      "culoare": "#c0398b",
+      "lectii": [
+        {
+          "id": "c2-l39",
+          "titlu": "Lungimea: metrul, decimetrul, centimetrul",
+          "generatoare": [
+            "masuri.transformari",
+            "antr.mas.lungime"
+          ],
+          "subiecte": [
+            "mas.lungime",
+            "mas.transformari"
+          ],
+          "aliasuri": [
+            "l52"
+          ]
+        },
+        {
+          "id": "c2-l40",
+          "titlu": "Masa și capacitatea: kilogramul, litrul",
+          "generatoare": [
+            "antr.mas.masa",
+            "antr.mas.capacitate"
+          ],
+          "subiecte": [
+            "mas.masa",
+            "mas.capacitate"
+          ],
+          "aliasuri": [
+            "l53"
+          ]
+        },
+        {
+          "id": "c2-l41",
+          "titlu": "Timpul: ceasul, durata, zilele, lunile",
+          "generatoare": [
+            "masuri.ceas",
+            "antr.timp.durata",
+            "antr.timp.calendar"
+          ],
+          "subiecte": [
+            "timp.ceas",
+            "timp.durata",
+            "timp.calendar"
+          ]
+        },
+        {
+          "id": "c2-l42",
+          "titlu": "Banii: leul și banul",
+          "generatoare": [
+            "antr.bani.numara",
+            "antr.bani.rest"
+          ],
+          "subiecte": [
+            "bani.numara",
+            "bani.plateste",
+            "bani.rest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2-cap7",
+      "numar": 7,
+      "titlu": "Organizarea datelor și rezolvarea de probleme",
+      "icon": "🧩",
+      "culoare": "#1f8a8a",
+      "lectii": [
+        {
+          "id": "c2-l43",
+          "titlu": "Probleme cu o operație",
+          "generatoare": [
+            "probleme.o-operatie",
+            "probleme.adevarat-fals"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.af"
+          ],
+          "aliasuri": [
+            "l44"
+          ]
+        },
+        {
+          "id": "c2-l44",
+          "titlu": "Probleme cu două operații",
+          "generatoare": [
+            "probleme.doua-operatii",
+            "probleme.adevarat-fals"
+          ],
+          "subiecte": [
+            "pb.doua",
+            "pb.af"
+          ],
+          "aliasuri": [
+            "l45"
+          ]
+        },
+        {
+          "id": "c2-l45",
+          "titlu": "Metoda figurativă: modelul bară",
+          "generatoare": [
+            "probleme.o-operatie",
+            "probleme.doua-operatii"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.doua"
+          ],
+          "planificate": [
+            "pb.suma-diferenta",
+            "pb.mers-invers"
+          ]
+        },
+        {
+          "id": "c2-l46",
+          "titlu": "Probleme logice",
+          "generatoare": [
+            "probleme.competitie",
+            "numeratie.sir",
+            "numeratie.extreme"
+          ],
+          "subiecte": [
+            "pb.logica"
+          ],
+          "aliasuri": [
+            "l46"
+          ]
+        },
+        {
+          "id": "c2-l47",
+          "titlu": "Tabele și pictograme",
+          "generatoare": [
+            "antr.date.tabel",
+            "antr.date.pictograma"
+          ],
+          "subiecte": [
+            "date.tabel",
+            "date.pictograma"
+          ],
+          "aliasuri": [
+            "l54"
+          ]
+        },
+        {
+          "id": "c2-l48",
+          "titlu": "Grafice cu bare",
+          "generatoare": [
+            "antr.date.grafic",
+            "antr.date.tabel"
+          ],
+          "subiecte": [
+            "date.grafic",
+            "date.tabel"
+          ],
+          "aliasuri": [
+            "l55"
+          ]
+        },
+        {
+          "id": "c2-l49",
+          "titlu": "Recapitulare: strategii de rezolvare",
+          "generatoare": [
+            "probleme.o-operatie",
+            "probleme.doua-operatii",
+            "probleme.adevarat-fals",
+            "probleme.competitie"
+          ],
+          "subiecte": [
+            "pb.una",
+            "pb.doua",
+            "pb.af",
+            "pb.logica"
+          ],
+          "aliasuri": [
+            "l47"
+          ]
+        }
+      ]
+    }
+  ]
+}

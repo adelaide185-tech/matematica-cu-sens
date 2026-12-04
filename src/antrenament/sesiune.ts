@@ -14,6 +14,10 @@ export interface ConfigSesiune {
   ponderi?: Record<string, number>;
   n: number;
   seed: number;
+  /** sesiunea face parte dintr-o temă dată de profesor */
+  temaId?: string;
+  /** de unde vine sesiunea: alegerea elevului, „Temele mele” (recomandare) sau tema profesorului */
+  sursa?: "antrenament" | "recomandare" | "tema";
 }
 
 const cacheCapacitate = new Map<string, number>();
@@ -130,6 +134,12 @@ export interface RezultatExercitiu {
   incercari: number;
   cuAjutor: boolean;
   timpMs: number;
+  /** faptul matematic (ex. „47+38”), pentru diagnoză și raportul profesorului */
+  fapt?: string;
+  /** primul răspuns greșit dat (text scurt) */
+  gresit?: string;
+  /** tipul primei greșeli (src/servicii/diagnoza) */
+  eroare?: string;
 }
 
 export type Verdict = "stapanit" | "aproape" | "exersam";

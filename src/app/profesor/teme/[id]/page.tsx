@@ -18,6 +18,11 @@ import { codificaC2 } from "@/motor/clasa2/config";
 import { Reimprospatare } from "@/componente/Reimprospatare";
 import { RECOMANDARE, SEMAFOR, rezumatElev, type Semafor } from "@/lib/raport-tema";
 import { RaportClasa1 } from "./RaportClasa1";
+import { subiect } from "@/antrenament/registru";
+import { NIVELURI_JOC } from "@/antrenament/tipuri";
+import { NUME_EROARE as NUME_EROARE_ANTR } from "@/servicii/diagnoza";
+import type { TipEroare as TipEroareAntr } from "@/domeniu/progres";
+import type { ConfigTemaAntrenament } from "@/lib/teme";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +42,7 @@ export default async function RezultateTema({ params }: { params: Promise<{ id: 
     },
   });
   if (!t) notFound();
+  if (t.mecanica === "antrenament") return <RezultateAntrenament tema={t} />;
   const c2 = t.mecanica.startsWith("c2:");
   const c4 = t.mecanica.startsWith("c4:"), c5 = t.mecanica.startsWith("c5:");
   const arc = t.mecanica.startsWith("arc:");
@@ -197,6 +203,74 @@ export default async function RezultateTema({ params }: { params: Promise<{ id: 
               const frecvent = [...g.raspunsuri.entries()].sort((a, b) => b[1] - a[1])[0];
               return <li key={g.text}><span className="font-mono">{g.text}</span> — greșit de {g.gresit} din {g.total}{frecvent ? ` (cel mai des: „${frecvent[0]}”, ${frecvent[1]})` : ""}</li>;
             })}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}
+
+type TemaCuElevi = {
+  id: string; titlu: string; cod: string; nrItemi: number; config: unknown; clasaId: string | null;
+  elev: { id: string; nume: string; prenume: string } | null;
+  clasa: { elevi: { elev: { id: string; nume: string; prenume: string } }[] } | null;
+  incercari: { elevId: string; corecte: number; total: number; stele: number; terminat: Date | null; inceput: Date }[];
+};
+
+/** Rezultatele unei teme de tip joc/antrenament: pe elev + greșelile frecvente din temă. */
+async function RezultateAntrenament({ tema: t }: { tema: TemaCuElevi }) {
+  const c = t.config as ConfigTemaAntrenament;
+  const elevi = (t.elev ? [t.elev] : t.clasa?.elevi.map((i) => i.elev) ?? []).sort((a, b) => a.nume.localeCompare(b.nume, "ro"));
+  const ultima = new Map<string, TemaCuElevi["incercari"][number]>();
+  for (const i of t.incercari) if (!ultima.has(i.elevId)) ultima.set(i.elevId, i);
+  const ev = await db.evenimentInvatare.findMany({ where: { temaId: t.id, corect: false, eroare: { not: null } }, select: { eroare: true, fapt: true, raspunsDat: true, elevId: true } });
+  const pe = new Map<string, { n: number; elevi: Set<string>; ex: Set<string> }>();
+  for (const e of ev) {
+    if (e.eroare === "necunoscut") continue;
+    const g = pe.get(e.eroare!) ?? { n: 0, elevi: new Set(), ex: new Set() };
+    g.n++; g.elevi.add(e.elevId);
+    if (e.fapt && e.raspunsDat) g.ex.add(`${e.fapt.replace("x", " × ").replace("+", " + ").replace("-", " − ").replace(":", " : ")} → ${e.raspunsDat}`);
+    pe.set(e.eroare!, g);
+  }
+  return (
+    <main className="mx-auto max-w-5xl p-4 sm:p-8">
+      <Link href="/profesor/teme" className="text-sm font-semibold text-mov">← Toate temele</Link>
+      <h1 className="mt-2 text-3xl font-bold text-mov">🎮 {t.titlu}</h1>
+      <p className="text-gray-600">
+        Joc/antrenament · cod <b className="font-mono tracking-widest">{t.cod}</b> · {t.nrItemi} exerciții ·{" "}
+        {c.adaptiv ? "nivel adaptat fiecărui elev" : NIVELURI_JOC.find((n) => n.id === c.nivel)?.nume} ·{" "}
+        {c.subiecte.map((id) => subiect(id)?.titlu ?? id).join(", ")}
+      </p>
+      {t.clasaId && <p className="mt-1 text-sm"><Link className="font-semibold text-mov underline" href={`/profesor/clase/${t.clasaId}/raport`}>Raportul clasei (greșeli frecvente și intervenții) →</Link></p>}
+      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow">
+        <table className="w-full text-left">
+          <thead className="bg-mov-deschis text-sm text-mov">
+            <tr><th className="p-3">Elev</th><th className="p-3">Din prima</th><th className="p-3">Stele</th><th className="p-3">Timp</th><th className="p-3">Terminat</th></tr>
+          </thead>
+          <tbody>
+            {elevi.map((e) => {
+              const i = ultima.get(e.id);
+              const p = i ? Math.round((100 * i.corecte) / Math.max(1, i.total)) : null;
+              return (
+                <tr key={e.id} className="border-t">
+                  <td className="p-3 font-semibold">{e.nume} {e.prenume}</td>
+                  <td className="p-3">{p === null ? <span className="text-gray-400">neînceput</span> : <span className={p >= 90 ? "font-bold text-green-700" : p >= 50 ? "text-amber-700" : "font-bold text-red-700"}>{i!.corecte}/{i!.total} ({p}%)</span>}</td>
+                  <td className="p-3">{i ? "⭐".repeat(i.stele) || "—" : "—"}</td>
+                  <td className="p-3">{i?.terminat ? durata(i.terminat.getTime() - i.inceput.getTime()) : "—"}</td>
+                  <td className="p-3 text-sm">{i?.terminat?.toLocaleString("ro-RO", { dateStyle: "short", timeStyle: "short" }) ?? "—"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {pe.size > 0 && (
+        <section className="mt-6 rounded-2xl bg-white p-4 shadow">
+          <h2 className="font-bold text-mov">Greșeli frecvente în această temă</h2>
+          <ul className="mt-2 grid gap-2 text-sm">
+            {[...pe.entries()].sort((a, b) => b[1].n - a[1].n).map(([k, g]) => (
+              <li key={k}><b>{NUME_EROARE_ANTR[k as TipEroareAntr] ?? k}</b> — {g.n} {g.n === 1 ? "greșeală" : "greșeli"}, {g.elevi.size} {g.elevi.size === 1 ? "elev" : "elevi"}{g.ex.size ? <span className="text-gray-600"> · ex.: <span className="font-mono">{[...g.ex].slice(0, 3).join("; ")}</span></span> : null}</li>
+            ))}
           </ul>
         </section>
       )}

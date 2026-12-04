@@ -37,18 +37,24 @@ export default function Acasa() {
       <h1 id="mate-cu-sens" className="mt-12 scroll-mt-6 text-3xl sm:text-4xl font-bold text-mov text-center">Mate cu SENS</h1>
       <p className="mt-2 text-center text-lg text-gray-600 max-w-xl">Fișe de lucru și jocuri pentru clasele I–V, aliniate cu programa școlară.</p>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 w-full max-w-3xl">
+      <div className="mt-10 grid gap-6 sm:grid-cols-3 w-full max-w-5xl">
         <Link href="/profesor" className="group rounded-3xl bg-white p-8 shadow-md ring-2 ring-mov/10 hover:ring-mov transition">
           <div className="text-5xl">📝</div>
           <h2 className="mt-3 text-2xl font-bold text-mov">Sunt profesor</h2>
-          <p className="mt-2 text-gray-600">Generez fișe pe 4 niveluri (Consolidare, Aprofundare, Evaluare, Competiție), cu rezolvări și barem, gata de printat. Predau cu lecții pe materiale virtuale.</p>
-          <span className="mt-4 inline-block font-semibold text-mov group-hover:underline">Generează o fișă →</span>
+          <p className="mt-2 text-gray-600">Fișe pe 4 niveluri cu PDF și barem, lecții și teste cu barem, teme și jocuri pentru clasă, rapoarte cu greșelile frecvente și ce facem.</p>
+          <span className="mt-4 inline-block font-semibold text-mov group-hover:underline">Spațiul profesorului →</span>
         </Link>
         <Link href="/elev" className="group rounded-3xl bg-galben-deschis p-8 shadow-md ring-2 ring-galben/40 hover:ring-galben transition">
           <div className="text-5xl">🎮</div>
           <h2 className="mt-3 text-2xl font-bold text-mov">Sunt elev</h2>
-          <p className="mt-2 text-gray-700">Mă joc și exersez cu blocuri, axa numerelor și modelul în bară, plus Scara, Numărătoarea magică și Pizza fracțiilor. Câștig stele și trofee!</p>
+          <p className="mt-2 text-gray-700">Mă joc și exersez cu blocuri, axa numerelor și modelul în bară, construiesc în Atelier și îmi fac temele. Câștig stele și trofee!</p>
           <span className="mt-4 inline-block font-semibold text-mov group-hover:underline">Hai la joacă →</span>
+        </Link>
+        <Link href="/parinte" className="group rounded-3xl bg-mov-deschis p-8 shadow-md ring-2 ring-mov/20 hover:ring-mov transition">
+          <div className="text-5xl">👪</div>
+          <h2 className="mt-3 text-2xl font-bold text-mov">Sunt părinte</h2>
+          <p className="mt-2 text-gray-700">Văd progresul copilului, unde greșește și ce să exersăm acasă împreună.</p>
+          <span className="mt-4 inline-block font-semibold text-mov group-hover:underline">Copiii mei →</span>
         </Link>
       </div>
     </main>

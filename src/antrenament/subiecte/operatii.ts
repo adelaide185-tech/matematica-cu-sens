@@ -39,24 +39,28 @@ export const cadru10: Subiect = {
     }
     const r = plus ? a + b : a - b;
     const pana10 = 10 - a;
+    // copilul pune / taie bulinele cu click (sprijin vizual), apoi SCRIE singur rezultatul;
+    // la „Provocare”, jumătate din exerciții sunt fără buline de pus (fluență)
+    const interactiv = nivel !== "provocare" || rng.bool(0.5);
+    const cadre: 1 | 2 = nivel === "usor" ? 1 : 2;
     if (plus && rng.bool(0.35)) {
       const tinta = nivel === "usor" ? 10 : a + b;
       const lipsa = tinta - a;
       return {
-        cheie: `c10-lipsa:${a}:${tinta}`,
+        cheie: `c10-lipsa:${interactiv ? "i" : "t"}:${a}:${tinta}`,
         fapt: `${a}+${lipsa}`,
         enunt: `${a} + ? = ${tinta}`,
-        mecanica: { tip: "cadru10", a, b: lipsa, operatie: "+", lipsa: true },
+        mecanica: { tip: "cadru10", a, b: lipsa, operatie: "+", lipsa: true, ...(interactiv && { interactiv, cadre: tinta > 10 ? 2 : cadre }) },
         raspuns: { tip: "numar", valoare: lipsa },
         indicii: [`Câte buline mai trebuie puse ca să ajungi de la ${a} la ${tinta}?`, tinta > 10 ? `Întâi până la 10: ${10 - a}; apoi de la 10 la ${tinta}: ${tinta - 10}.` : `Numără căsuțele goale din cadru.`, `${a} + ${lipsa} = ${tinta}`],
         dificultate: dif(nivel, 1),
       };
     }
     return {
-      cheie: `c10:${a}${plus ? "+" : "-"}${b}`,
+      cheie: `c10:${interactiv ? "i" : "t"}:${a}${plus ? "+" : "-"}${b}`,
       fapt: `${a}${plus ? "+" : "-"}${b}`,
       enunt: `${a} ${plus ? "+" : "−"} ${b} = ?`,
-      mecanica: { tip: "cadru10", a, b, operatie: plus ? "+" : "−" },
+      mecanica: { tip: "cadru10", a, b, operatie: plus ? "+" : "−", ...(interactiv && { interactiv, cadre: a > 10 || a + b > 10 ? 2 : cadre }) },
       raspuns: { tip: "numar", valoare: r },
       indicii: plus
         ? [

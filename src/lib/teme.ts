@@ -44,9 +44,17 @@ export function exercitiiTemaClasa1(tema: Pick<Tema, "config" | "seed">, elevId:
   return { cfg: c, exercitii: genereazaClasa1(c).exercitii };
 }
 
+/** Prefixele jocurilor date ca temă (clasele II–V și arcade); se deschid prin /elev/tema/[cod]. */
+const PREFIXE_JOC = ["c2:", "c3:", "c4:", "c5:", "arc:"] as const;
+
+/** Condiția pe mecanică pentru toate tipurile de teme; `cuAntrenament` adaugă temele de antrenament (pornite prin linkSesiune). */
+export function filtruMecaniciTeme(cuAntrenament = true): Prisma.TemaWhereInput[] {
+  return [{ mecanica: { in: [...MECANICI_TEME, ...(cuAntrenament ? ["antrenament"] : [])] } }, ...PREFIXE_JOC.map((p) => ({ mecanica: { startsWith: p } }))];
+}
+
 /** Temele pe care le vede un elev: ale claselor în care e înscris și cele primite personal. */
-export function filtruTemeElev(elevId: string): Prisma.TemaWhereInput {
-  return { OR: [{ mecanica: { in: [...MECANICI_TEME] } }, { mecanica: { startsWith: "c3:" } }, { mecanica: { startsWith: "c2:" } }, { mecanica: { startsWith: "c4:" } }, { mecanica: { startsWith: "c5:" } }, { mecanica: { startsWith: "arc:" } }], AND: { OR: [{ elevId }, { elevId: null, clasa: { elevi: { some: { elevId } } } }] } };
+export function filtruTemeElev(elevId: string, cuAntrenament = true): Prisma.TemaWhereInput {
+  return { OR: filtruMecaniciTeme(cuAntrenament), AND: { OR: [{ elevId }, { elevId: null, clasa: { elevi: { some: { elevId } } } }] } };
 }
 
 /**
@@ -115,7 +123,25 @@ export function itemiTemaC2(tema: Pick<Tema, "config" | "seed">, elevId: string,
 }
 
 export async function temaPentruElev(cod: string, elevId: string) {
-  return db.tema.findFirst({ where: { cod: cod.toUpperCase(), ...filtruTemeElev(elevId) } });
+  return db.tema.findFirst({ where: { cod: cod.toUpperCase(), ...filtruTemeElev(elevId, false) } });
+}
+
+/** Configurația unei teme de tip „antrenament” (noțiuni + nivel + nr. exerciții). */
+export interface ConfigTemaAntrenament {
+  clasa: number;
+  subiecte: string[];
+  nivel: "usor" | "mediu" | "provocare";
+  n: number;
+  /** nivelul se adaptează fiecărui elev după stăpânire (AI Memory Engine) */
+  adaptiv?: boolean;
+}
+
+/** Linkul care pornește direct sesiunea (temă, recomandare). */
+export function linkSesiune(c: { clasa: number; subiecte: string[]; nivel: string; n: number }, extra: { tema?: string; sursa?: string } = {}): string {
+  const q = new URLSearchParams({ clasa: String(c.clasa), subiecte: c.subiecte.join(","), nivel: c.nivel, n: String(c.n) });
+  if (extra.tema) q.set("tema", extra.tema);
+  if (extra.sursa) q.set("sursa", extra.sursa);
+  return `/elev/antrenament/porneste?${q}`;
 }
 
 /** Grupele (clasele) unui profesor; administratorul vede toate clasele școlii. */

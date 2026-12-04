@@ -4,6 +4,7 @@
  * `generatoare: []` = lecție fără generatoare încă (geometrie, date) — vor fi adăugate în etapele următoare.
  */
 import type { Clasa } from "@/motor/tipuri";
+import { CURRICULUM_CLASA_2 } from "@/continut";
 
 export interface Lectie {
   id: string;
@@ -11,6 +12,13 @@ export interface Lectie {
   generatoare: string[];
   /** referința Eduten (pentru profesori), dacă există */
   eduten?: string;
+  /** subiectele de antrenament ale lecției (clasa a II-a, din src/continut) */
+  subiecte?: string[];
+  /** conținut de Nivel 2 (peste programa obligatorie) */
+  nivel2?: boolean;
+  /** id-uri vechi, păstrate pentru linkurile și fișele salvate */
+  aliasuri?: string[];
+  nota?: string;
 }
 export interface Capitol {
   id: string;
@@ -30,6 +38,7 @@ const N = {
   sir: "numeratie.sir",
   extreme: "numeratie.extreme",
   cifreDate: "numeratie.cifre-date",
+  degete: "antr.fm.degete",
   romane: "numeratie.cifre-romane",
   adsc: "operatii.adunare-scadere",
   termen: "operatii.termen-necunoscut",
@@ -80,13 +89,13 @@ const C = (id: string, titlu: string, lectii: Lectie[]): Capitol => ({ id, titlu
 export const CURRICULUM: Record<Clasa, Capitol[]> = {
   1: [
     C("c1-u1", "Unitatea 1 · Numerele 0–31", [
-      L("Formarea, citirea și scrierea numerelor de la 0 la 31", [N.numaratoare, N.compun, N.vecini]),
+      L("Formarea, citirea și scrierea numerelor de la 0 la 31", [N.numaratoare, N.compun, N.vecini, N.degete]),
       L("Numere pare. Numere impare", [N.sir, N.vecini]),
       L("Compararea și ordonarea numerelor de la 0 la 31", [N.compar, N.ordon]),
     ]),
     C("c1-u2", "Unitatea 2 · Adunarea și scăderea 0–10", [
       L("Adunarea cu 1, 2, 3, 4, 5", [N.adsc, N.pb1]),
-      L("Adunarea cu 6, 7, 8, 9", [N.adsc, N.pb1]),
+      L("Adunarea cu 6, 7, 8, 9", [N.adsc, N.pb1, N.degete]),
       L("Scăderea cu 1, 2, 3, 4, 5", [N.adsc, N.af]),
       L("Scăderea cu 6, 7, 8, 9 / Aflarea unui termen necunoscut", [N.adsc, N.termen]),
     ]),
@@ -96,12 +105,12 @@ export const CURRICULUM: Record<Clasa, Capitol[]> = {
       L("Scăderea cu trecere peste ordin în concentrul 0–31", [N.adsc, N.termen]),
     ]),
     C("c1-u4", "Unitatea 4 · Numerele 0–100", [
-      L("Recunoașterea, formarea, scrierea și citirea numerelor 0–100", [N.numaratoare, N.descomp, N.compun, N.litere]),
+      L("Recunoașterea, formarea, scrierea și citirea numerelor 0–100", [N.numaratoare, N.descomp, N.compun, N.litere, N.degete]),
       L("Compararea și ordonarea numerelor 0–100", [N.compar, N.ordon, N.vecini]),
       L("Numere pare și impare. Numerația 0–100 (recapitulare)", [N.sir, N.compar, N.descomp]),
     ]),
     C("c1-u5", "Unitatea 5 · Adunarea și scăderea 0–100", [
-      L("Adunarea și scăderea fără trecere peste ordin 0–100", [N.adsc, N.pb1]),
+      L("Adunarea și scăderea fără trecere peste ordin 0–100", [N.adsc, N.pb1, N.degete]),
       L("Adunarea și scăderea cu trecere peste ordin 0–100", [N.adsc, N.termen]),
       L("Recapitularea adunării și scăderii 0–100", [N.adsc, N.termen, N.pb1, N.af]),
     ]),
@@ -114,56 +123,12 @@ export const CURRICULUM: Record<Clasa, Capitol[]> = {
       L("Leul. Monede și bancnote", [N.bani]),
     ]),
   ],
-  2: [
-    C("c2-cap1", "Cap. 1 · Recapitulare clasa I", [
-      L("L1 · Numerele până la 100: formare, citire, ordonare", [N.numaratoare, N.compar, N.ordon, N.litere]),
-      L("L2 · Adunarea și scăderea fără trecere peste ordin", [N.adsc, N.termen]),
-      L("L3 · Probleme simple cu o operație", [N.pb1, N.af]),
-      L("L4 · Fișă de recapitulare", [N.numaratoare, N.compar, N.adsc, N.pb1]),
-    ]),
-    C("c2-cap2", "Cap. 2 · Numere naturale 0–1000", [
-      L("L5 · Formarea numerelor din unități, zeci și sute", [N.numaratoare, N.descomp, N.compun, N.cifreDate]),
-      L("L6 · Citirea și scrierea numerelor până la 1000", [N.litere, N.numaratoare, N.extreme]),
-      L("L7 · Vecinii și descompunerea numerelor", [N.vecini, N.descomp, N.compun]),
-      L("L8 · Compararea și ordonarea numerelor", [N.compar, N.ordon, N.rotunj]),
-      L("L9 · Serii logice și succesiuni numerice", [N.sir, N.extreme, N.cifreDate]),
-      L("L10 · Recapitulare: Structura numerelor naturale", [N.numaratoare, N.descomp, N.vecini, N.compar, N.ordon, N.litere, N.sir, N.extreme]),
-    ]),
-    C("c2-cap3", "Cap. 3 · Adunarea și scăderea 0–1000", [
-      L("L11–L12 · Adunarea și scăderea fără trecere peste ordin", [N.adsc, N.pb1]),
-      L("L13–L14 · Adunarea și scăderea cu trecere peste ordin", [N.adsc, N.termen]),
-      L("L15 · Relația dintre adunare și scădere (proba)", [N.termen, N.adsc, N.af]),
-      L("L16 · Recapitulare: Operațiile de bază", [N.adsc, N.termen, N.pb1, N.pb2]),
-    ]),
-    C("c2-cap4", "Cap. 4 · Înmulțirea", [
-      L("L17 · Adunări repetate", [N.tabla, N.pb1]),
-      L("L18–L20 · Tabla înmulțirii cu 2, 3, 4, 5, 10", [N.tabla, N.pb1]),
-      L("L21 · Recapitulare: Înmulțirea", [N.tabla, N.pb1, N.ordOp]),
-    ]),
-    C("c2-cap5", "Cap. 5 · Împărțirea", [
-      L("L22–L23 · Împărțirea; legătura cu înmulțirea", [N.impTabla, N.tabla]),
-      L("L24 · Probleme cu împărțiri simple", [N.pb1, N.impTabla]),
-      L("L25 · Recapitulare: Împărțirea", [N.impTabla, N.tabla, N.pb1]),
-    ]),
-    C("c2-cap6", "Cap. 6 · Probleme aritmetice și logice", [
-      L("L26 · Probleme cu o operație", [N.pb1, N.af]),
-      L("L27 · Probleme cu două operații", [N.pb2, N.af]),
-      L("L28 · Probleme logice", [N.comp, N.sir, N.extreme]),
-      L("L29 · Recapitulare: Strategii de rezolvare", [N.pb1, N.pb2, N.af, N.comp]),
-    ]),
-    C("c2-cap7", "Cap. 7 · Elemente de geometrie", [
-      L("L30 · Punct, linie, segment, semidreaptă", [N.linii]),
-      L("L31 · Triunghi, pătrat, dreptunghi", [N.figuri, N.numFig, N.corpuri]),
-      L("L32 · Perimetrul", [N.perim]),
-      L("L33 · Simetria", [N.sim]),
-    ]),
-    C("c2-cap8", "Cap. 8 · Măsurători", [
-      L("L34 · Lungime: m, dm, cm", [N.transf, N.lung]),
-      L("L35 · Masă, timp și bani", [N.transf, N.ceas, N.masa, N.capac, N.dur, N.bani, N.rest]),
-    ]),
-    C("c2-cap9", "Cap. 9 · Organizarea datelor", [L("Tabele și pictograme", [N.tabel, N.pict]), L("Grafice cu bare", [N.grafic, N.tabel])]),
-  ],
-  3: [
+  // Clasa a II-a: din src/continut/clasa-2/curriculum.json (id-uri stabile „c2-lNN”, aliasuri pentru l24–l55)
+  2: CURRICULUM_CLASA_2.capitole.map((c) =>
+    C(c.id, c.numar === 0 ? `Cap. 0 · ${c.titlu}` : `Cap. ${c.numar} · ${c.titlu}`,
+      c.lectii.map((l) => ({ id: l.id, titlu: l.titlu, generatoare: l.generatoare, subiecte: l.subiecte, nivel2: l.nivel2, aliasuri: l.aliasuri, nota: l.nota })))),
+  // id-urile claselor III–V rămân l56, l57… ca înainte (clasa a II-a ocupa l24–l55)
+  3: ((k = 55), [
     C("c3-u1", "Unitatea 1 · Numere naturale 0–10 000", [
       L("Numere naturale 0–10 000", [N.numaratoare, N.descomp, N.compun, N.litere, N.compar, N.ordon], "U1 L1+L2"),
       L("Rotunjirea numerelor naturale", [N.rotunj, N.vecini], "U1 L3"),
@@ -209,7 +174,7 @@ export const CURRICULUM: Record<Clasa, Capitol[]> = {
       L("Timpul și ceasurile", [N.ceas, N.dur, N.cal], "U8 L4"),
       L("Moneda", [N.bani, N.rest], "U8 L5"),
     ]),
-  ],
+  ]),
   4: [
     C("c4-u1", "Unitatea 1 · Numerele 0–1 000 000", [
       L("Numerele naturale 0–1 000 000", [N.descomp, N.compun, N.litere, N.vecini], "U1 L1+L2"),
@@ -296,7 +261,7 @@ export const CURRICULUM: Record<Clasa, Capitol[]> = {
 
 export function cautaLectie(clasa: Clasa, lectieId: string): { capitol: Capitol; lectie: Lectie } | undefined {
   for (const capitol of CURRICULUM[clasa]) {
-    const lectie = capitol.lectii.find((l) => l.id === lectieId);
+    const lectie = capitol.lectii.find((l) => l.id === lectieId) ?? capitol.lectii.find((l) => l.aliasuri?.includes(lectieId));
     if (lectie) return { capitol, lectie };
   }
 }

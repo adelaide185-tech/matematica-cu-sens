@@ -80,7 +80,7 @@ export const parteDinIntreg: Subiect = {
 
 export const fractieDinObiecte: Subiect = {
   id: "fr.din-obiecte",
-  titlu: "Jumătate, sfert, treime din…",
+  titlu: "Jumătate, sfert din…",
   descriere: "Împarte obiectele în grupe egale",
   domeniu: "fractii",
   clase: [2, 3],

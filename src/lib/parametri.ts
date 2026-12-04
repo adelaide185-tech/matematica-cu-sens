@@ -29,7 +29,8 @@ export function citesteParametri(s: Sursa): ParametriFisa {
   const nivelS = get(s, "nivel");
   const nivel = (NIVELURI.some((n) => n.id === nivelS) ? nivelS : "consolidare") as Nivel;
   const primaLectie = CURRICULUM[clasa].flatMap((c) => c.lectii).find((l) => l.generatoare.length)?.id ?? "";
-  const lectie = get(s, "lectie") && cautaLectie(clasa, get(s, "lectie")!) ? get(s, "lectie")! : primaLectie;
+  // linkurile vechi (ex. „l39” la clasa a II-a) se traduc în id-ul nou al lecției
+  const lectie = (get(s, "lectie") && cautaLectie(clasa, get(s, "lectie")!)?.lectie.id) || primaLectie;
   const nr = Math.min(NR_MAX_FISA, Math.max(1, Number(get(s, "nr")) || ITEMI_IMPLICITI[nivel]));
   return {
     clasa,

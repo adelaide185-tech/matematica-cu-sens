@@ -130,7 +130,27 @@ export default function ZonaElev() {
           <span className="text-5xl" aria-hidden>✏️</span>
           <span className="flex-1">
             <span className="block text-2xl font-bold text-mov">Temele mele</span>
-            <span className="block text-gray-600">Temele și testele trimise de profesor, sau introdu codul primit.</span>
+            <span className="block text-gray-600">Ce îți recomandăm azi, după exercițiile tale, plus temele de la profesor.</span>
+          </span>
+        </Link>
+
+        {clasa === 2 && (
+          <Link href="/invata/2"
+            className="mt-4 flex flex-wrap items-center gap-5 rounded-3xl bg-hartie p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+            <span className="text-5xl" aria-hidden>📖</span>
+            <span className="flex-1">
+              <span className="block text-2xl font-bold text-mov">Lecții și teste</span>
+              <span className="block text-gray-600">Teoria explicată pas cu pas, formulele clasei, teste și „Află-ți nivelul”.</span>
+            </span>
+          </Link>
+        )}
+
+        <Link href="/elev/atelier"
+          className="mt-4 flex flex-wrap items-center gap-5 rounded-3xl bg-galben-deschis p-5 shadow-md ring-2 ring-galben/50 transition hover:-translate-y-1 hover:shadow-xl">
+          <span className="text-5xl" aria-hidden>🧩</span>
+          <span className="flex-1">
+            <span className="block text-2xl font-bold text-mov">Atelierul interactiv</span>
+            <span className="block text-gray-700">Construiește răspunsul: model în bare, blocuri U/Z/S, axa numerelor, Finger Math, fracții, ceas, bani.</span>
           </span>
         </Link>
 

@@ -135,6 +135,39 @@ export const descompunere: Subiect = {
       if (c.length > 2) c[rng.int(1, c.length - 2)] = 0;
       n = Number(c.join(""));
     }
+    // numerele până la 1000: descompunerea scrisă — „347 = 300 + 40 + 7” și „347 = 3 S + 4 Z + 7 U”
+    if (n < 1000 && rng.bool(0.6)) {
+      const c = cifre(n);
+      const lit = ["U", "Z", "S"].slice(0, c.length).reverse();
+      if (rng.bool()) {
+        return {
+          cheie: `szu:${n}`, fapt: String(n),
+          enunt: `Descompune numărul ${n} în ${c.length === 3 ? "sute, zeci și unități" : "zeci și unități"}:`,
+          mecanica: { tip: "expresie", text: `${n} = ${lit.map((l) => `☐ ${l}`).join(" + ")}` },
+          raspuns: { tip: "campuri", valori: c, etichete: lit.map((l) => ({ S: "S (sute)", Z: "Z (zeci)", U: "U (unități)" })[l]!) },
+          indicii: [
+            "S = sute, Z = zeci, U = unități. Citește cifrele de la stânga la dreapta.",
+            "Dacă la un ordin cifra e 0, scrie 0.",
+            `${n} = ${c.map((d, i) => `${d} ${lit[i]}`).join(" + ")}`,
+          ],
+          dificultate: dif(nivel, clasa),
+        };
+      }
+      const parti = caSuma(n);
+      const ordine = cifre(n).map((d, i, a) => (d ? ORDINE[a.length - 1 - i] : "")).filter(Boolean);
+      return {
+        cheie: `suma:${n}`, fapt: String(n),
+        enunt: `Scrie ${n} ca sumă a valorilor cifrelor:`,
+        mecanica: { tip: "expresie", text: `${n} = ${parti.map(() => "☐").join(" + ")}` },
+        raspuns: { tip: "campuri", valori: parti, etichete: ordine },
+        indicii: [
+          "Fiecare termen e valoarea unei cifre: sutele, apoi zecile, apoi unitățile.",
+          `Cifra ${cifre(n)[0]} valorează ${parti[0]}.`,
+          `${n} = ${parti.join(" + ")}`,
+        ],
+        dificultate: dif(nivel, clasa),
+      };
+    }
     const forma = rng.int(0, 2);
     if (forma > 0 && n < 100000) {
       const parti = caSuma(n);
