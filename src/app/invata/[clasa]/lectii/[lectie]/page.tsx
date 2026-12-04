@@ -1,30 +1,33 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CURRICULUM_CLASA_2, lectiiClasa2 } from "@/continut";
-import { teorie } from "@/continut/clasa-2/teorie";
+import { CLASE_INVATA, clasaDinParam, continutClasa, lectiiClasa, type ClasaInvata } from "@/continut/clase";
+import { teorieLectie } from "@/continut/teorii";
+import { NavInvata } from "@/componente/invata/NavInvata";
 import { exercitiiLectie, exersamImplicit } from "@/servicii/generare";
 import { T } from "@/componente/invata/Text";
 import { Desen } from "@/componente/invata/Desen";
 import { Exersam } from "@/componente/invata/Exersam";
 
 export function generateStaticParams() {
-  return lectiiClasa2().map((l) => ({ clasa: "2", lectie: l.id }));
+  return CLASE_INVATA.flatMap((c) => lectiiClasa(continutClasa(c)).map((l) => ({ clasa: String(c), lectie: l.id })));
 }
 
-function gaseste(id: string) {
-  const lectii = lectiiClasa2();
+function gaseste(clasa: ClasaInvata, id: string) {
+  const C = continutClasa(clasa);
+  const lectii = lectiiClasa(C);
   const k = lectii.findIndex((l) => l.id === id);
   if (k < 0) return null;
   const l = lectii[k];
-  const capitol = CURRICULUM_CLASA_2.capitole.find((c) => c.id === l.capitol)!;
-  return { l, capitol, anterioara: lectii[k - 1], urmatoarea: lectii[k + 1], t: teorie(id) };
+  const capitol = C.curriculum.capitole.find((c) => c.id === l.capitol)!;
+  return { C, lectii, l, capitol, anterioara: lectii[k - 1], urmatoarea: lectii[k + 1], t: teorieLectie(clasa, id) };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ clasa: string; lectie: string }> }): Promise<Metadata> {
-  const { lectie } = await params;
-  const g = gaseste(lectie);
-  return { title: g ? `${g.l.titlu} · Clasa a II-a · Matematică cu Sens` : "Lecție" };
+  const { clasa, lectie } = await params;
+  const C = clasaDinParam(clasa);
+  const g = C && gaseste(C.clasa, lectie);
+  return { title: g ? `${g.l.titlu} · ${g.C.nume} · Matematică cu Sens` : "Lecție" };
 }
 
 const CUPRINS = [
@@ -41,28 +44,32 @@ const CUPRINS = [
 
 export default async function PaginaLectie({ params }: { params: Promise<{ clasa: string; lectie: string }> }) {
   const { clasa, lectie } = await params;
-  if (clasa !== "2") notFound();
-  const g = gaseste(lectie);
+  const C0 = clasaDinParam(clasa);
+  if (!C0) notFound();
+  const n = C0.clasa;
+  const g = gaseste(n, lectie);
   if (!g || !g.t) notFound();
-  const { l, capitol, anterioara, urmatoarea, t } = g;
-  const exercitii = exercitiiLectie(l.id, t.exersam ?? exersamImplicit(l.subiecte));
-  const linkAntrenament = `/elev/antrenament?clasa=2&subiecte=${l.subiecte.join(",")}&nivel=usor&n=10`;
-  const titluri = new Map(lectiiClasa2().map((x) => [x.id, x.titlu]));
+  const { C, lectii, l, capitol, anterioara, urmatoarea, t } = g;
+  const exercitii = exercitiiLectie(l.id, t.exersam ?? exersamImplicit(l.subiecte), n);
+  const linkAntrenament = `/elev/antrenament?clasa=${n}&subiecte=${l.subiecte.join(",")}&nivel=usor&n=10`;
+  const titluri = new Map(lectii.map((x) => [x.id, x.titlu]));
 
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16 print:max-w-none">
-      <nav className="py-4 text-sm text-gray-600 print:hidden" aria-label="Navigare">
-        <Link href="/invata/2" className="text-mov hover:underline">Clasa a II-a</Link> › <Link href="/invata/2#lectii" className="text-mov hover:underline">Cap. {capitol.numar}</Link> › {l.titlu}
+      <NavInvata clasa={n} />
+      <nav className="pb-4 text-sm text-gray-600 print:hidden" aria-label="Unde ești">
+        <Link href={`/invata/${n}`} className="text-mov hover:underline">{C.nume}</Link> › <Link href={`/invata/${n}#lectii`} className="text-mov hover:underline">Cap. {capitol.numar}</Link> › {l.titlu}
       </nav>
 
       <header className="rounded-3xl p-6 text-white shadow-lg" style={{ background: capitol.culoare }}>
         <div className="text-sm font-semibold opacity-90">{capitol.icon} Cap. {capitol.numar} · {capitol.titlu}</div>
         <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{l.titlu}</h1>
         <p className="mt-2 text-lg opacity-95"><T s={t.rezumat} /></p>
-        {l.nivel2 && <p className="mt-2 inline-block rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">Nivel 2 · peste programa obligatorie</p>}
+        {l.nivel2 && <p className="mt-2 inline-block rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">Nivel 2 · extindere peste programa obligatorie</p>}
+        {l.nota && <p className="mt-2 text-sm opacity-90">{l.nota}</p>}
         <div className="mt-4 flex flex-wrap gap-2 print:hidden">
           <Link href={linkAntrenament} className="rounded-2xl bg-white px-4 py-2 font-bold" style={{ color: capitol.culoare }}>Exersează pe ecran ▶</Link>
-          <Link href={`/fisa?clasa=2&lectie=${l.id}&nivel=consolidare`} className="rounded-2xl bg-white/20 px-4 py-2 font-bold hover:bg-white/30">Fișă de lucru (profesor)</Link>
+          <Link href={`/fisa?clasa=${n}&lectie=${l.id}&nivel=consolidare`} className="rounded-2xl bg-white/20 px-4 py-2 font-bold hover:bg-white/30">Fișă de lucru (profesor)</Link>
         </div>
       </header>
 
@@ -79,7 +86,7 @@ export default async function PaginaLectie({ params }: { params: Promise<{ clasa
           <div className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-mov/10">
             <b>Lecțiile recapitulate:</b>
             <ul className="mt-1 list-disc pl-6">
-              {t.recapituleaza.map((r) => <li key={r}><Link href={`/invata/2/lectii/${r}`} className="text-mov underline">{titluri.get(r)}</Link></li>)}
+              {t.recapituleaza.map((r) => <li key={r}><Link href={`/invata/${n}/lectii/${r}`} className="text-mov underline">{titluri.get(r)}</Link></li>)}
             </ul>
           </div>
         )}
@@ -176,8 +183,8 @@ export default async function PaginaLectie({ params }: { params: Promise<{ clasa
       </Sectiune>
 
       <nav className="mt-10 grid gap-3 sm:grid-cols-2 print:hidden" aria-label="Lecția anterioară și următoarea">
-        {anterioara ? <Link href={`/invata/2/lectii/${anterioara.id}`} className="rounded-2xl bg-hartie p-4 shadow hover:shadow-md">← <span className="text-sm text-gray-600">Lecția anterioară</span><br /><b className="text-mov">{anterioara.titlu}</b></Link> : <span />}
-        {urmatoarea && <Link href={`/invata/2/lectii/${urmatoarea.id}`} className="rounded-2xl bg-hartie p-4 text-right shadow hover:shadow-md"><span className="text-sm text-gray-600">Lecția următoare</span> →<br /><b className="text-mov">{urmatoarea.titlu}</b></Link>}
+        {anterioara ? <Link href={`/invata/${n}/lectii/${anterioara.id}`} className="rounded-2xl bg-hartie p-4 shadow hover:shadow-md">← <span className="text-sm text-gray-600">Lecția anterioară</span><br /><b className="text-mov">{anterioara.titlu}</b></Link> : <span />}
+        {urmatoarea && <Link href={`/invata/${n}/lectii/${urmatoarea.id}`} className="rounded-2xl bg-hartie p-4 text-right shadow hover:shadow-md"><span className="text-sm text-gray-600">Lecția următoare</span> →<br /><b className="text-mov">{urmatoarea.titlu}</b></Link>}
       </nav>
     </main>
   );

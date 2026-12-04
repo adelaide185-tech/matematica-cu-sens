@@ -3,8 +3,8 @@
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CURRICULUM_CLASA_2 } from "@/continut";
-import { SUBIECTE_CAPITOL, testClasa2 } from "@/continut/clasa-2/teste";
+import { continutClasa, testDin, type ClasaInvata, type ContinutClasa } from "@/continut/clase";
+import type { Test } from "@/domeniu/test";
 import { genereazaTest, type ItemGenerat } from "@/servicii/generare";
 import { VizualExercitiu, areIntrareProprie } from "@/antrenament/mecanici/Mecanici";
 import { raspunsPentruCopil, verificaRaspuns, type Exercitiu } from "@/antrenament/tipuri";
@@ -34,8 +34,10 @@ function deVerificat(ex: Exercitiu, v: unknown): unknown {
   return v;
 }
 
-export function RulareTest({ id }: { id: string }) {
-  const test = testClasa2(id)!;
+export function RulareTest({ clasa, id }: { clasa: ClasaInvata; id: string }) {
+  const C = continutClasa(clasa);
+  const n = clasa;
+  const test = testDin(C, id)!;
   const q = useSearchParams();
   const router = useRouter();
   const barem = q.get("barem") === "1";
@@ -69,7 +71,7 @@ export function RulareTest({ id }: { id: string }) {
 
   const antet = (
     <header className="rounded-3xl bg-mov p-6 text-white shadow-lg print:bg-white print:p-0 print:text-black print:shadow-none">
-      <nav className="mb-2 text-sm opacity-90 print:hidden"><Link href="/invata/2" className="underline">Clasa a II-a</Link> › <Link href="/invata/2/teste" className="underline">Teste și evaluări</Link></nav>
+      <nav className="mb-2 text-sm opacity-90 print:hidden"><Link href="/" className="underline">Acasă</Link> › <Link href={`/invata/${n}`} className="underline">{C.nume}</Link> › <Link href={`/invata/${n}/teste`} className="underline">Teste și evaluări</Link></nav>
       <h1 className="text-2xl font-bold sm:text-3xl">{test.titlu}{barem && " · BAREM"}</h1>
       <p className="mt-1 opacity-95">{test.descriere}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm print:hidden">
@@ -102,7 +104,7 @@ export function RulareTest({ id }: { id: string }) {
         {test.cuNivel && (
           <>
             <h2 className="mt-8 text-2xl font-bold text-mov">1. Alege nivelul</h2>
-            <p className="text-gray-700">Nu știi ce să alegi? <Link href="/invata/2/teste/diagnostic" className="font-semibold text-mov underline">Fă întâi testul „Află-ți nivelul”</Link>.</p>
+            <p className="text-gray-700">Nu știi ce să alegi? <Link href={`/invata/${n}/teste/diagnostic`} className="font-semibold text-mov underline">Fă întâi testul „Află-ți nivelul”</Link>.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {NIVELURI.map((n, k) => (
                 <button key={n.id} onClick={() => seteaza({ nivel: n.id })} aria-pressed={baza === k}
@@ -184,7 +186,7 @@ export function RulareTest({ id }: { id: string }) {
         <article className="mt-6 rounded-2xl bg-white p-6 shadow print:mt-0 print:rounded-none print:p-0 print:shadow-none">
           <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-gray-800 pb-2">
             <div>
-              <div className="text-sm">Matematică cu Sens · Clasa a II-a</div>
+              <div className="text-sm">Matematică cu Sens · {C.nume}</div>
               <h1 className="text-xl font-bold">{test.titlu}{barem ? " · BAREM" : ""}</h1>
               <div className="text-sm">Varianta {varianta}{baza !== null ? ` · nivel ${NIVELURI[baza].nume}` : ""} · {maxim} puncte · {test.minute} minute</div>
             </div>
@@ -212,7 +214,7 @@ export function RulareTest({ id }: { id: string }) {
         {antet}
         {schimbaMod}
         <p className="mt-4 rounded-2xl bg-mov-deschis/50 p-4">Alegeți aceeași variantă{baza !== null ? " și același nivel" : ""} ca pe foaie. Pentru fiecare întrebare apăsați <b>✔</b> dacă elevul a răspuns corect, <b>✘</b> dacă nu.</p>
-        {corectat && <Rezultat test={test} itemi={itemi} corecte={corecte} obtinut={obtinut} maxim={maxim} procent={procent} />}
+        {corectat && <Rezultat C={C} test={test} itemi={itemi} corecte={corecte} obtinut={obtinut} maxim={maxim} procent={procent} />}
         <ol className="mt-4 space-y-2">
           {itemi.map((x, i) => (
             <li key={i} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-mov/10">
@@ -247,7 +249,7 @@ export function RulareTest({ id }: { id: string }) {
       {schimbaMod}
       {corectat ? (
         <>
-          <Rezultat test={test} itemi={itemi} corecte={corecte} obtinut={obtinut} maxim={maxim} procent={procent} />
+          <Rezultat C={C} test={test} itemi={itemi} corecte={corecte} obtinut={obtinut} maxim={maxim} procent={procent} />
           <h2 className="mt-8 text-xl font-bold text-mov">Hai să vedem fiecare întrebare</h2>
           <ol className="mt-3 space-y-4">
             {itemi.map((it, i) => (
@@ -367,10 +369,11 @@ function ItemTest({ nr, item, valoare, pune, corectat, corect, barem }: {
   );
 }
 
-function Rezultat({ test, itemi, corecte, obtinut, maxim, procent }: {
-  test: NonNullable<ReturnType<typeof testClasa2>>; itemi: ItemGenerat[]; corecte: boolean[]; obtinut: number; maxim: number; procent: number;
+function Rezultat({ C, test, itemi, corecte, obtinut, maxim, procent }: {
+  C: ContinutClasa; test: Test; itemi: ItemGenerat[]; corecte: boolean[]; obtinut: number; maxim: number; procent: number;
 }) {
-  const capitole = CURRICULUM_CLASA_2.capitole;
+  const capitole = C.curriculum.capitole;
+  const n = C.clasa;
   const cal = calificativ(procent, test.praguri);
 
   if (test.tip === "diagnostic") {
@@ -380,7 +383,7 @@ function Rezultat({ test, itemi, corecte, obtinut, maxim, procent }: {
       for (const i of idx) { if (corecte[i]) nivel++; else break; }
       const capId = s.itemi[0]?.capitol ?? "";
       const cap = capitole.find((c) => c.id === capId);
-      const subiecte = [...new Set(SUBIECTE_CAPITOL[capId]?.subiecte ?? [])].join(",");
+      const subiecte = [...new Set(C.subiecteCapitol[capId]?.subiecte ?? [])].join(",");
       const exerseaza = JOC[Math.min(2, nivel === 0 ? 0 : nivel === 3 ? 2 : nivel)];
       return { titlu: s.titlu, nivel, cap, subiecte, exerseaza };
     });
@@ -398,9 +401,9 @@ function Rezultat({ test, itemi, corecte, obtinut, maxim, procent }: {
                 <td className="py-2 font-semibold">{r.cap?.icon} {r.titlu}</td>
                 <td><span className="rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: CUL[r.nivel] }}>{ETICHETA[r.nivel]}</span></td>
                 <td className="space-x-3 text-sm print:hidden">
-                  {r.cap && r.nivel < 3 && <Link href={`/invata/2/lectii/${r.cap.lectii[0].id}`} className="text-mov underline">Recitește lecțiile</Link>}
-                  <Link href={`/elev/antrenament?clasa=2&subiecte=${r.subiecte}&nivel=${r.exerseaza}&n=10`} className="font-semibold text-mov underline">Exersează ▶</Link>
-                  {r.cap && r.cap.numar > 0 && <Link href={`/invata/2/teste/formativ-cap${r.cap.numar}?nivel=${["start", "start", "antrenament", "campion"][r.nivel]}`} className="text-mov underline">Evaluare pe capitol</Link>}
+                  {r.cap && r.nivel < 3 && <Link href={`/invata/${n}/lectii/${r.cap.lectii[0].id}`} className="text-mov underline">Recitește lecțiile</Link>}
+                  <Link href={`/elev/antrenament?clasa=${n}&subiecte=${r.subiecte}&nivel=${r.exerseaza}&n=10`} className="font-semibold text-mov underline">Exersează ▶</Link>
+                  {r.cap && r.cap.numar > 0 && <Link href={`/invata/${n}/teste/formativ-cap${r.cap.numar}?nivel=${["start", "start", "antrenament", "campion"][r.nivel]}`} className="text-mov underline">Evaluare pe capitol</Link>}
                 </td>
               </tr>
             ))}

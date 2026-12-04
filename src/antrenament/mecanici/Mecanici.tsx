@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { Mecanica } from "../tipuri";
 import { AxaNumerelor, Numaratoare } from "@/componente/svg/Vizual";
 import { pas, tranzitie } from "@/jocuri/miscare";
-import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Scena, SimetrieGrila, Tabel, Unghi } from "./MecaniciD";
+import { CorpSVG, Coordonate, Figura, Grafic, Grila, Linie, Obiecte, Pozitie, Scena, SimetrieGrila, Tabel, Traseu, Unghi } from "./MecaniciD";
 import { DegeteAfisate, DegeteInteractive } from "./Degete";
 import { Cadru10Interactiv } from "./Cadru10Interactiv";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
@@ -78,6 +78,10 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <CorpSVG corp={m.corp} culoare={m.culoare} />;
     case "obiecte":
       return <Obiecte elemente={m.elemente} />;
+    case "traseu":
+      return <Traseu fel={m.fel} orientare={m.orientare} inchisa={m.inchisa} />;
+    case "pozitie":
+      return <Pozitie forma={m.forma} unde={m.unde} simbol={m.simbol} />;
     case "linie":
       return <Linie fel={m.fel} rotatie={m.rotatie} />;
     case "unghi":

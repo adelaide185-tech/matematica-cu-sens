@@ -70,6 +70,10 @@ export type Mecanica =
   | { tip: "figura"; forma: FormaPlana; rotatie: number; culoare: string; axa?: number }
   | { tip: "corp"; corp: Corp; culoare: string }
   | { tip: "obiecte"; elemente: string[] }
+  /** clasa I: linie dreaptă / curbă / frântă, deschisă sau închisă, orizontală / verticală / oblică */
+  | { tip: "traseu"; fel: "dreapta" | "curba" | "franta"; orientare?: "orizontala" | "verticala" | "oblica"; inchisa?: boolean }
+  /** clasa I: un obiect în interiorul, în exteriorul sau pe frontiera unei figuri */
+  | { tip: "pozitie"; forma: "cerc" | "patrat" | "triunghi"; unde: "interior" | "exterior" | "frontiera"; simbol: string }
   | { tip: "linie"; fel: "punct" | "dreapta" | "semidreapta" | "segment" | "paralele" | "perpendiculare" | "concurente"; rotatie: number }
   | { tip: "unghi"; grade: number; rotatie: number }
   /** mai multe figuri împrăștiate (pentru numărare) */

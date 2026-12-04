@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { areTrecereAdunare, areTrecereScadere, banal, corect, evalueaza, genereazaCalcul, coloaneFisa } from "./generator";
 import { blocImplicit, codifica, configImplicita, decodifica } from "./config";
 import type { Bloc, ConfigCalcul, ExCalcul, TipOperatie } from "./tipuri";
+import { SABLOANE_CLASA_1 } from "./sabloane";
 
 const TIPURI: TipOperatie[] = ["adunare", "scadere", "inmultire", "impartire", "combinate", "ecuatii", "mental"];
 
@@ -184,5 +185,30 @@ describe("generatorul de calcul", () => {
     expect(coloaneFisa({ coloane: "auto" }, ex(25))).toBe(3);
     expect(coloaneFisa({ coloane: "auto" }, ex(100))).toBe(4);
     expect(coloaneFisa({ coloane: 2 }, ex(100))).toBe(2);
+  });
+});
+
+describe("șabloanele clasei I", () => {
+  it("se generează fără repetări și în concentrul clasei I (≤ 100)", () => {
+    for (const s of SABLOANE_CLASA_1) {
+      for (const seed of [1, 2, 3, 4, 5]) {
+        const r = genereazaCalcul({ ...configImplicita(seed), blocuri: s.blocuri, amesteca: !!s.amesteca });
+        expect(r.exercitii.length, s.id).toBe(s.blocuri.reduce((a, x) => a + x.nr, 0));
+        expect(r.exercitii.filter((e) => e.duplicat).length, `${s.id} seed ${seed}`).toBe(0);
+        for (const e of r.exercitii) {
+          expect(e.raspuns.tip === "numar" && e.raspuns.valoare <= 100 && e.raspuns.valoare >= 0, `${s.id}: ${e.text}`).toBe(true);
+          for (const n of e.text.match(/\d+/g) ?? []) expect(Number(n), `${s.id}: ${e.text}`).toBeLessThanOrEqual(100);
+        }
+      }
+    }
+  });
+  it("200 de exerciții la clasa I: generează tot, rapid, cu avertisment la intervalele mici", () => {
+    const t0 = performance.now();
+    for (const s of SABLOANE_CLASA_1) {
+      const r = genereazaCalcul({ ...configImplicita(9), blocuri: s.blocuri.map((x) => ({ ...x, nr: Math.floor(200 / s.blocuri.length) })) });
+      expect(r.exercitii.length, s.id).toBe(Math.floor(200 / s.blocuri.length) * s.blocuri.length);
+      if (r.exercitii.some((e) => e.duplicat)) expect(r.avertismente.join(" "), s.id).toMatch(/se repetă/);
+    }
+    expect(performance.now() - t0).toBeLessThan(3000);
   });
 });

@@ -118,6 +118,7 @@ export interface PresetInterval {
 export const INTERVALE: PresetInterval[] = [
   { id: "0-10", eticheta: "0–10", min: 0, max: 10, rezultatInInterval: true },
   { id: "0-20", eticheta: "0–20", min: 0, max: 20, rezultatInInterval: true },
+  { id: "0-31", eticheta: "0–31", min: 0, max: 31, rezultatInInterval: true },
   { id: "0-100", eticheta: "0–100", min: 0, max: 100, rezultatInInterval: true },
   { id: "0-1000", eticheta: "0–1 000", min: 0, max: 1000, rezultatInInterval: true },
   { id: "0-10000", eticheta: "0–10 000", min: 0, max: 10000, rezultatInInterval: true },

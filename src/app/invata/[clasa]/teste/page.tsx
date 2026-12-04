@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TESTE_CLASA_2 } from "@/continut/clasa-2/teste";
+import type { Metadata } from "next";
+import { CLASE_INVATA, clasaDinParam } from "@/continut/clase";
+import { NavInvata } from "@/componente/invata/NavInvata";
 
-export const metadata = { title: "Teste și evaluări · Clasa a II-a · Matematică cu Sens" };
+export async function generateMetadata({ params }: { params: Promise<{ clasa: string }> }): Promise<Metadata> {
+  const C = clasaDinParam((await params).clasa);
+  return { title: `Teste și evaluări · ${C?.nume ?? ""} · Matematică cu Sens` };
+}
 export function generateStaticParams() {
-  return [{ clasa: "2" }];
+  return CLASE_INVATA.map((c) => ({ clasa: String(c) }));
 }
 
 const TIP = {
@@ -15,14 +20,16 @@ const TIP = {
 } as const;
 
 export default async function Teste({ params }: { params: Promise<{ clasa: string }> }) {
-  const { clasa } = await params;
-  if (clasa !== "2") notFound();
+  const C = clasaDinParam((await params).clasa);
+  if (!C) notFound();
+  const n = C.clasa;
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16">
-      <nav className="py-4 text-sm text-gray-600" aria-label="Navigare">
-        <Link href="/invata/2" className="text-mov hover:underline">Clasa a II-a</Link> › Teste și evaluări
+      <NavInvata clasa={n} />
+      <nav className="pb-4 text-sm text-gray-600" aria-label="Unde ești">
+        <Link href={`/invata/${n}`} className="text-mov hover:underline">{C.nume}</Link> › Teste și evaluări
       </nav>
-      <h1 className="text-3xl font-bold text-mov">📝 Teste și evaluări · clasa a II-a</h1>
+      <h1 className="text-3xl font-bold text-mov">📝 Teste și evaluări · {C.numeMic}</h1>
       <p className="mt-2 text-gray-700">
         Fiecare test se poate da <b>în aplicație</b> (o întrebare pe ecran, corectare automată) sau <b>pe hârtie</b> (foaie A4 de tipărit, cu barem).
         Are <b>3 variante</b>: aceeași variantă are aceleași întrebări în aplicație și pe foaie, deci o parte din clasă poate lucra pe tabletă și restul pe hârtie.
@@ -30,7 +37,7 @@ export default async function Teste({ params }: { params: Promise<{ clasa: strin
         Lucrările pe hârtie se pot corecta rapid în aplicație („Corectez”), care calculează calificativul.
       </p>
       <ul className="mt-6 space-y-3">
-        {TESTE_CLASA_2.map((t) => {
+        {C.teste.map((t) => {
           const tip = TIP[t.tip];
           const itemi = t.sectiuni.reduce((s, x) => s + x.itemi.length, 0);
           const puncte = t.sectiuni.reduce((s, x) => s + x.itemi.reduce((a, i) => a + i.puncte, 0), 0);
@@ -43,10 +50,10 @@ export default async function Teste({ params }: { params: Promise<{ clasa: strin
                 <p className="text-sm text-gray-600">{itemi} întrebări · {puncte} puncte · aprox. {t.minute} minute</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link href={`/invata/2/teste/${t.id}?mod=aplicatie`} className="rounded-xl bg-mov px-4 py-2 font-bold text-white">📱 În aplicație</Link>
-                <Link href={`/invata/2/teste/${t.id}?mod=hartie`} className="rounded-xl bg-galben px-4 py-2 font-bold text-mov-inchis">📄 Pe hârtie</Link>
-                <Link href={`/invata/2/teste/${t.id}?mod=corectare`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mov ring-1 ring-mov/30">✅ Corectez</Link>
-                <Link href={`/invata/2/teste/${t.id}?barem=1`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mov ring-1 ring-mov/30">🔑 Barem</Link>
+                <Link href={`/invata/${n}/teste/${t.id}?mod=aplicatie`} className="rounded-xl bg-mov px-4 py-2 font-bold text-white">📱 În aplicație</Link>
+                <Link href={`/invata/${n}/teste/${t.id}?mod=hartie`} className="rounded-xl bg-galben px-4 py-2 font-bold text-mov-inchis">📄 Pe hârtie</Link>
+                <Link href={`/invata/${n}/teste/${t.id}?mod=corectare`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mov ring-1 ring-mov/30">✅ Corectez</Link>
+                <Link href={`/invata/${n}/teste/${t.id}?barem=1`} className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-mov ring-1 ring-mov/30">🔑 Barem</Link>
               </div>
             </li>
           );

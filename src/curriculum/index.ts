@@ -1,10 +1,10 @@
 /**
- * Mapa curriculară. Clasele I, III, IV: lecțiile Eduten (ordinea din platformă), aliniate cu programa.
- * Clasa a II-a: curriculumul „Matematică cu Sens” (36 de lecții). Clasa a V-a: programa OM 3393/2017.
+ * Mapa curriculară. Clasele III, IV: lecțiile Eduten (ordinea din platformă), aliniate cu programa.
+ * Clasele I și a II-a: curriculumul „Matematică cu Sens” (src/continut/clasa-N/curriculum.json). Clasa a V-a: programa OM 3393/2017.
  * `generatoare: []` = lecție fără generatoare încă (geometrie, date) — vor fi adăugate în etapele următoare.
  */
 import type { Clasa } from "@/motor/tipuri";
-import { CURRICULUM_CLASA_2 } from "@/continut";
+import { CURRICULUM_CLASA_1, CURRICULUM_CLASA_2 } from "@/continut";
 
 export interface Lectie {
   id: string;
@@ -87,42 +87,10 @@ const L = (titlu: string, generatoare: string[], eduten?: string): Lectie => ({ 
 const C = (id: string, titlu: string, lectii: Lectie[]): Capitol => ({ id, titlu, lectii });
 
 export const CURRICULUM: Record<Clasa, Capitol[]> = {
-  1: [
-    C("c1-u1", "Unitatea 1 · Numerele 0–31", [
-      L("Formarea, citirea și scrierea numerelor de la 0 la 31", [N.numaratoare, N.compun, N.vecini, N.degete]),
-      L("Numere pare. Numere impare", [N.sir, N.vecini]),
-      L("Compararea și ordonarea numerelor de la 0 la 31", [N.compar, N.ordon]),
-    ]),
-    C("c1-u2", "Unitatea 2 · Adunarea și scăderea 0–10", [
-      L("Adunarea cu 1, 2, 3, 4, 5", [N.adsc, N.pb1]),
-      L("Adunarea cu 6, 7, 8, 9", [N.adsc, N.pb1, N.degete]),
-      L("Scăderea cu 1, 2, 3, 4, 5", [N.adsc, N.af]),
-      L("Scăderea cu 6, 7, 8, 9 / Aflarea unui termen necunoscut", [N.adsc, N.termen]),
-    ]),
-    C("c1-u3", "Unitatea 3 · Adunarea și scăderea 0–31", [
-      L("Adunarea fără trecere peste ordin în concentrul 0–31", [N.adsc]),
-      L("Adunarea cu trecere peste ordin în concentrul 0–31", [N.adsc, N.termen]),
-      L("Scăderea cu trecere peste ordin în concentrul 0–31", [N.adsc, N.termen]),
-    ]),
-    C("c1-u4", "Unitatea 4 · Numerele 0–100", [
-      L("Recunoașterea, formarea, scrierea și citirea numerelor 0–100", [N.numaratoare, N.descomp, N.compun, N.litere, N.degete]),
-      L("Compararea și ordonarea numerelor 0–100", [N.compar, N.ordon, N.vecini]),
-      L("Numere pare și impare. Numerația 0–100 (recapitulare)", [N.sir, N.compar, N.descomp]),
-    ]),
-    C("c1-u5", "Unitatea 5 · Adunarea și scăderea 0–100", [
-      L("Adunarea și scăderea fără trecere peste ordin 0–100", [N.adsc, N.pb1, N.degete]),
-      L("Adunarea și scăderea cu trecere peste ordin 0–100", [N.adsc, N.termen]),
-      L("Recapitularea adunării și scăderii 0–100", [N.adsc, N.termen, N.pb1, N.af]),
-    ]),
-    C("c1-u6", "Unitatea 6 · Geometrie", [L("Figuri plane", [N.figuri, N.numFig]), L("Corpuri geometrice", [N.corpuri])]),
-    C("c1-u7", "Unitatea 7 · Măsurări", [
-      L("Măsurarea lungimii", [N.lung]),
-      L("Volum și capacitate", [N.capac, N.masa]),
-      L("Măsurarea timpului 1", [N.ceas, N.cal]),
-      L("Măsurarea timpului 2", [N.ceas, N.cal]),
-      L("Leul. Monede și bancnote", [N.bani]),
-    ]),
-  ],
+  // Clasa I: din src/continut/clasa-1/curriculum.json (id-uri stabile „c1-lNN”, aliasuri pentru vechile l1–l23)
+  1: CURRICULUM_CLASA_1.capitole.map((c) =>
+    C(c.id, c.numar === 0 ? `Cap. 0 · ${c.titlu}` : `Cap. ${c.numar} · ${c.titlu}`,
+      c.lectii.map((l) => ({ id: l.id, titlu: l.titlu, generatoare: l.generatoare, subiecte: l.subiecte, nivel2: l.nivel2, aliasuri: l.aliasuri, nota: l.nota })))),
   // Clasa a II-a: din src/continut/clasa-2/curriculum.json (id-uri stabile „c2-lNN”, aliasuri pentru l24–l55)
   2: CURRICULUM_CLASA_2.capitole.map((c) =>
     C(c.id, c.numar === 0 ? `Cap. 0 · ${c.titlu}` : `Cap. ${c.numar} · ${c.titlu}`,
