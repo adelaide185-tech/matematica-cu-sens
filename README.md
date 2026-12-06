@@ -1,5 +1,7 @@
 # Matematică cu Sens · Fabrica de Inteligență
 
+> **Colaboratori (UI/UX și dezvoltare):** începeți cu [`GHID_COLABORATORI.md`](GHID_COLABORATORI.md); auditul de interfață și prima listă de sarcini sunt în [`docs/13_AUDIT_UI_UX.md`](docs/13_AUDIT_UI_UX.md).
+
 Aplicație web pentru profesorii și elevii claselor I–V: generator de fișe de lucru (4 niveluri, PDF elev + PDF cu rezolvări și barem) și jocuri interactive de matematică, aliniate cu programa școlară din România.
 
 ## Pornire locală
