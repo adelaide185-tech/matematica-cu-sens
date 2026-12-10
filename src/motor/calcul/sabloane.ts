@@ -18,7 +18,22 @@ export interface Sablon {
 
 const b = (tip: TipOperatie, nr: number, p: Partial<Bloc> = {}): Bloc => ({ ...blocImplicit(tip), nr, ...p });
 
+const sc = (id: string, titlu: string, blocuri: Bloc[]): Sablon => ({id, titlu, antet:titlu, descriere:titlu, blocuri});
+export const SABLOANE_SCADERE_C1: Sablon[] = [
+  sc("c1-l08-sc", "L08 · Scăderea până la 10", [b("scadere",15,{max:10})]),
+  sc("c1-l11-sc", "L11 · Fără trecere 0–20", [b("scadere",15,{max:20,trecere:"fara"})]),
+  sc("c1-l13-sc", "L13 · Coborâm peste 10", [b("scadere",15,{max:18,trecere:"cu"})]),
+  sc("c1-l14-sc", "L14 · Scăderi până la 31", [b("scadere",20,{max:31})]),
+  sc("c1-l21-sc", "L21 · Zeci întregi", [b("scadere",15,{formaScadere:"Z-Z"})]),
+  sc("c1-l22-sc", "L22 · ZU − U fără trecere", [b("scadere",20,{formaScadere:"ZU-U",trecere:"fara"})]),
+  sc("c1-l23-sc", "L23 · ZU − Z și ZU − ZU", [b("scadere",10,{formaScadere:"ZU-Z",trecere:"fara"}),b("scadere",10,{formaScadere:"ZU-ZU",trecere:"fara"})]),
+  sc("c1-l26-sc", "L26 · Numărul necunoscut", [b("ecuatii",20,{operatii:["-"]})]),
+  sc("c1-l29-sc", "L29 · Scădere cu trecere", [b("scadere",10,{formaScadere:"ZU-U",trecere:"cu"}),b("scadere",10,{formaScadere:"ZU-ZU",trecere:"cu"})]),
+  sc("c1-l32-sc", "L32 · Recapitulare scădere", [b("scadere",10,{trecere:"fara"}),b("scadere",10,{trecere:"cu"})]),
+  ...[1000,10000,1000000].map(max=>sc("c1-sc-av-"+max,"Avansat · Scădere până la "+max,[b("scadere",20,{max,trecere:"cu",coloana:true})])),
+];
 export const SABLOANE_CLASA_1: Sablon[] = [
+  ...SABLOANE_SCADERE_C1,
   { id: "c1-10", titlu: "Adunări și scăderi 0–10", descriere: "Rezultate până la 10.", antet: "Adunări și scăderi până la 10",
     blocuri: [b("adunare", 15, { min: 0, max: 10 }), b("scadere", 15, { min: 0, max: 10 })] },
   { id: "c1-pana10", titlu: "Prietenii lui 10 și numărul lipsă", descriere: "4 + □ = 10, □ − 3 = 5 (0–10).", antet: "Numărul care lipsește (0–10)",

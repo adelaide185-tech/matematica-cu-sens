@@ -318,6 +318,7 @@ function EditorBloc({ b, index, poateSterge, onChange, onTip, onSterge }: {
       {(b.tip === "adunare" || b.tip === "scadere" || b.tip === "inmultire") && (
         <label className="mt-1 flex items-center gap-2 text-sm"><input type="checkbox" className="accent-mov" checked={!!b.coloana} onChange={(e) => onChange({ coloana: e.target.checked })} /> așezate în coloană</label>
       )}
+      {b.tip === "scadere" && <label className="block text-sm">Forma scăderii <select value={b.formaScadere ?? ""} onChange={e=>onChange({formaScadere:(e.target.value || undefined) as Bloc["formaScadere"]})}><option value="">Oricare</option>{["U-U","Z-Z","ZU-U","ZU-Z","ZU-ZU"].map(v=><option key={v}>{v}</option>)}</select></label>}
       {b.tip === "scadere" && (
         <label className="mt-1 flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" className="accent-mov" checked={!!b.negative} onChange={(e) => onChange({ negative: e.target.checked })} /> permite rezultate negative (după clasa a V-a)</label>
       )}
