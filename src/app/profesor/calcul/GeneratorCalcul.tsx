@@ -285,8 +285,16 @@ function EditorBloc({ b, index, poateSterge, onChange, onTip, onSterge }: {
           optiuni={[["oricare", "oricum"], ["fara", "fără trecere"], ["cu", "cu trecere"]]} />
       )}
       {b.tip === "adunare" && (
-        <Alegeri valoare={String(b.termeni ?? 2)} onChange={(v) => onChange({ termeni: Number(v) })}
-          optiuni={[["2", "2 termeni"], ["3", "3 termeni"], ["4", "4 termeni"]]} />
+        <>
+          <Alegeri valoare={String(b.termeni ?? 2)} onChange={(v) => onChange({ termeni: Number(v), formaAdunare: undefined })}
+            optiuni={[["2", "2 termeni"], ["3", "3 termeni"], ["4", "4 termeni"]]} />
+          {(b.termeni ?? 2) === 2 && <label className="block text-sm">Forma termenilor
+            <select className="ml-2 rounded-lg border p-1" value={b.formaAdunare ?? ""} onChange={e => onChange({ formaAdunare: (e.target.value || undefined) as Bloc["formaAdunare"] })}>
+              <option value="">Oricare</option>
+              {["U+U", "Z+Z", "ZU+U", "ZU+Z", "ZU+ZU"].map(v => <option key={v}>{v}</option>)}
+            </select>
+          </label>}
+        </>
       )}
       {b.tip === "impartire" && (
         <Alegeri valoare={b.rest ?? "exacta"} onChange={(v) => onChange({ rest: v as Bloc["rest"] })}
