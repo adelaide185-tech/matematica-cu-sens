@@ -230,3 +230,31 @@ describe("adunări pe lecții", () => {
     }
   });
 });
+
+
+describe("strategii de adunare C1", () => {
+  for (const strategieAdunare of ["prieteni10", "zeceaUrmatoare", "grupare10"] as const) {
+    it(strategieAdunare, () => {
+      const grup = strategieAdunare === "grupare10";
+      const c = cfg([{ ...blocImplicit(grup ? "adunare" : "ecuatii"), nr: 10, max: strategieAdunare === "prieteni10" ? 10 : 100, operatii: ["+"], termeni: grup ? 3 : 2, strategieAdunare }]);
+      const d = decodifica(codifica(c))!;
+      expect(d.blocuri[0].strategieAdunare).toBe(strategieAdunare);
+      const { exercitii } = genereazaCalcul(d);
+      expect(exercitii).toHaveLength(10);
+      for (const e of exercitii) {
+        expect(verifica(e)).toBe(true);
+        if (grup) {
+          const t = e.expresie.split("+").map(Number);
+          expect(t[0] + t[2]).toBe(10);
+        } else {
+          const [st, dr] = e.expresie.split("=").map(s => s.trim());
+          if (strategieAdunare === "prieteni10") expect(Number(dr)).toBe(10);
+          else {
+            const a = Number(st.split("+")[0]);
+            expect(Number(dr)).toBe((Math.floor(a / 10) + 1) * 10);
+          }
+        }
+      }
+    });
+  }
+});

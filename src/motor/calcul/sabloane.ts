@@ -27,16 +27,22 @@ const ad = (id: string, descriere: string, blocuri: Bloc[]): Sablon => {
 };
 export const SABLOANE_ADUNARE_C1: Sablon[] = [
   ad("c1-l07", "U + U, suma ≤ 10", [b("adunare", 15, { max: 10, formaAdunare: "U+U" })]),
+  ad("c1-l09", "Perechi cu suma fixă 10", [b("ecuatii", 10, { max: 10, operatii: ["+"], strategieAdunare: "prieteni10" })]),
+  ad("c1-l10", "Termen necunoscut, suma ≤ 20", [b("ecuatii", 15, { max: 20, operatii: ["+"] })]),
   ad("c1-l11", "Adunări fără trecere, 0–20", [b("adunare", 15, { max: 20, trecere: "fara" })]),
   ad("c1-l12", "U + U, cu trecere peste 10", [b("adunare", 15, { max: 20, formaAdunare: "U+U", trecere: "cu" })]),
   ad("c1-l14", "Adunări mixte până la 31", [b("adunare", 20, { max: 31 })]),
   ad("c1-l21", "Z + Z, suma ≤ 100", [b("adunare", 15, { formaAdunare: "Z+Z" })]),
   ad("c1-l22", "ZU + U, fără trecere", [b("adunare", 20, { formaAdunare: "ZU+U", trecere: "fara" })]),
   ad("c1-l23", "ZU + Z și ZU + ZU, fără trecere", [b("adunare", 10, { formaAdunare: "ZU+Z", trecere: "fara" }), b("adunare", 10, { formaAdunare: "ZU+ZU", trecere: "fara" })]),
+  ad("c1-l24", "Trei termeni; primul și ultimul formează 10", [b("adunare", 15, { max: 20, termeni: 3, strategieAdunare: "grupare10" })]),
+  ad("c1-l26", "Termen necunoscut, suma ≤ 100", [b("ecuatii", 20, { max: 100, operatii: ["+"] })]),
+  ad("c1-l27", "Completează până la următoarea zece", [b("ecuatii", 20, { max: 100, operatii: ["+"], strategieAdunare: "zeceaUrmatoare" })]),
   ad("c1-l28", "ZU + U și ZU + ZU, cu trecere", [b("adunare", 10, { formaAdunare: "ZU+U", trecere: "cu" }), b("adunare", 10, { formaAdunare: "ZU+ZU", trecere: "cu" })]),
 ];
 export const SABLOANE_CLASA_1: Sablon[] = [
   ...SABLOANE_ADUNARE_C1,
+  ad("c1-l32", "Recapitulare adunare și scădere", [b("adunare", 10, { trecere: "fara" }), b("adunare", 10, { trecere: "cu" }), b("scadere", 10), b("ecuatii", 10, { operatii: ["+", "-"] })]),
   { id: "c1-10", titlu: "Adunări și scăderi 0–10", descriere: "Rezultate până la 10.", antet: "Adunări și scăderi până la 10",
     blocuri: [b("adunare", 15, { min: 0, max: 10 }), b("scadere", 15, { min: 0, max: 10 })] },
   { id: "c1-pana10", titlu: "Prietenii lui 10 și numărul lipsă", descriere: "4 + □ = 10, □ − 3 = 5 (0–10).", antet: "Numărul care lipsește (0–10)",

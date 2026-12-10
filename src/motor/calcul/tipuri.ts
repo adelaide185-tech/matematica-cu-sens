@@ -25,6 +25,7 @@ export interface Bloc {
   tabele?: number[];
   /** adunare: câți termeni (2–4) */
   termeni?: number;
+  strategieAdunare?: "prieteni10" | "zeceaUrmatoare" | "grupare10";
   formaAdunare?: "U+U" | "Z+Z" | "ZU+U" | "ZU+Z" | "ZU+ZU";
   /** adunare / scădere */
   trecere?: Trecere;

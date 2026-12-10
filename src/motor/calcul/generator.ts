@@ -91,7 +91,13 @@ function adunare(rng: Rng, b: Bloc): Partial | null {
   const k = Math.min(4, Math.max(2, b.termeni ?? 2));
   const t: number[] = [];
   let buget = b.rezultatInInterval ? b.max : Infinity;
-  if (b.formaAdunare && k === 2) {
+  if (b.strategieAdunare === "grupare10" && k === 3) {
+    const a = rng.int(1, 9);
+    const hi = Math.min(b.max, buget - 10);
+    if (hi < Math.max(1, b.min)) return null;
+    t.push(a, rng.int(Math.max(1, b.min), hi), 10 - a);
+    if (t.some(n => n < b.min || n > b.max)) return null;
+  } else if (b.formaAdunare && k === 2) {
     for (const forma of b.formaAdunare.split("+")) {
       const valori = Array.from({ length: 100 }, (_, i) => i + 1).filter(n =>
         n >= b.min && n <= b.max && n <= buget &&
@@ -220,10 +226,20 @@ function ecuatie(rng: Rng, b: Bloc, c: Ctx): Partial | null {
   let text: string, expresie: string, x: number;
   switch (op) {
     case "+": {
-      x = rng.int(b.min, b.max);
-      const a = rng.int(b.min, b.max);
-      if (b.rezultatInInterval && x + a > b.max) return null;
-      const stanga = rng.bool();
+      let a: number;
+      if (b.strategieAdunare === "prieteni10") {
+        a = rng.int(1, 9);
+        x = 10 - a;
+      } else if (b.strategieAdunare === "zeceaUrmatoare") {
+        a = rng.int(Math.max(1, b.min), b.max);
+        if (a % 10 === 0) return null;
+        x = 10 - a % 10;
+      } else {
+        x = rng.int(b.min, b.max);
+        a = rng.int(b.min, b.max);
+      }
+      if (a < b.min || x < b.min || a > b.max || x > b.max || (b.rezultatInInterval && x + a > b.max)) return null;
+      const stanga = b.strategieAdunare === "zeceaUrmatoare" ? false : rng.bool();
       text = stanga ? `${N} + ${fmt(a)} = ${fmt(x + a)}` : `${fmt(a)} + ${N} = ${fmt(x + a)}`;
       expresie = stanga ? `x + ${a} = ${x + a}` : `${a} + x = ${x + a}`;
       break;

@@ -79,6 +79,7 @@ export function curataBloc(x: Record<string, unknown>): Bloc {
     min2, max2,
     tabele: lista(x.tabele, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
     termeni: int(x.termeni, 2, 4, 2),
+    strategieAdunare: lista([x.strategieAdunare], ["prieteni10", "zeceaUrmatoare", "grupare10"] as const)?.[0],
     formaAdunare: lista([x.formaAdunare], ["U+U", "Z+Z", "ZU+U", "ZU+Z", "ZU+ZU"] as const)?.[0],
     trecere: unul<Trecere>(x.trecere, ["oricare", "fara", "cu"], "oricare"),
     negative: Boolean(x.negative),
