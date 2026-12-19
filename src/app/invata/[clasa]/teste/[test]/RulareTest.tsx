@@ -21,13 +21,13 @@ const NIVELURI: { id: NivelElev; nume: string; text: string; culoare: string }[]
 ];
 const JOC = ["usor", "mediu", "provocare"] as const;
 
-function intrareProprie(ex: Exercitiu) {
+export function intrareProprie(ex: Exercitiu) {
   const t = ex.raspuns.tip;
   return t === "construit" || t === "ordine" || t === "multime" || areIntrareProprie(ex.mecanica);
 }
 
 /** Valoarea scrisă de copil, transformată în ce așteaptă verificaRaspuns. */
-function deVerificat(ex: Exercitiu, v: unknown): unknown {
+export function deVerificat(ex: Exercitiu, v: unknown): unknown {
   const r = ex.raspuns;
   if (r.tip === "campuri") return Array.isArray(v) ? v.map((x) => (x === "" || x == null ? NaN : Number(x))) : [];
   if (r.tip === "numar" && !intrareProprie(ex)) return v === "" || v == null ? NaN : Number(String(v).trim());
@@ -304,7 +304,7 @@ export function RulareTest({ clasa, id }: { clasa: ClasaInvata; id: string }) {
   );
 }
 
-function ItemTest({ nr, item, valoare, pune, corectat, corect, barem }: {
+export function ItemTest({ nr, item, valoare, pune, corectat, corect, barem }: {
   nr: number; item: ItemGenerat; valoare: unknown; pune: (i: number, v: unknown) => void; corectat: boolean; corect: boolean; barem: boolean;
 }) {
   const { ex } = item;

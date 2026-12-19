@@ -59,6 +59,10 @@ export default function PanouProfesor() {
           <span className="text-2xl" aria-hidden>🧮</span>
           <span><b className="text-mov">Generator de calcul</b> — 5–200 de exerciții, PDF cu barem, Word, teme online</span>
         </Link>
+        <Link href="/profesor/evaluare-initiala" className="mt-2 flex items-center gap-3 rounded-2xl bg-mov-deschis p-3 text-sm hover:brightness-95">
+          <span className="text-2xl" aria-hidden>🧭</span>
+          <span><b className="text-mov">Evaluare inițială</b> — test pe abilități MEM, clasele I–V, cu diagrama de diagnostic pentru părinte</span>
+        </Link>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {([1, 2] as const).map((c) => (
             <Link key={c} href={`/invata/${c}`} className={`flex items-center gap-2 rounded-2xl p-3 text-sm hover:brightness-95 ${p.clasa === c ? "bg-mov-deschis ring-2 ring-mov/40" : "bg-mov-deschis/60"}`}>

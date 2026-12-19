@@ -63,7 +63,7 @@ Testele verifică fiecare generator, pentru fiecare clasă și fiecare nivel, pe
 | `src/jocuri/` | progres, dificultate adaptivă, recompense, componente comune jocurilor |
 | `src/app/` | paginile Next.js |
 | `prisma/schema.prisma` | schema bazei de date (conturi, școli, licențe, teme, progres); încă neconectată |
-| `docs/` | arhitectura și mapa curriculară |
+| `docs/` | arhitectura și mapa curriculară; evaluarea inițială în `14_EVALUARE_INITIALA.md` |
 
 ## Stadiu
 
