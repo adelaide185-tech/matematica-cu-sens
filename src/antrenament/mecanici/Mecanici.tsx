@@ -13,6 +13,7 @@ import { ModelBare } from "@/atelier/ModelBare";
 import { AxaSalturi } from "@/atelier/AxaSalturi";
 import { PlanseBlocuri } from "@/atelier/PlanseBlocuri";
 import { CalculCompensare } from "@/atelier/CalculCompensare";
+import { EstimezCalculez } from "./Estimare";
 import { Bani, Benzi, CeasAfisat, CeasInteractiv, Cantar, Fasie, FractieAfisata, FractieInteractiva, Grila100, LinieTimp, Magazin, Recipient, Rigla } from "./MecaniciC";
 
 /**
@@ -113,6 +114,8 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
       return <AxaSalturi start={m.start} salturi={m.salturi} de={m.de} pana={m.pana} indiciu={indiciu} onValoare={onValoare} />;
     case "compensare":
       return <CalculCompensare d={m} interactiv={m.interactiv} rezolvat={rezolvat} indiciu={indiciu} onValoare={onValoare} />;
+    case "estimare":
+      return <EstimezCalculez p={m.p} indiciu={indiciu} rezolvat={rezolvat} onValoare={onValoare} />;
     case "plansa":
       return <PlanseBlocuri mod={m.mod} a={m.a} cuSute={m.cuSute} indiciu={indiciu} onValoare={onValoare} />;
   }
@@ -122,7 +125,7 @@ export function VizualExercitiu({ m, indiciu, onValoare, rezolvat }: { m: Mecani
 export function areIntrareProprie(m: Mecanica): boolean {
   return (
     m.tip === "blocuri" || m.tip === "ordonare" || m.tip === "magazin" ||
-    m.tip === "baraDesen" || m.tip === "axaSalturi" || m.tip === "plansa" || (m.tip === "compensare" && Boolean(m.interactiv)) ||
+    m.tip === "baraDesen" || m.tip === "axaSalturi" || m.tip === "plansa" || m.tip === "estimare" || (m.tip === "compensare" && Boolean(m.interactiv)) ||
     (m.tip === "numaratoare" && Boolean(m.construieste)) ||
     (m.tip === "fractie" && Boolean(m.interactiv)) ||
     (m.tip === "degete" && Boolean(m.interactiv)) ||

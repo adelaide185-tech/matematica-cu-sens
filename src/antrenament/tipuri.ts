@@ -1,6 +1,7 @@
 import type { Rng } from "@/motor/rng";
 import type { Clasa } from "@/motor/tipuri";
 import { descriereNumar } from "@/motor/fingerMath";
+import type { ProvocareEstimare } from "@/motor/estimare/estimare";
 
 export type NivelJoc = "usor" | "mediu" | "provocare";
 
@@ -101,7 +102,9 @@ export type Mecanica =
   /** planșa cu blocuri U/Z/S: adaugă / ia blocuri și fă schimburile; răspunsul = numărul de pe planșă */
   | { tip: "plansa"; mod: "construieste" | "adunare" | "scadere"; a: number; b: number; cuSute?: boolean }
   /** calcul prin rotunjire, scris unul sub altul: b → rot, a ± rot, apoi ∓ cât am rotunjit */
-  | { tip: "compensare"; a: number; b: number; op: "+" | "-"; rot: number; interactiv?: boolean };
+  | { tip: "compensare"; a: number; b: number; op: "+" | "-"; rot: number; interactiv?: boolean }
+  /** „Estimez, apoi calculez”: pasul 1 alege estimarea, pasul 2 scrie rezultatul exact și verifică dacă are sens */
+  | { tip: "estimare"; p: ProvocareEstimare };
 
 export interface RandBaraDesen {
   eticheta: string;

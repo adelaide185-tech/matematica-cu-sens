@@ -395,7 +395,9 @@ export function corect(e: ExCalcul, dat: { valoare?: string; cat?: string; rest?
 }
 
 /** Coloanele fișei: alese de profesor sau automat după numărul de exerciții și lățimea lor. */
-export function coloaneFisa(cfg: Pick<ConfigCalcul, "coloane">, ex: ExCalcul[]): 2 | 3 | 4 {
+export function coloaneFisa(cfg: Pick<ConfigCalcul, "coloane" | "estimare">, ex: ExCalcul[]): 2 | 3 | 4 {
+  // caseta de estimare are nevoie de loc: cel mult 2 coloane
+  if (cfg.estimare) return cfg.coloane === "auto" ? 2 : (Math.min(2, cfg.coloane) as 2);
   if (cfg.coloane !== "auto") return cfg.coloane;
   // lățimea unui exercițiu pe fișă, în caractere (cu linia de răspuns)
   const lung = Math.max(0, ...ex.map((e) => (e.coloana ? 8 : e.text.length + (e.inainte ? e.inainte.length + 1 : 0) + (e.raspuns.tip === "rest" ? 12 : 0))));

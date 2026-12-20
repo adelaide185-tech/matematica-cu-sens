@@ -12,8 +12,9 @@ import { SUBIECTE_FINGER_MATH } from "./subiecte/fingerMath";
 import { SUBIECTE_CONSTRUITE } from "./subiecte/construite";
 import { compensare } from "./subiecte/compensare";
 import { SUBIECTE_CLASA1 } from "./subiecte/clasa1";
+import { estimare } from "./subiecte/estimare";
 
-export const SUBIECTE: Subiect[] = [...SUBIECTE_NUMERATIE, ...SUBIECTE_FINGER_MATH, ...SUBIECTE_CLASA1, ...SUBIECTE_OPERATII, ...SUBIECTE_PROBLEME, ...SUBIECTE_CONSTRUITE, compensare, ...SUBIECTE_FRACTII, ...SUBIECTE_MASURARI, ...SUBIECTE_GEOMETRIE, ...SUBIECTE_DATE, ...SUBIECTE_CLASA5];
+export const SUBIECTE: Subiect[] = [...SUBIECTE_NUMERATIE, ...SUBIECTE_FINGER_MATH, ...SUBIECTE_CLASA1, ...SUBIECTE_OPERATII, ...SUBIECTE_PROBLEME, ...SUBIECTE_CONSTRUITE, compensare, estimare, ...SUBIECTE_FRACTII, ...SUBIECTE_MASURARI, ...SUBIECTE_GEOMETRIE, ...SUBIECTE_DATE, ...SUBIECTE_CLASA5];
 
 export function subiect(id: string): Subiect | undefined {
   return SUBIECTE.find((s) => s.id === id);

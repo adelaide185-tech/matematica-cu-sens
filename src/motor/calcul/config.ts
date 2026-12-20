@@ -104,6 +104,7 @@ export function curata(x: Record<string, unknown>): ConfigCalcul {
     coloane: x.coloane === 2 || x.coloane === 3 || x.coloane === 4 ? x.coloane : "auto",
     simbolInmultire: x.simbolInmultire === "·" ? "·" : "×",
     necunoscuta: unul(x.necunoscuta, ["□", "x", "a", "?"] as const, "□"),
+    ...(x.estimare ? { estimare: true } : {}),
     antet: {
       titlu: str(a.titlu) || "Fișă de calcul",
       centru: str(a.centru),

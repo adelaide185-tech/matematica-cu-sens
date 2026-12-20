@@ -207,7 +207,8 @@
             "numeratie.rotunjire"
           ],
           "subiecte": [
-            "num.rotunjire"
+            "num.rotunjire",
+            "est.inainte"
           ],
           "nivel2": true,
           "nota": "De confirmat cu programa: poate fi conținut de Nivel 2 la clasa a II-a."
@@ -288,7 +289,8 @@
           "subiecte": [
             "op.adunare",
             "op.scadere",
-            "op.compensare"
+            "op.compensare",
+            "est.inainte"
           ],
           "aliasuri": [
             "l35"
@@ -304,7 +306,8 @@
           ],
           "subiecte": [
             "op.termen",
-            "pb.af"
+            "pb.af",
+            "est.inainte"
           ],
           "aliasuri": [
             "l36"
@@ -342,7 +345,8 @@
             "op.scadere",
             "op.termen",
             "pb.doua",
-            "op.compensare"
+            "op.compensare",
+            "est.inainte"
           ],
           "aliasuri": [
             "l37"

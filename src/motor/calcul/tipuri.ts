@@ -60,6 +60,8 @@ export interface ConfigCalcul {
   coloane: "auto" | 2 | 3 | 4;
   simbolInmultire: "×" | "·";
   necunoscuta: "□" | "x" | "a" | "?";
+  /** caseta Singapore Math lângă fiecare calcul simplu: „Estimez → Exact → Are sens?” (și estimarea în barem) */
+  estimare?: boolean;
   antet: Antet;
 }
 

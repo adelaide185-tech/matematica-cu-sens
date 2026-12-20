@@ -176,7 +176,8 @@
           ],
           "subiecte": [
             "c1.plus-peste10",
-            "op.cadru10"
+            "op.cadru10",
+            "est.inainte"
           ],
           "aliasuri": [
             "l9"
@@ -190,7 +191,8 @@
           ],
           "subiecte": [
             "c1.minus-peste10",
-            "op.cadru10"
+            "op.cadru10",
+            "est.inainte"
           ],
           "aliasuri": [
             "l10"
@@ -355,7 +357,8 @@
             "antr.c1.proba"
           ],
           "subiecte": [
-            "c1.proba"
+            "c1.proba",
+            "est.inainte"
           ]
         },
         {

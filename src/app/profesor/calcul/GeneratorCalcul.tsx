@@ -141,6 +141,8 @@ export function GeneratorCalcul({ grupe, online }: { grupe: Grupa[]; online: boo
 
         <Sectiune titlu="3. Aranjare">
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-mov" checked={cfg.amesteca} onChange={(e) => set({ amesteca: e.target.checked })} /> Amestecă exercițiile de tipuri diferite</label>
+          <label className="mt-2 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-0.5 accent-mov" checked={!!cfg.estimare} onChange={(e) => set({ estimare: e.target.checked })} />
+            <span><b>Caseta de estimare (Singapore Math)</b>: lângă fiecare calcul, „Estimez → Exact → Are sens?”; în barem apare și estimarea</span></label>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
             Coloane:
             {(["auto", 2, 3, 4] as const).map((k) => (
