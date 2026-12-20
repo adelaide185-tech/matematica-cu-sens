@@ -63,7 +63,7 @@ Testele verifică fiecare generator, pentru fiecare clasă și fiecare nivel, pe
 | `src/jocuri/` | progres, dificultate adaptivă, recompense, componente comune jocurilor |
 | `src/app/` | paginile Next.js |
 | `prisma/schema.prisma` | schema bazei de date (conturi, școli, licențe, teme, progres); încă neconectată |
-| `docs/` | arhitectura și mapa curriculară |
+| `docs/` | arhitectura și mapa curriculară; evaluarea inițială în `14_EVALUARE_INITIALA.md` |
 
 ## Stadiu
 
@@ -147,7 +147,7 @@ Clasa a V-a (`/profesor/clasa5`, detalii în `docs/09_CLASA5_JOCURI.md`):
 - 10 capitole pe Nivel 1 / Nivel 2: puteri, ordinea operațiilor, factor comun, divizibilitate, numere prime, metode de rezolvare, fracții ordinare, fracții zecimale, segmente și unghiuri, arii și volume
 - fișă PDF cu barem și exerciții rezolvate; aceleași 5 jocuri; teme verificate pe server; validare SymPy (`scripts/valideaza_clasa5.py`)
 
-Estimare și metacogniție (Singapore Math), detalii în `docs/14_ESTIMARE_METACOGNITIE.md`:
+Estimare și metacogniție (Singapore Math), detalii în `docs/15_ESTIMARE_METACOGNITIE.md`:
 - exercițiul „Estimez, apoi calculez” 🎯 (noțiunea `est.inainte`, clasele I–V): copilul estimează, calculează exact și verifică „Are sens?”
 - în generatorul de calcul, „Caseta de estimare”: „Estimez ≈ ___ · Are sens? ☐ Da ☐ Verific” sub fiecare calcul și estimarea în barem
 
