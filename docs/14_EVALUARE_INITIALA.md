@@ -6,6 +6,15 @@ Evaluarea inițială pe abilități: copilul rezolvă testul în platformă, pla
 - **Cod:** harta în `src/continut/evaluare-initiala/harta.ts`, generarea și analiza în `src/servicii/evaluare-initiala.ts` (testat), diagrama în `src/componente/DiagramaDiagnostic.tsx`.
 - **Itemii sunt originali:** fiecare item e generat de motorul platformei dintr-un subiect și un nivel (3 variante reproductibile). Nu se importă exerciții din alte surse (Mathnasium, Matepolis, edituri): termenii lor interzic folosirea într-un serviciu cu plată.
 
+## Pe hârtie (profesorul descarcă fișele)
+
+- **Pagina:** `/profesor/evaluare-initiala/[clasa]/hartie?varianta=1|2|3&mod=fisa|barem|ambele`. Se deschide de pe cardul fiecărei clase („📄 Fișa copilului”, „🔑 Barem”) sau din pagina evaluării, secțiunea „Pe hârtie”.
+- **Fișa copilului:** A4 cu logo, câmpuri pentru nume, dată și trainer, itemii pe domenii, cu loc de răspuns. Numerotarea e aceeași ca pe ecran.
+- **Baremul:** fiecare item cu răspunsul corect, plus **foaia de punctaj** a trainerului (nr., cod, nivel, răspuns corect, căsuțe 1 / ½ / 0, total).
+- **Descărcare:** „⬇ Descarcă PDF” (`/api/pdf-evaluare`). Pe un server fără Chromium (Vercel), pagina deschide singură dialogul de tipărire, unde se alege „Salvează ca PDF”.
+- **După test:** în pagina evaluării, „✍️ Copilul a lucrat pe hârtie: introduc punctajele”. Trainerul trece punctajele de pe foaie și generează aceeași diagramă de diagnostic.
+- **Variantele:** aceeași variantă are aceleași întrebări pe hârtie și pe ecran. La reevaluarea de la ședința 12 se folosește altă variantă.
+
 ## Reguli
 
 1. **Aceleași 7 domenii la toate clasele:** N Numere, C Calcul, F Fracții, P Probleme și raționament, G Geometrie, M Măsurări, D Date.

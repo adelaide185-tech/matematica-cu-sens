@@ -20,6 +20,8 @@ interface Stare {
   raspunsuri: Record<number, unknown>;
   punctaje: Record<number, Punctaj>;
   curent: number;
+  /** copilul a lucrat pe foaia tipărită: trainerul introduce direct punctajele */
+  peHartie?: boolean;
 }
 
 const azi = () => new Date().toLocaleDateString("ro-RO");
@@ -67,9 +69,16 @@ export function Evaluare({ clasa }: { clasa: number }) {
   const corecteazaAutomat = () => {
     const punctaje: Record<number, Punctaj> = {};
     for (const x of itemi) punctaje[x.nr] = verificaRaspuns(x.ex.raspuns, deVerificat(x.ex, s.raspunsuri[x.nr])) ? 1 : 0;
-    setS((y) => ({ ...y, punctaje, faza: "verificare" }));
+    setS((y) => ({ ...y, punctaje, faza: "verificare", peHartie: false }));
     window.scrollTo({ top: 0 });
   };
+  const introducDeLaHartie = () => {
+    const punctaje: Record<number, Punctaj> = {};
+    for (const x of itemi) punctaje[x.nr] = 0;
+    setS((y) => ({ ...y, raspunsuri: {}, punctaje, faza: "verificare", peHartie: true }));
+    window.scrollTo({ top: 0 });
+  };
+  const hartie = (mod: string) => `/profesor/evaluare-initiala/${clasa}/hartie?varianta=${s.date.varianta}&mod=${mod}`;
   const evaluareNoua = () => {
     try { sessionStorage.removeItem(cheie); } catch {}
     setS({ faza: "date", date: { copil: "", data: azi(), trainer: s.date.trainer, varianta: 1 }, raspunsuri: {}, punctaje: {}, curent: 0 });
@@ -119,6 +128,20 @@ export function Evaluare({ clasa }: { clasa: number }) {
           <div className="mt-4 text-center">
             <button onClick={() => mergiLa("test")} disabled={!s.date.copil.trim()} className="rounded-2xl bg-verde px-8 py-4 text-xl font-bold text-white shadow-lg disabled:opacity-40">Începe testul ▶</button>
             {!s.date.copil.trim() && <p className="mt-1 text-sm text-gray-600">Scrieți întâi numele copilului.</p>}
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-mov/15">
+          <h2 className="text-xl font-bold text-mov">Pe hârtie</h2>
+          <p className="text-sm text-gray-600">Tipăriți testul pentru copil și baremul cu foaia de punctaj. Varianta {s.date.varianta} are aceleași întrebări, cu aceleași numere, ca pe ecran.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href={hartie("fisa")} target="_blank" className="rounded-2xl bg-mov px-4 py-2 font-bold text-white shadow">📄 Fișa copilului</Link>
+            <Link href={hartie("barem")} target="_blank" className="rounded-2xl bg-mov-deschis px-4 py-2 font-bold text-mov shadow-sm">🔑 Barem + foaia de punctaj</Link>
+            <Link href={hartie("ambele")} target="_blank" className="rounded-2xl bg-mov-deschis px-4 py-2 font-bold text-mov shadow-sm">📚 Amândouă</Link>
+          </div>
+          <div className="mt-4 border-t border-mov/10 pt-4">
+            <button onClick={introducDeLaHartie} disabled={!s.date.copil.trim()} className="rounded-2xl bg-verde px-5 py-3 font-bold text-white shadow disabled:opacity-40">✍️ Copilul a lucrat pe hârtie: introduc punctajele</button>
+            <p className="mt-1 text-sm text-gray-600">Treceți punctajele de pe foaie (1, ½, 0) și generați aceeași diagramă de diagnostic.</p>
           </div>
         </section>
 
@@ -192,7 +215,9 @@ export function Evaluare({ clasa }: { clasa: number }) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-6">
         {antet}
-        <p className="mt-4 rounded-2xl bg-mov-deschis/60 p-4">Platforma a corectat automat: <b>{raport.obtinut.toLocaleString("ro-RO")} din {raport.maxim} puncte ({raport.procent}%)</b>. Verificați itemii greșiți: dacă metoda e corectă și doar calculul e greșit, acordați ½.</p>
+        {s.peHartie ? (
+          <p className="mt-4 rounded-2xl bg-mov-deschis/60 p-4">Introduceți punctajele de pe foaia de punctaj (varianta <b>{s.date.varianta}</b>): 1 = corect, ½ = metodă corectă cu greșeală de calcul, 0 = greșit. Acum: <b>{raport.obtinut.toLocaleString("ro-RO")} din {raport.maxim} puncte ({raport.procent}%)</b>.</p>
+        ) : <p className="mt-4 rounded-2xl bg-mov-deschis/60 p-4">Platforma a corectat automat: <b>{raport.obtinut.toLocaleString("ro-RO")} din {raport.maxim} puncte ({raport.procent}%)</b>. Verificați itemii greșiți: dacă metoda e corectă și doar calculul e greșit, acordați ½.</p>}
         <ol className="mt-4 space-y-2">
           {itemi.map((x) => {
             const p = s.punctaje[x.nr] ?? 0;
@@ -202,7 +227,7 @@ export function Evaluare({ clasa }: { clasa: number }) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold text-gray-500">{x.cod} · {NUME_NIVEL[x.nivel]}{x.bonus ? " · bonus" : ""}</span>
                   <span className="block font-semibold">{x.ex.enunt}</span>
-                  <span className="block text-sm text-gray-700">Copilul: <b>{arata(s.raspunsuri[x.nr])}</b> · Corect: <b>{raspunsPentruCopil(x.ex)}</b></span>
+                  <span className="block text-sm text-gray-700">{s.peHartie ? "" : <>Copilul: <b>{arata(s.raspunsuri[x.nr])}</b> · </>}Corect: <b>{raspunsPentruCopil(x.ex)}</b></span>
                 </span>
                 <span className="flex gap-2" role="group" aria-label={`Punctaj itemul ${x.nr}`}>
                   {BUTOANE.map((bt) => (
@@ -215,7 +240,7 @@ export function Evaluare({ clasa }: { clasa: number }) {
           })}
         </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <button onClick={() => mergiLa("test")} className="rounded-2xl bg-hartie px-5 py-3 font-bold text-mov shadow">← Înapoi la test</button>
+          <button onClick={() => mergiLa(s.peHartie ? "date" : "test")} className="rounded-2xl bg-hartie px-5 py-3 font-bold text-mov shadow">{s.peHartie ? "← Înapoi la date" : "← Înapoi la test"}</button>
           <button onClick={() => mergiLa("raport")} className="rounded-2xl bg-verde px-8 py-3 text-xl font-bold text-white shadow-lg">Generează diagrama ▶</button>
         </div>
       </main>

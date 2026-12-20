@@ -35,11 +35,18 @@ export default function PaginaEvaluariInitiale() {
         {Object.values(HARTI).map((h) => {
           const itemi = h.abilitati.reduce((s, a) => s + a.itemi.length, 0);
           return (
-            <Link key={h.clasa} href={`/profesor/evaluare-initiala/${h.clasa}`} className="rounded-3xl bg-hartie p-5 shadow-md ring-2 ring-mov/15 transition hover:-translate-y-1 hover:ring-mov">
-              <div className="text-2xl font-bold text-mov">{h.nume}</div>
-              <div className="mt-1 text-gray-700">{h.abilitati.length} abilități · {itemi} itemi · ~{h.minute} min</div>
-              <div className="mt-1 text-sm text-gray-600">{h.program} · pentru {h.potrivita}</div>
-            </Link>
+            <div key={h.clasa} className="flex flex-col rounded-3xl bg-hartie p-5 shadow-md ring-2 ring-mov/15 transition hover:ring-mov">
+              <Link href={`/profesor/evaluare-initiala/${h.clasa}`} className="block">
+                <div className="text-2xl font-bold text-mov">{h.nume}</div>
+                <div className="mt-1 text-gray-700">{h.abilitati.length} abilități · {itemi} itemi · ~{h.minute} min</div>
+                <div className="mt-1 text-sm text-gray-600">{h.program} · pentru {h.potrivita}</div>
+              </Link>
+              <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                <Link href={`/profesor/evaluare-initiala/${h.clasa}`} className="rounded-xl bg-mov px-3 py-1.5 font-bold text-white">▶ Pe ecran</Link>
+                <Link href={`/profesor/evaluare-initiala/${h.clasa}/hartie?mod=fisa`} className="rounded-xl bg-white px-3 py-1.5 font-bold text-mov ring-1 ring-mov/30">📄 Fișa copilului</Link>
+                <Link href={`/profesor/evaluare-initiala/${h.clasa}/hartie?mod=barem`} className="rounded-xl bg-white px-3 py-1.5 font-bold text-mov ring-1 ring-mov/30">🔑 Barem</Link>
+              </div>
+            </div>
           );
         })}
       </section>
