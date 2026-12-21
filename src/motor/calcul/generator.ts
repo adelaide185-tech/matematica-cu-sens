@@ -91,7 +91,17 @@ function adunare(rng: Rng, b: Bloc): Partial | null {
   const k = Math.min(4, Math.max(2, b.termeni ?? 2));
   const t: number[] = [];
   let buget = b.rezultatInInterval ? b.max : Infinity;
-  for (let i = 0; i < k; i++) {
+  if (b.formaAdunare && k === 2) {
+    for (const forma of b.formaAdunare.split("+")) {
+      const valori = Array.from({ length: 100 }, (_, i) => i + 1).filter(n =>
+        n >= b.min && n <= b.max && n <= buget &&
+        (forma === "U" ? n < 10 : forma === "Z" ? n % 10 === 0 : n > 10 && n < 100 && n % 10 !== 0));
+      if (!valori.length) return null;
+      const v = rng.pick(valori);
+      t.push(v);
+      buget -= v;
+    }
+  } else for (let i = 0; i < k; i++) {
     const hi = Math.min(b.max, buget - (k - 1 - i) * b.min);
     if (hi < b.min) return null;
     const v = rng.int(b.min, hi);
