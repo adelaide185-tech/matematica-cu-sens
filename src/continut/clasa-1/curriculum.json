@@ -394,10 +394,12 @@
           "id": "c1-l28",
           "titlu": "Adunarea cu trecere peste ordin până la 100",
           "generatoare": [
-            "antr.c1.trecere-plus"
+            "antr.c1.trecere-plus",
+            "antr.est.inainte"
           ],
           "subiecte": [
-            "c1.trecere-plus"
+            "c1.trecere-plus",
+            "est.inainte"
           ],
           "aliasuri": [
             "l15"
@@ -407,10 +409,12 @@
           "id": "c1-l29",
           "titlu": "Scăderea cu trecere peste ordin până la 100",
           "generatoare": [
-            "antr.c1.trecere-minus"
+            "antr.c1.trecere-minus",
+            "antr.est.inainte"
           ],
           "subiecte": [
-            "c1.trecere-minus"
+            "c1.trecere-minus",
+            "est.inainte"
           ]
         },
         {
@@ -442,13 +446,15 @@
             "antr.c1.zu-zu",
             "antr.c1.trecere-plus",
             "antr.c1.trecere-minus",
-            "antr.pb.una"
+            "antr.pb.una",
+            "antr.est.inainte"
           ],
           "subiecte": [
             "c1.zu-zu",
             "c1.trecere-plus",
             "c1.trecere-minus",
-            "c1.termen"
+            "c1.termen",
+            "est.inainte"
           ],
           "aliasuri": [
             "l16"
@@ -504,8 +510,7 @@
           "subiecte": [
             "pb.doua"
           ],
-          "nivel2": true,
-          "nota": "Extindere: programa clasei I cere probleme cu o operație; cele cu două operații pregătesc clasa a II-a."
+          "nota": "Probleme cu una sau două operații de adunare și scădere, în concentrul 0–100."
         },
         {
           "id": "c1-l37",
