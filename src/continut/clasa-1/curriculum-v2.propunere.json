@@ -537,8 +537,7 @@
           ],
           "generatoareCandidate": [
             "antr.c1.completare",
-            "antr.c1.trecere-plus",
-            "antr.est.inainte"
+            "antr.c1.trecere-plus"
           ],
           "subiecteCandidate": [
             "c1.completare",
@@ -572,8 +571,7 @@
             "c1-l29"
           ],
           "generatoareCandidate": [
-            "antr.c1.trecere-minus",
-            "antr.est.inainte"
+            "antr.c1.trecere-minus"
           ],
           "subiecteCandidate": [
             "c1.trecere-minus",
@@ -658,8 +656,7 @@
             "antr.c1.zu-zu",
             "antr.c1.trecere-plus",
             "antr.c1.trecere-minus",
-            "antr.pb.una",
-            "antr.est.inainte"
+            "antr.pb.una"
           ],
           "subiecteCandidate": [
             "c1.ordine",
