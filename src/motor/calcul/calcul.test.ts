@@ -212,3 +212,21 @@ describe("șabloanele clasei I", () => {
     expect(performance.now() - t0).toBeLessThan(3000);
   });
 });
+
+
+describe("adunări pe lecții", () => {
+  it("păstrează forma ZU+U și trecerea inclusiv după serializare", () => {
+    const c = cfg([{ ...blocImplicit("adunare"), formaAdunare: "ZU+U", trecere: "cu", nr: 20 }]);
+    const d = decodifica(codifica(c))!;
+    expect(d.blocuri[0].formaAdunare).toBe("ZU+U");
+    const { exercitii } = genereazaCalcul(d);
+    expect(exercitii).toHaveLength(20);
+    for (const e of exercitii) {
+      const [a,b] = e.expresie.split("+").map(Number);
+      expect(a > 10 && a < 100 && a % 10 !== 0 && b > 0 && b < 10).toBe(true);
+      expect(a+b).toBeLessThanOrEqual(100);
+      expect(areTrecereAdunare([a,b])).toBe(true);
+      expect(verifica(e)).toBe(true);
+    }
+  });
+});
