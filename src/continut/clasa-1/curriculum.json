@@ -397,7 +397,8 @@
             "antr.c1.trecere-plus"
           ],
           "subiecte": [
-            "c1.trecere-plus"
+            "c1.trecere-plus",
+            "est.inainte"
           ],
           "aliasuri": [
             "l15"
@@ -410,7 +411,8 @@
             "antr.c1.trecere-minus"
           ],
           "subiecte": [
-            "c1.trecere-minus"
+            "c1.trecere-minus",
+            "est.inainte"
           ]
         },
         {
@@ -448,7 +450,8 @@
             "c1.zu-zu",
             "c1.trecere-plus",
             "c1.trecere-minus",
-            "c1.termen"
+            "c1.termen",
+            "est.inainte"
           ],
           "aliasuri": [
             "l16"
@@ -504,8 +507,7 @@
           "subiecte": [
             "pb.doua"
           ],
-          "nivel2": true,
-          "nota": "Extindere: programa clasei I cere probleme cu o operație; cele cu două operații pregătesc clasa a II-a."
+          "nota": "Probleme cu una sau două operații de adunare și scădere, în concentrul 0–100."
         },
         {
           "id": "c1-l37",
