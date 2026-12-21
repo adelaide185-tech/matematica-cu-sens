@@ -49,6 +49,7 @@ export const SABLOANE_SCADERE_C1: Sablon[] = [
   sc("c1-l32-sc", "L32 · Recapitulare scădere", [b("scadere",10,{trecere:"fara"}),b("scadere",10,{trecere:"cu"})]),
   ...[1000,10000,1000000].map(max=>sc("c1-sc-av-"+max,"Avansat · Scădere până la "+max,[b("scadere",20,{max,trecere:"cu",coloana:true})])),
 ];
+export const SABLOANE_CLASA_1: Sablon[] = [
   ...SABLOANE_SCADERE_C1,
   ...SABLOANE_ADUNARE_C1,
   { id: "c1-10", titlu: "Adunări și scăderi 0–10", descriere: "Rezultate până la 10.", antet: "Adunări și scăderi până la 10",
