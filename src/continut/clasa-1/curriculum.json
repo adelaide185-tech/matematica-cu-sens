@@ -394,8 +394,7 @@
           "id": "c1-l28",
           "titlu": "Adunarea cu trecere peste ordin până la 100",
           "generatoare": [
-            "antr.c1.trecere-plus",
-            "antr.est.inainte"
+            "antr.c1.trecere-plus"
           ],
           "subiecte": [
             "c1.trecere-plus",
@@ -409,8 +408,7 @@
           "id": "c1-l29",
           "titlu": "Scăderea cu trecere peste ordin până la 100",
           "generatoare": [
-            "antr.c1.trecere-minus",
-            "antr.est.inainte"
+            "antr.c1.trecere-minus"
           ],
           "subiecte": [
             "c1.trecere-minus",
@@ -446,8 +444,7 @@
             "antr.c1.zu-zu",
             "antr.c1.trecere-plus",
             "antr.c1.trecere-minus",
-            "antr.pb.una",
-            "antr.est.inainte"
+            "antr.pb.una"
           ],
           "subiecte": [
             "c1.zu-zu",
