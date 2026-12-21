@@ -47,11 +47,13 @@ export const SABLOANE_SCADERE_C1: Sablon[] = [
   sc("c1-l26-sc", "L26 · Numărul necunoscut", [b("ecuatii",20,{operatii:["-"]})]),
   sc("c1-l29-sc", "L29 · Scădere cu trecere", [b("scadere",10,{formaScadere:"ZU-U",trecere:"cu"}),b("scadere",10,{formaScadere:"ZU-ZU",trecere:"cu"})]),
   sc("c1-l32-sc", "L32 · Recapitulare scădere", [b("scadere",10,{trecere:"fara"}),b("scadere",10,{trecere:"cu"})]),
-  ...[1000,10000,1000000].map(max=>sc("c1-sc-av-"+max,"Avansat · Scădere până la "+max,[b("scadere",20,{max,trecere:"cu",coloana:true})])),
+
 ];
 export const SABLOANE_CLASA_1: Sablon[] = [
   ...SABLOANE_SCADERE_C1,
   ...SABLOANE_ADUNARE_C1,
+  ...[1000,10000,1000000].flatMap(max=>[sc("c1-sc-av-"+max,"Avansat · Scădere până la "+max,[b("scadere",20,{max,trecere:"cu",coloana:true})]),sc("c1-ad-av-"+max,"Avansat · Adunare până la "+max,[b("adunare",20,{max,trecere:"cu",coloana:true})])]),
+  sc("c1-l30-repetat","L30 · Operații repetate",[b("adunare",10,{max:30,termeni:3}),b("combinate",10,{max:30,operatii:["-"],nrOperatii:2})]),
   { id: "c1-10", titlu: "Adunări și scăderi 0–10", descriere: "Rezultate până la 10.", antet: "Adunări și scăderi până la 10",
     blocuri: [b("adunare", 15, { min: 0, max: 10 }), b("scadere", 15, { min: 0, max: 10 })] },
   { id: "c1-pana10", titlu: "Prietenii lui 10 și numărul lipsă", descriere: "4 + □ = 10, □ − 3 = 5 (0–10).", antet: "Numărul care lipsește (0–10)",
