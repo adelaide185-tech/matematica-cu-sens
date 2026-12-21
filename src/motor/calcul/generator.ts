@@ -110,8 +110,16 @@ function adunare(rng: Rng, b: Bloc): Partial | null {
 }
 
 function scadere(rng: Rng, b: Bloc): Partial | null {
-  const a = rng.int(b.min, b.max);
-  const sc = b.negative ? rng.int(b.min, b.max) : rng.int(b.min, a);
+  const forme = b.formaScadere?.split("-");
+  const valori = (f: string, max: number) => Array.from({length:101}, (_, n) => n).filter(n =>
+    n >= b.min && n <= b.max && n <= max &&
+    (f === "U" ? n < 10 : f === "Z" ? n >= 10 && n % 10 === 0 : n > 10 && n < 100 && n % 10 !== 0));
+  const aa = forme ? valori(forme[0], b.max) : [];
+  if (forme && !aa.length) return null;
+  const a = forme ? aa[rng.int(0, aa.length - 1)] : rng.int(b.min, b.max);
+  const ss = forme ? valori(forme[1], b.negative ? b.max : a) : [];
+  if (forme && !ss.length) return null;
+  const sc = forme ? ss[rng.int(0, ss.length - 1)] : b.negative ? rng.int(b.min, b.max) : rng.int(b.min, a);
   if (b.negative && a >= sc && rng.bool(0.6)) return null; // la negative, majoritatea rezultatelor sub 0
   if (!b.negative && b.trecere === "fara" && areTrecereScadere(a, sc)) return null;
   if (!b.negative && b.trecere === "cu" && !areTrecereScadere(a, sc)) return null;

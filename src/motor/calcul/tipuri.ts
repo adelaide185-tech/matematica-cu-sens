@@ -29,6 +29,7 @@ export interface Bloc {
   trecere?: Trecere;
   /** scădere: permite rezultate negative (implicit: nu) */
   negative?: boolean;
+  formaScadere?: "U-U" | "Z-Z" | "ZU-U" | "ZU-Z" | "ZU-ZU";
   /** împărțire */
   rest?: Rest;
   /** adunare / scădere / înmulțire: așezare în coloană */
