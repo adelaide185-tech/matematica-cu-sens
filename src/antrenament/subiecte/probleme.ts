@@ -115,6 +115,22 @@ function douaOperatii(rng: Rng, clasa: Clasa, nivel: NivelJoc): PB {
   };
 }
 
+function problemaCotidiana(rng: Rng, nivel: NivelJoc, doua: boolean): PB {
+  const max = nivel === "usor" ? 20 : nivel === "mediu" ? 50 : 100;
+  const a = rng.int(6, max - 4), b = rng.int(2, max-a), c = doua ? rng.int(1,a+b-1) : 0;
+  const context = rng.pick(["autobuz", "librarie", "gradina"]);
+  const total = a+b, rezultat = total-c;
+  const enunt = context === "autobuz"
+    ? `În autobuz sunt ${a} persoane. Urcă încă ${b}.${doua ? ` Coboară ${c}.` : ""} Câte persoane sunt acum?`
+    : context === "librarie"
+    ? `Ai ${a} lei și primești încă ${b} lei.${doua ? ` Cumperi un obiect de ${c} lei.` : ""} Câți lei ai acum?`
+    : `În grădină sunt ${a} flori. Mai plantăm ${b}.${doua ? ` Culegem ${c}.` : ""} Câte flori rămân?`;
+  return {cheie:`cotidian:${context}:${a}:${b}:${c}`, enunt, r:rezultat,
+    bara:{tip:"bara",parti:[{eticheta:"inițial",valoare:a},{eticheta:"adăugăm",valoare:b}],total:null},
+    pasi:[`${a} + ${b} = ${total}`, doua ? `${total} − ${c} = ${rezultat}` : `Total: ${rezultat}`],
+    raspuns:`Răspuns: ${rezultat}.`};
+}
+
 export const problemaUna: Subiect = {
   id: "pb.una",
   titlu: "Probleme cu o operație",
@@ -123,7 +139,7 @@ export const problemaUna: Subiect = {
   clase: [1, 2, 3, 4],
   icon: "📊",
   exercitiu(rng, nivel, clasa) {
-    const p = oOperatie(rng, clasa, nivel);
+    const p = clasa === 1 && rng.bool() ? problemaCotidiana(rng, nivel, false) : oOperatie(rng, clasa, nivel);
     return {
       cheie: p.cheie, fapt: p.cheie, enunt: p.enunt,
       mecanica: nivel === "provocare" ? { tip: "expresie", text: "" } : p.bara,
@@ -139,11 +155,11 @@ export const problemaDoua: Subiect = {
   titlu: "Probleme cu două operații",
   descriere: "Pas cu pas: întrebarea ajutătoare",
   domeniu: "probleme",
-  // la clasa I: extindere (Nivel 2), numere până la 20–50
+  // la clasa I: probleme curriculare cu două operații
   clase: [1, 2, 3, 4, 5],
   icon: "🪜",
   exercitiu(rng, nivel, clasa) {
-    const p = douaOperatii(rng, clasa, nivel);
+    const p = clasa === 1 && rng.bool() ? problemaCotidiana(rng, nivel, true) : douaOperatii(rng, clasa, nivel);
     return {
       cheie: p.cheie, fapt: p.cheie, enunt: p.enunt,
       mecanica: nivel === "provocare" ? { tip: "expresie", text: "" } : p.bara,
